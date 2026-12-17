@@ -1,0 +1,11 @@
+{
+  "app_id": "ngo",
+  "title_en": "Underprivileged Community Support",
+  "tag_en": "Social Welfare",
+  "desc_en": "Official Underprivileged Community Support broadcast for ngo on Sada Haq.",
+  "cta_url": "https://ngo.sadahaq.org",
+  "audio_url": "/ads_inventory/ngo/audio/ngo_60s_audio.mp3",
+  "cover_url": "/ads_inventory/ngo/cover_images/ngo_cover_art.jpg",
+  "video_url": "/ads_inventory/ngo/reels_video/ngo_reel_60s.mp4",
+  "duration_seconds": 60.0
+}

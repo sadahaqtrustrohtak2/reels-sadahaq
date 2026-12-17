@@ -1,0 +1,11 @@
+{
+  "app_id": "fruits",
+  "title_en": "Seasonal Organic Fresh Fruits",
+  "tag_en": "Fresh Fruits",
+  "desc_en": "Official Seasonal Organic Fresh Fruits broadcast for fruits on Sada Haq.",
+  "cta_url": "https://fruits.sadahaq.org",
+  "audio_url": "/ads_inventory/fruits/audio/fruits_60s_audio.mp3",
+  "cover_url": "/ads_inventory/fruits/cover_images/fruits_cover_art.jpg",
+  "video_url": "/ads_inventory/fruits/reels_video/fruits_reel_60s.mp4",
+  "duration_seconds": 60.0
+}

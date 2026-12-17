@@ -1,0 +1,11 @@
+{
+  "app_id": "grocery",
+  "title_en": "Handcrafted Essentials & Diyas",
+  "tag_en": "Quick Grocery",
+  "desc_en": "Official Handcrafted Essentials & Diyas broadcast for grocery on Sada Haq.",
+  "cta_url": "https://grocery.sadahaq.org",
+  "audio_url": "/ads_inventory/grocery/audio/grocery_60s_audio.mp3",
+  "cover_url": "/ads_inventory/grocery/cover_images/grocery_cover_art.jpg",
+  "video_url": "/ads_inventory/grocery/reels_video/grocery_reel_60s.mp4",
+  "duration_seconds": 60.0
+}

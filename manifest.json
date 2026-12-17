@@ -1,0 +1,64 @@
+{
+  "id": "/?source=pwa",
+  "name": "साद्दाहक (Sada Haq) — हरियाणा सुपर ऐप",
+  "short_name": "Sada Haq",
+  "description": "साद्दाहक (Sada Haq) — One Unified Super App for Haryana: 300+ Services, RTI Portal, Jamabandi Land Records, AI Legal Assistant, Bharat Coop ERP, Saathi Bike Taxi.",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FFF7ED",
+  "theme_color": "#FF671F",
+  "lang": "hi",
+  "dir": "ltr",
+  "categories": ["government", "business", "shopping", "utilities"],
+  "prefer_related_applications": false,
+  "related_applications": [
+    {
+      "platform": "webapp",
+      "url": "https://sadahaq.org/manifest.json"
+    }
+  ],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icons/sadahaq-icon.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "300+ सेवाएं (All Services)",
+      "short_name": "Services",
+      "description": "Explore 300+ Haryana Citizen, Commercial & Govt Services",
+      "url": "/?source=pwa#categoriesSection",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "डैशबोर्ड (Dashboard)",
+      "short_name": "Dashboard",
+      "description": "Open your unified Citizen, Seller & Partner Dashboard",
+      "url": "/dashboard?source=pwa",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "app_id": "colonies",
+  "title_en": "Colonies Welfare & Heritage Fest",
+  "tag_en": "Colonies & Sectors",
+  "desc_en": "Official Colonies Welfare & Heritage Fest broadcast for colonies on Sada Haq.",
+  "cta_url": "https://colonies.sadahaq.org",
+  "audio_url": "/ads_inventory/colonies/audio/colonies_60s_audio.mp3",
+  "cover_url": "/ads_inventory/colonies/cover_images/colonies_cover_art.jpg",
+  "video_url": "/ads_inventory/colonies/reels_video/colonies_reel_60s.mp4",
+  "duration_seconds": 60.0
+}

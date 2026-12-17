@@ -1,0 +1,325 @@
+{
+  "system": "TG2N (Telegram-to-Node) Content Engine",
+  "version": "1.1.0",
+  "last_updated": "2026-10-29T03:20:00Z",
+  "global_manifesto": {
+    "title": "SADA HAQ (OUR RIGHT) - Global Anti-Aggregator Economic Sovereignty",
+    "core_law": "The Customer is the Foundation: Customer pays, only then Saathi and Seller / Service Provider earn. Aggregators who loot customers with 50%-100% price hikes destroy the entire local economy.",
+    "mission": "Reset to Pre-2015 Fair Direct Business Models. Eliminate 20% to 80% Aggregator Tolls."
+  },
+  "content_items": [
+    {
+      "id": "tg2n-core-01",
+      "category": "anthem",
+      "sector": "Global Movement",
+      "headline": "The Economic Truth: Customer is King & Foundation",
+      "summary": "Without the customer opening their wallet, neither the seller nor the delivery saathi can survive. Aggregators are choking the customer and stealing from real workers.",
+      "trilingual_media": {
+        "english": {
+          "title": "Sada Haq Global Anthem: Power to the Customer & Worker",
+          "audio_script": "The Customer is the true engine of the economy. When the customer spends, the kitchen fires up, the artisan creates, and the delivery Saathi earns dignified wages. But tech aggregator monopolies loot customers with 50% to 100% hidden markups, surge extortion, and phantom fees. SADA HAQ restores economic rights: True Prices for Customers, 100% Earnings for Sellers and Saathis!",
+          "video_storyboard": "Scene 1: High-res visual of a customer opening their wallet, dividing into real food vs aggregator parasitic fees.\nScene 2: Seller cooking passionately and handing food to a proud direct Saathi.\nScene 3: Aggregator server fee graphic crumbling into zero. Golden SADA HAQ logo shining."
+        },
+        "hindi": {
+          "title": "साड़ा हक क्रांति: ग्राहक ही अर्थव्यवस्था की असली नींव",
+          "audio_script": "अर्थव्यवस्था का सबसे बड़ा सच: ग्राहक जब अपनी गाढ़ी कमाई खर्च करता है, तभी दुकानदार कमाता है और तभी डिलीवरी साथी के घर में खुशहाली आती है! लेकिन विदेशी एग्रीगेटर ग्राहक को पैकेजिंग चार्ज, प्लेटफॉर्म फीस और 50% से 100% ओवरप्राइसिंग से लूट रहे हैं। साड़ा हक का संकल्प: ग्राहक को असली दाम, दुकानदार को पूरा मुनाफा, और साथी को पूरी मेहनत की कमाई!",
+          "video_storyboard": "दृश्य 1: ग्राहक का बिल ब्रेकडाउन - ₹250 का खाना ₹440 में बिकता हुआ दिखाया गया।\nदृश्य 2: दुकानदार और डिलीवरी साथी का सीधा हाथ मिलाना।\nदृश्य 3: 2015 का ईमानदार सीधा व्यापार मॉडल - जीरो कमीशन, असली दाम।"
+        },
+        "punjabi": {
+          "title": "ਸਾਡਾ ਹੱਕ ਇਨਕਲਾਬ: ਗਾਹਕ ਹੈ ਅਸਲ ਮਾਲਕ ਤੇ ਨੀਂਹ",
+          "audio_script": "ਸੁਣੋ ਕਾਰੋਬਾਰ ਦਾ ਅਸਲ ਸੱਚ: ਗਾਹਕ ਹੀ ਸਾਰੇ ਕਾਰੋਬਾਰ ਦੀ ਨੀਂਹ ਹੈ! ਜਦੋਂ ਗਾਹਕ ਜੇਬ ਵਿੱਚੋਂ ਪੈਸੇ ਕੱਢਦਾ ਹੈ, ਤਾਂ ਹੀ ਦੁਕਾਨਦਾਰ ਕਮਾਉਂਦਾ ਹੈ, ਤਾਂ ਹੀ ਸੇਵਾਦਾਰ ਚੱਲਦਾ ਹੈ, ਤੇ ਤਾਂ ਹੀ ਸਾਥੀ ਡਰਾਈਵਰ ਦੇ ਘਰ ਰੋਟੀ ਪੱਕਦੀ ਹੈ। ਪਰ ਅੱਜ ਐਗਰੀਗੇਟਰ ਵਿਚੋਲੇ ਗਾਹਕ ਨੂੰ 50% ਤੋਂ 100% ਵੱਧ ਲੁੱਟ ਰਹੇ ਨੇ। ਸਾਡਾ ਹੱਕ ਹੈ ਸੱਚੇ ਭਾਅ 'ਤੇ ਸਮਾਨ ਲੈਣਾ ਤੇ ਵਿਚੋਲਿਆਂ ਦੀ ਲੁੱਟ ਬੰਦ ਕਰਨਾ!",
+          "video_storyboard": "ਦ੍ਰਿਸ਼ 1: ਗਾਹਕ ਦਾ ਬਿੱਲ - ਕਾਊਂਟਰ ਰੇਟ ਬਨਾਮ ਐਪ ਰੇਟ।\nਦ੍ਰਿਸ਼ 2: ਢਾਬਾ ਮਾਲਕ ਤੇ ਸਾਥੀ ਡਿਲੀਵਰੀ ਬੁਆਏ ਦਾ ਸਿੱਧਾ ਭਾਈਚਾਰਾ।\nਦ੍ਰਿਸ਼ 3: ਧੜਕਦੀ ਢੋਲ ਦੀ ਥਾਪ 'ਤੇ 'ਸਾਡਾ ਹੱਕ' ਦਾ ਨਾਅਰਾ।"
+        }
+      },
+      "tags": ["#SadaHaq", "#CustomerFirst", "#OurRight", "#AntiAggregator", "#EconomicJustice"]
+    },
+    {
+      "id": "tg2n-food-02",
+      "category": "food",
+      "sector": "Food & Restaurant",
+      "headline": "Food Delivery Teaser: 'The ₹240 Meal Sold for ₹435'",
+      "summary": "Restaurant owners paying 25%-35% commission force menu markups on customers. Customers pay 80% extra for the exact same food.",
+      "price_comparison": {
+        "item_name": "Paneer Butter Masala + 3 Butter Naans",
+        "offline_price_inr": 240,
+        "online_price_inr": 435,
+        "difference_percentage": 81.25,
+        "breakdown": {
+          "base_online_markup": 80,
+          "packaging_fee": 35,
+          "platform_fee": 10,
+          "delivery_fee": 45,
+          "taxes_on_fees": 25
+        }
+      },
+      "trilingual_media": {
+        "english": {
+          "title": "Food Aggregator Shock: Why Customers Pay 80% Extra",
+          "audio_script": "Look at your food receipt right now. Same kitchen, same food, but online you pay ₹435 for a ₹240 dish. Where does ₹195 go? Fake packaging fees, platform fee, surge fee, and 30% restaurant commission. Sellers: your customers will leave you when they discover this gap. Go back to 2015: hire your own delivery Saathis and keep 100% of your earnings!",
+          "video_storyboard": "Split screen: Restaurant bill (₹240) vs App checkout (₹435). Line items highlighted in bold red. Voiceover exposing hidden loot."
+        },
+        "hindi": {
+          "title": "फूड डिलीवरी का सच: ₹240 की थाली ₹435 में क्यों?",
+          "audio_script": "वही रसोई, वही खाना, लेकिन ऐप पर ₹240 का खाना ₹435 का हो जाता है! ₹195 की यह लूट पैकेजिंग चार्ज और प्लेटफॉर्म फीस के नाम पर ग्राहक की जेब से काटी जा रही है। रेस्टोरेंट मालिकों को चेतावनी: एग्रीगेटर के चक्कर में अपने ग्राहक को मत खोइए। 2015 के मॉडल पर वापस आइए: अपने डिलीवरी साथी रखिए और असली दाम पर खाना खिलाइए!",
+          "video_storyboard": "तंदूर पर पकती रोटी और काउंटर पर ग्राहक का सच्चा बिल। ऐप के छुपे चार्जेस पर क्रॉस मार्क।"
+        },
+        "punjabi": {
+          "title": "ਫੂਡ ਡਿਲੀਵਰੀ ਲੁੱਟ: ਕਾਊਂਟਰ 'ਤੇ ₹240, ਐਪ 'ਤੇ ₹435!",
+          "audio_script": "ਆਪਣਾ ਬਿੱਲ ਦੇਖੋ: ਜਿਹੜਾ ਖਾਣਾ ਕਾਊਂਟਰ 'ਤੇ ₹240 ਦਾ ਹੈ, ਉਹੀ ਐਪ 'ਤੇ ₹435 ਦਾ ਮਿਲਦਾ ਹੈ! ਇਹ 80% ਲੁੱਟ ਕਿਉਂ? ਵਪਾਰੀਓ, ਗਾਹਕ ਨੂੰ ਨਾ ਲੁੱਟੋ ਵਿਚੋਲਿਆਂ ਲਈ! ਆਪਣੀ ਡਿਲੀਵਰੀ ਟੀਮ ਬਣਾਓ, ਸੱਚੇ ਭਾਅ ਵੇਚੋ ਤੇ 100% ਮੁਨਾਫ਼ਾ ਆਪਣੀ ਜੇਬ ਵਿੱਚ ਰੱਖੋ। ਸਾਡਾ ਹੱਕ - ਸੱਚਾ ਵਪਾਰ!",
+          "video_storyboard": "ਰੈਸਟੋਰੈਂਟ ਕਾਊਂਟਰ ਬਨਾਮ ਮੋਬਾਈਲ ਸਕ੍ਰੀਨ। 80% ਵੱਧ ਕੀਮਤ ਦਾ ਸੱਚ ਬੇਨਕਾਬ।"
+        }
+      },
+      "tags": ["#FoodDeliveryLoot", "#PackagingFeeScam", "#DirectDelivery", "#SupportLocalRestaurants"]
+    },
+    {
+      "id": "tg2n-taxi-03",
+      "category": "taxi",
+      "sector": "Taxi & Auto Transport",
+      "headline": "Ride-Hailing Teaser: 'Rain Outside? 3.5x Surge Inside!'",
+      "summary": "Cab & Bike Taxi aggregators deduct 25%-40% from hardworking drivers and charge 3x surge pricing from desperate passengers.",
+      "price_comparison": {
+        "item_name": "12 KM City Cab Ride (Peak / Rain)",
+        "offline_price_inr": 180,
+        "online_price_inr": 420,
+        "difference_percentage": 133.3,
+        "breakdown": {
+          "surge_multiplier": 180,
+          "platform_convenience_fee": 35,
+          "driver_commission_deducted": 115
+        }
+      },
+      "trilingual_media": {
+        "english": {
+          "title": "Ride-Hailing Surge Loot Exposed",
+          "audio_script": "A drop of rain falls and cab apps hike prices by 350%, taking ₹420 from the passenger while handing peanuts to the driver after 30% commission! Sada Haq Bike Taxi and Cab movement returns to 0% driver commission, fair government meter tariffs, and direct customer-to-driver payments.",
+          "video_storyboard": "Rain on car windshield. Fare meter jumping from ₹180 to ₹420. Sada Haq green shield bringing fare back to ₹180 with direct driver UPI."
+        },
+        "hindi": {
+          "title": "टैक्सी और ऑटो सर्ज लूट: बारिश बाहर, 3 गुना लूट अंदर!",
+          "audio_script": "हल्की सी बारिश होते ही ऐप का किराया 3 गुना बढ़ जाता है! ग्राहक से ₹420 वसूला जाता है और ड्राइवर साथी को 30% कमीशन काटकर सिर्फ चंद रुपये मिलते हैं। साड़ा हक टैक्सी मॉडल: ड्राइवर से 0% कमीशन, यात्री से 0% सर्ज लूट, और सीधे ड्राइवर के खाते में पूरा किराया!",
+          "video_storyboard": "ड्राइवर का पसीना और ग्राहक की परेशानी। साड़ा हक ऐप से सीधा मीटर रेट पर बुकिंग।"
+        },
+        "punjabi": {
+          "title": "ਟੈਕਸੀ ਸਰਜ ਲੁੱਟ: ਮੀਂਹ ਬਾਹਰ, 3 ਗੁਣਾ ਲੁੱਟ ਅੰਦਰ!",
+          "audio_script": "ਥੋੜ੍ਹਾ ਜਿਹਾ ਮੀਂਹ ਪੈਣ 'ਤੇ ਕਿਰਾਇਆ 3 ਗੁਣਾ ਕਰ ਦਿੱਤਾ ਜਾਂਦਾ ਹੈ। ਸਵਾਰੀ ਲੁੱਟੀ ਜਾਂਦੀ ਹੈ ਤੇ ਡਰਾਈਵਰ ਵੀਰ ਤੋਂ 30% ਕਮਿਸ਼ਨ ਕੱਟ ਲਿਆ ਜਾਂਦਾ ਹੈ। ਸਾਡਾ ਹੱਕ ਟੈਕਸੀ: ਡਰਾਈਵਰ ਲਈ 0% ਕਮਿਸ਼ਨ ਤੇ ਸਵਾਰੀ ਲਈ ਸੱਚਾ ਮੀਟਰ ਰੇਟ!",
+          "video_storyboard": "ਮੀਂਹ ਵਿੱਚ ਖੜ੍ਹੀ ਗੱਡੀ। ਸਾਡਾ ਹੱਕ ਸਿੱਧੀ ਬੁਕਿੰਗ ਨਾਲ 100% ਪੈਸਾ ਡਰਾਈਵਰ ਦੇ ਖਾਤੇ 'ਚ।"
+        }
+      },
+      "tags": ["#NoSurgePricing", "#ZeroCommissionCab", "#DriverSovereignty", "#FairFare"]
+    },
+    {
+      "id": "tg2n-health-04",
+      "category": "health",
+      "sector": "Health & Diagnostics",
+      "headline": "Healthcare Teaser: 'Commission on Curing Sickness?'",
+      "summary": "Medical aggregators charge hefty listing cuts from doctors and inflate lab test package rates by 70%.",
+      "price_comparison": {
+        "item_name": "Doctor Consultation + Basic Lab Tests",
+        "offline_price_inr": 600,
+        "online_price_inr": 1150,
+        "difference_percentage": 91.6,
+        "breakdown": {
+          "listing_convenience_charge": 250,
+          "booking_fee": 100,
+          "package_markup": 200
+        }
+      },
+      "trilingual_media": {
+        "english": {
+          "title": "Healthcare is a Sacred Right, Not an Aggregator Business",
+          "audio_script": "Healthcare is a fundamental human right, not a venture capital profit engine. Aggregators charge doctors listing fees and markup lab tests by 90%. Sada Haq connects patients directly with trusted local clinics and neighborhood chemists at true baseline MRP.",
+          "video_storyboard": "Doctor consultation clinic. True prescription vs bloated aggregator booking receipt. Direct connection badge."
+        },
+        "hindi": {
+          "title": "इलाज पर कमीशन? स्वास्थ्य कोई सट्टेबाजी नहीं है!",
+          "audio_script": "डॉक्टर की फीस और लैब टेस्ट पर 25% से 35% कमीशन लेना मानवता के खिलाफ है। साड़ा हक मरीजों को सीधे उनके इलाके के डॉक्टरों, क्लिनिकों और दवा दुकानों से जोड़ता है — बिना किसी बिचौलिया फीस के, असली एमआरपी पर!",
+          "video_storyboard": "डॉक्टर और मरीज का सीधा संवाद। असली एमआरपी पर दवा और पारदर्शी जांच।"
+        },
+        "punjabi": {
+          "title": "ਇਲਾਜ 'ਤੇ ਕਮਿਸ਼ਨ? ਸਿਹਤ ਕੋਈ ਵਪਾਰ ਨਹੀਂ!",
+          "audio_script": "ਸਿਹਤ ਹਰ ਇਨਸਾਨ ਦਾ ਬੁਨਿਆਦੀ ਹੱਕ ਹੈ। ਡਾਕਟਰ ਦੀ ਫੀਸ ਅਤੇ ਟੈਸਟਾਂ 'ਤੇ ਕਮਿਸ਼ਨ ਖਾਣਾ ਬੰਦ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ। ਸਾਡਾ ਹੱਕ ਮਰੀਜ਼ਾਂ ਨੂੰ ਸਿੱਧੇ ਸਥਾਨਕ ਡਾਕਟਰਾਂ ਤੇ ਕੈਮਿਸਟਾਂ ਨਾਲ ਜੋੜਦਾ ਹੈ ਬਿਨਾਂ ਵਿਚੋਲੇ ਦੇ!",
+          "video_storyboard": "ਸਥਾਨਕ ਕਲੀਨਿਕ ਅਤੇ ਲੈਬ। ਬਿਨਾਂ ਕਿਸੇ ਵਿਚੋਲੇ ਫੀਸ ਦੇ ਸੱਚਾ ਇਲਾਜ।"
+        }
+      },
+      "tags": ["#HealthNotCommerce", "#DirectDoctor", "#TrueMRP", "#LocalPharmacy"]
+    },
+    {
+      "id": "tg2n-edu-05",
+      "category": "education",
+      "sector": "Education & EdTech",
+      "headline": "Education Teaser: 'Why Take Loans for Pre-Recorded Videos?'",
+      "summary": "EdTech conglomerates take up to 50% revenue share from teachers while locking parents into non-cancellable high-interest EMI loans.",
+      "price_comparison": {
+        "item_name": "Annual Secondary Batch Coaching",
+        "offline_price_inr": 12000,
+        "online_price_inr": 28000,
+        "difference_percentage": 133.3,
+        "breakdown": {
+          "sales_rep_commission": 8000,
+          "platform_overhead_fee": 6000,
+          "emi_financing_spread": 2000
+        }
+      },
+      "trilingual_media": {
+        "english": {
+          "title": "Freeing Education from EdTech Debt Traps",
+          "audio_script": "Passionate teachers create the knowledge; corporate EdTech takes 50% cut and forces parents into loan contracts. Sada Haq gives educators their own digital classroom tools with 100% direct student fee collection and zero EMI debt traps.",
+          "video_storyboard": "Teacher at chalkboard connecting directly with students online. No corporate sales agent."
+        },
+        "hindi": {
+          "title": "शिक्षा को एडटेक लोन के जाल से मुक्त करें",
+          "audio_script": "पढ़ाते हमारे शिक्षक हैं, लेकिन 50% कमाई एडटेक कंपनियां ले जाती हैं और माता-पिता पर लोन का बोझ डालती हैं। साड़ा हक शिक्षकों को अपनी सीधी डिजिटल क्लासरूम देता है — 100% फीस शिक्षक की, शून्य लोन!",
+          "video_storyboard": "गुरु और शिष्य का सीधा डिजिटल संपर्क। बिना किसी भारी कर्ज के सस्ती और सच्ची शिक्षा।"
+        },
+        "punjabi": {
+          "title": "ਸਿੱਖਿਆ 'ਤੇ ਕੰਪਨੀਆਂ ਦਾ ਕਬਜ਼ਾ ਬੰਦ ਕਰੋ",
+          "audio_script": "ਮਿਹਨਤ ਅਧਿਆਪਕ ਦੀ ਤੇ ਮੁਨਾਫ਼ਾ ਕਾਰਪੋਰੇਟ ਕੰਪਨੀਆਂ ਦਾ? ਸਾਡਾ ਹੱਕ ਅਧਿਆਪਕਾਂ ਨੂੰ ਦਿੰਦਾ ਹੈ ਆਪਣਾ ਡਿਜੀਟਲ ਪਲੇਟਫਾਰਮ — 100% ਫੀਸ ਅਧਿਆਪਕ ਦੀ, ਕੋਈ ਲੋਨ ਨਹੀਂ!",
+          "video_storyboard": "ਅਧਿਆਪਕ ਤੇ ਵਿਦਿਆਰਥੀ ਦਾ ਸਿੱਧਾ ਪੜ੍ਹਾਈ ਸੰਪਰਕ।"
+        }
+      },
+      "tags": ["#DirectEdTech", "#TeacherPower", "#NoEmiTrap", "#SadaHaqEducation"]
+    },
+    {
+      "id": "tg2n-hotel-06",
+      "category": "hotel",
+      "sector": "Hotel & Hospitality",
+      "headline": "Hotel Booking Teaser: 'Walk-in ₹1200 vs App ₹2150'",
+      "summary": "Online Travel Agencies (OTAs) squeeze hoteliers for 25%-40% commissions and force deep discounting clauses.",
+      "price_comparison": {
+        "item_name": "Standard Deluxe Room (1 Night)",
+        "offline_price_inr": 1200,
+        "online_price_inr": 2150,
+        "difference_percentage": 79.1,
+        "breakdown": {
+          "ota_commission_markup": 550,
+          "convenience_and_handling_fee": 250,
+          "taxes_on_commission": 150
+        }
+      },
+      "trilingual_media": {
+        "english": {
+          "title": "Direct Hotel Booking at Honest Walk-in Rates",
+          "audio_script": "Why pay ₹2150 on booking apps when the hotel walk-in rate is ₹1200? OTAs pocket the ₹950 difference. Sada Haq connects travelers directly with hotel front desks for instant booking at true counter rates.",
+          "video_storyboard": "Hotel front desk counter. True room rate vs inflated app rate. Direct WhatsApp booking."
+        },
+        "hindi": {
+          "title": "होटल बुकिंग की लूट: काउंटर पर ₹1200, ऐप पर ₹2150!",
+          "audio_script": "होटल वाले को मिलता है ₹1200, लेकिन ऐप आपसे लेता है ₹2150! यह ₹950 का अंतर बिचौलिया खा जाता है। साड़ा हक से सीधे होटल रिसेप्शन पर बुक करें और पाएं असली काउंटर रेट!",
+          "video_storyboard": "होटल रिसेप्शन और खुशहाल मुसाफिर। बिना किसी ऐप कमीशन के सीधी बुकिंग।"
+        },
+        "punjabi": {
+          "title": "ਹੋਟਲ ਲੁੱਟ ਬੰਦ: ਕਾਊਂਟਰ 'ਤੇ ₹1200, ਐਪ 'ਤੇ ₹2150!",
+          "audio_script": "ਹੋਟਲ ਮਾਲਕ ਨੂੰ ₹1200 ਮਿਲਦਾ ਹੈ ਪਰ ਐਪ ₹2150 ਲੈਂਦੀ ਹੈ। ਸਾਡਾ ਹੱਕ ਨਾਲ ਸਿੱਧਾ ਹੋਟਲ ਬੁੱਕ ਕਰੋ ਤੇ ਸੱਚੇ ਰੇਟ 'ਤੇ ਕਮਰਾ ਪਾਓ!",
+          "video_storyboard": "ਹੋਟਲ ਰਿਸੈਪਸ਼ਨ 'ਤੇ ਸਿੱਧੀ ਗੱਲਬਾਤ ਤੇ ਬੁਕਿੰਗ।"
+        }
+      },
+      "tags": ["#DirectHotelBooking", "#NoOTACommissions", "#WalkInFairPrice"]
+    },
+    {
+      "id": "tg2n-matrimony-07",
+      "category": "matrimony",
+      "sector": "Matrimony & Families",
+      "headline": "Matrimony Teaser: '₹15,000 Just to Unlock a Phone Number?'",
+      "summary": "Matchmaking portals lock family contact numbers behind high paywalls and deploy engagement bots.",
+      "price_comparison": {
+        "item_name": "3-Month Contact Unlock Package",
+        "offline_price_inr": 0,
+        "online_price_inr": 12500,
+        "difference_percentage": 100,
+        "breakdown": {
+          "paywalled_phone_number_fee": 9500,
+          "relationship_manager_addon": 3000
+        }
+      },
+      "trilingual_media": {
+        "english": {
+          "title": "Free Community Matchmaking vs Monopolized Paywalls",
+          "audio_script": "Marriage is a sacred family bond, not a paywalled subscription. Matrimony portals charge ₹15,000 just to view a phone number. Sada Haq provides free, verified, community-driven matrimonial directories.",
+          "video_storyboard": "Two families meeting warmly. Broken lock icon turning into green verified direct contact."
+        },
+        "hindi": {
+          "title": "रिश्ते जोड़ने के लिए ₹15,000 का पेवॉल क्यों?",
+          "audio_script": "सिर्फ फोन नंबर देखने के लिए ₹15,000 वसूलना सामाजिक शोषण है। साड़ा हक पर परिवारों के लिए पूरी तरह निशुल्क और सत्यापित विवाह डायरेक्टरी उपलब्ध है।",
+          "video_storyboard": "परिवारों का सीधा मिलाप। बिना किसी सब्सक्रिप्शन फीस के सच्चा रिश्ता।"
+        },
+        "punjabi": {
+          "title": "ਰਿਸ਼ਤੇ ਜੋੜਨ ਲਈ ਹਜ਼ਾਰਾਂ ਰੁਪਏ ਕਿਉਂ ਲੁੱਟਣੇ?",
+          "audio_script": "ਵਿਆਹ ਪਰਿਵਾਰਕ ਸਾਂਝ ਹੈ, ਕੋਈ ਵਪਾਰ ਨਹੀਂ। ਸਾਡਾ ਹੱਕ ਦਿੰਦਾ ਹੈ ਮੁਫ਼ਤ ਤੇ ਪ੍ਰਮਾਣਿਤ ਸਮਾਜਿਕ ਰਿਸ਼ਤਾ ਡਾਇਰੈਕਟਰੀ!",
+          "video_storyboard": "ਪਰਿਵਾਰਕ ਸਾਂਝ ਤੇ ਸਿੱਧਾ ਸੰਪਰਕ।"
+        }
+      },
+      "tags": ["#FreeMatrimony", "#FamilyFirst", "#NoPaywalls"]
+    },
+    {
+      "id": "tg2n-jobs-08",
+      "category": "jobs",
+      "sector": "Jobs & Local Employment",
+      "headline": "Jobs Teaser: 'Paywalling Local Employment'",
+      "summary": "Recruitment portals charge ₹10,000+ from small local businesses while selling candidate resumes multiple times.",
+      "price_comparison": {
+        "item_name": "Employer Post & 20 Resumes",
+        "offline_price_inr": 0,
+        "online_price_inr": 8500,
+        "difference_percentage": 100,
+        "breakdown": {
+          "listing_charge": 5000,
+          "resume_database_unlock": 3500
+        }
+      },
+      "trilingual_media": {
+        "english": {
+          "title": "Direct Local Hiring Without Recruiter Tolls",
+          "audio_script": "Small local shops need workers; local youth needs jobs. Why pay ₹10,000 to corporate job portals? Sada Haq connects local employers and job seekers with direct calling and zero fee.",
+          "video_storyboard": "Local shopkeeper hiring local technician directly. Handshake and instant appointment."
+        },
+        "hindi": {
+          "title": "स्थानीय रोजगार पर बिचौलियों का ताला बंद करो",
+          "audio_script": "स्थानीय युवाओं को रोजगार चाहिए और छोटे व्यापारियों को कामगार। जॉब पोर्टल्स को ₹10,000 क्यों दें? साड़ा हक पर सीधे कॉल करें और बिना किसी फीस के नौकरी पाएं व दें!",
+          "video_storyboard": "दुकानदार और हुनरमंद युवा का सीधा संवाद और रोजगार।"
+        },
+        "punjabi": {
+          "title": "ਸਥਾਨਕ ਰੁਜ਼ਗਾਰ 'ਤੇ ਵਿਚੋਲੇ ਬੰਦ!",
+          "audio_script": "ਸਥਾਨਕ ਨੌਜਵਾਨਾਂ ਨੂੰ ਨੌਕਰੀ ਤੇ ਵਪਾਰੀਆਂ ਨੂੰ ਕਾਮੇ ਚਾਹੀਦੇ ਨੇ। ਸਾਡਾ ਹੱਕ ਜੋੜਦਾ ਹੈ ਸਿੱਧਾ ਬਿਨਾਂ ਕਿਸੇ ਫੀਸ ਦੇ!",
+          "video_storyboard": "ਸਥਾਨਕ ਰੁਜ਼ਗਾਰ ਤੇ ਸਿੱਧੀ ਭਰਤੀ।"
+        }
+      },
+      "tags": ["#LocalJobs", "#ZeroFeeRecruitment", "#MSMEHiring"]
+    },
+    {
+      "id": "tg2n-travel-09",
+      "category": "travel",
+      "sector": "Travel & Intercity Transit",
+      "headline": "Travel Teaser: 'Phantom Convenience Charges on Every Ticket'",
+      "summary": "Ticket apps add seat charges, convenience fees, and bundled insurance on top of standard bus and train fares.",
+      "price_comparison": {
+        "item_name": "AC Sleeper Bus Ticket",
+        "offline_price_inr": 650,
+        "online_price_inr": 920,
+        "difference_percentage": 41.5,
+        "breakdown": {
+          "platform_convenience_charge": 120,
+          "seat_selection_tax": 80,
+          "bundled_insurance": 70
+        }
+      },
+      "trilingual_media": {
+        "english": {
+          "title": "Direct Operator Ticketing at Honest Government Tariffs",
+          "audio_script": "Ticket booking portals tack on convenience fees, seat fees, and insurance traps. Sada Haq supports direct transport operator e-ticketing at 100% transparent base tariffs.",
+          "video_storyboard": "Bus boarding counter. Passenger with verified ticket at genuine fare."
+        },
+        "hindi": {
+          "title": "सफर पर कन्वीनियंस फीस की लूट बंद हो",
+          "audio_script": "टिकट बुक करते वक्त छुपे हुए चार्ज जोड़ना बंद होना चाहिए। साड़ा हक सीधे बस और ट्रांसपोर्ट ऑपरेटरों से टिकट उपलब्ध कराता है — बिना किसी छुपे हुए शुल्क के!",
+          "video_storyboard": "यात्री का सीधा टिकट और पारदर्शी किराया।"
+        },
+        "punjabi": {
+          "title": "ਸਫ਼ਰ 'ਤੇ ਵਾਧੂ ਫੀਸਾਂ ਬੰਦ!",
+          "audio_script": "ਟਿਕਟ ਬੁਕਿੰਗ ਵੇਲੇ ਫਾਲਤੂ ਚਾਰਜ ਨਾ ਦਿਓ। ਸਾਡਾ ਹੱਕ ਨਾਲ ਸਿੱਧਾ ਟਿਕਟ ਬੁੱਕ ਕਰੋ ਸੱਚੇ ਸਰਕਾਰੀ ਰੇਟ 'ਤੇ!",
+          "video_storyboard": "ਸੱਚਾ ਕਿਰਾਇਆ ਤੇ ਸਿੱਧੀ ਟਿਕਟ।"
+        }
+      },
+      "tags": ["#DirectTravel", "#NoHiddenFee", "#TransparentTicketing"]
+    }
+  ]
+}

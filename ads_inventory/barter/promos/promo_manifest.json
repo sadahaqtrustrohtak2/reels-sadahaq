@@ -1,0 +1,11 @@
+{
+  "app_id": "barter",
+  "title_en": "Kataaron Udhaaron Solo",
+  "tag_en": "Direct Economy",
+  "desc_en": "Official Kataaron Udhaaron Solo broadcast for barter on Sada Haq.",
+  "cta_url": "https://barter.sadahaq.org",
+  "audio_url": "/ads_inventory/barter/audio/barter_60s_audio.mp3",
+  "cover_url": "/ads_inventory/barter/cover_images/barter_cover_art.jpg",
+  "video_url": "/ads_inventory/barter/reels_video/barter_reel_60s.mp4",
+  "duration_seconds": 60.0
+}

@@ -1,0 +1,11 @@
+{
+  "app_id": "vegetables",
+  "title_en": "Desi Kisan & Vyapar Mandi",
+  "tag_en": "Sabzi Mandi",
+  "desc_en": "Official Desi Kisan & Vyapar Mandi broadcast for vegetables on Sada Haq.",
+  "cta_url": "https://vegetables.sadahaq.org",
+  "audio_url": "/ads_inventory/vegetables/audio/vegetables_60s_audio.mp3",
+  "cover_url": "/ads_inventory/vegetables/cover_images/vegetables_cover_art.jpg",
+  "video_url": "/ads_inventory/vegetables/reels_video/vegetables_reel_60s.mp4",
+  "duration_seconds": 60.0
+}

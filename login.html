@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>साद्दाहक | लॉगिन — एकीकृत नागरिक, विक्रेता एवं पार्टनर प्रवेश</title>
+    <meta name="theme-color" content="#FF671F">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/svg+xml" href="/icons/sadahaq-icon.svg">
+    <script src="/assets/i18n-engine.js"></script>
+    <script src="/assets/sadahaq-tts.js" defer></script>
+    <script>
+    window.deferredPwaPrompt = null;
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      window.deferredPwaPrompt = e;
+    });
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(function () {});
+    }
+    (function () {
+      try {
+        var reason = localStorage.getItem('sadahaq_pwa_install_reason');
+        if (reason === 'direct_install_button' || reason === 'sync_restore') {
+          localStorage.removeItem('sadahaq_pwa_installed');
+          localStorage.removeItem('pwa_installed');
+          localStorage.removeItem('sadahaq_app_installed');
+          localStorage.removeItem('sadahaq_pwa_install_reason');
+        }
+        var isStandalone =
+          (window.navigator && window.navigator.standalone === true) ||
+          (document.referrer && document.referrer.indexOf('android-app://') === 0) ||
+          (window.matchMedia && (
+            window.matchMedia('(display-mode: standalone)').matches ||
+            window.matchMedia('(display-mode: fullscreen)').matches ||
+            window.matchMedia('(display-mode: minimal-ui)').matches ||
+            window.matchMedia('(display-mode: window-controls-overlay)').matches
+          )) ||
+          /[?&](source=pwa|pwa=install|pwa=1|pwa=true|mode=standalone)\b/i.test(window.location.search || '');
+        var lsInstalled = localStorage.getItem('sadahaq_pwa_v2_installed') === 'true';
+        var cookieInstalled = /(?:^|;\s*)sadahaq_pwa_v2_installed=(true|1)(?:;|$)/i.test(document.cookie || '');
+        if (isStandalone || lsInstalled || cookieInstalled) {
+          window.__SADAHAQ_PWA_INSTALLED__ = true;
+          document.documentElement.classList.add('pwa-installed');
+          localStorage.setItem('sadahaq_pwa_v2_installed', 'true');
+          document.cookie = 'sadahaq_pwa_v2_installed=true; domain=.sadahaq.org; path=/; max-age=315360000; SameSite=Lax; Secure';
+          document.cookie = 'sadahaq_pwa_v2_installed=true; path=/; max-age=315360000; SameSite=Lax';
+        }
+      } catch (e) {}
+    })();
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: 'Inter', 'Noto Sans Devanagari', sans-serif; }
+        html.pwa-installed [data-pwa-install-ui],
+        html.pwa-installed #pwaHeaderInstallBtn,
+        html.pwa-installed #pwaInstallBanner {
+            display: none !important;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen flex flex-col text-slate-800">
+
+    <!-- Top Tricolor Accent Strip -->
+    <div class="w-full h-1.5 flex">
+        <div class="h-full bg-[#FF671F]" style="width: 33.33%;"></div>
+        <div class="h-full bg-white" style="width: 33.34%;"></div>
+        <div class="h-full bg-[#046A38]" style="width: 33.33%;"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="bg-white border-b border-slate-200 py-2 sm:py-3 px-3 sm:px-8 flex flex-wrap md:flex-nowrap items-center justify-between gap-2 sm:gap-3 sticky top-0 z-30 shadow-sm">
+        <a href="/" class="order-1 flex items-center space-x-2 sm:space-x-2.5 shrink-0">
+            <span id="brandLogoIcon" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-br from-[#FF671F] to-orange-600 text-white flex items-center justify-center font-extrabold text-sm shadow" data-i18n="brandLogoIcon">हक</span>
+            <div>
+                <span id="brandTitle" class="text-sm sm:text-base font-extrabold text-slate-900 tracking-tight block leading-none" data-i18n="brandTitle">साद्दाहक.ऑनलाइन</span>
+                <span class="text-[10px] font-semibold text-[#046A38] hidden sm:block" data-i18n="headerSub">एकीकृत नागरिक एवं सहयोगी पहचान</span>
+            </div>
+        </a>
+
+        <!-- CENTRE: Top Language Card Component as Dynamic Service -->
+        <div id="topLanguageCardContainer" class="order-3 md:order-2 w-full md:w-auto flex-1 flex justify-center items-center pt-1 md:pt-0">
+            <div id="topLanguageCard"></div>
+        </div>
+
+        <div class="order-2 md:order-3 flex items-center gap-1.5 sm:gap-3 shrink-0">
+            <!-- Header Text-to-Voice Listen Button -->
+            <button type="button" data-tts-action="page" id="headerListenBtn" class="px-2 sm:px-3 py-1 sm:py-1.5 text-xs font-extrabold text-saffron-800 bg-orange-50 hover:bg-orange-100 border border-orange-200 rounded-xl shadow-xs transition-all flex items-center gap-1 cursor-pointer" title="बोलकर सुनें (Listen to Instructions)">
+                <span class="tts-btn-icon flex items-center"><svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></span>
+                <span class="hidden sm:inline tts-btn-label">बोलकर सुनें</span>
+            </button>
+
+            <a href="/register" class="px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-lg bg-[#FF671F] hover:bg-orange-600 text-white text-xs font-bold transition shadow-sm" data-i18n="createAccountBtn">
+                नया खाता बनाएं
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-1 flex items-center justify-center p-4 py-10">
+        <div class="max-w-md w-full bg-white rounded-2xl shadow-md border border-slate-200 p-6 sm:p-8 space-y-6">
+
+            <!-- Title -->
+            <div class="border-b border-slate-100 pb-4">
+                <div class="flex items-start justify-between gap-3">
+                    <div>
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-[#046A38] border border-emerald-200 mb-2" data-i18n="ssoBadge">
+                            🔒 एकल प्रवेश पहचान द्वार (साद्दाहक.ऑनलाइन)
+                        </span>
+                        <h1 class="text-2xl font-extrabold text-slate-900" data-i18n="pageTitle">साद्दाहक में प्रवेश करें</h1>
+                        <p class="text-xs text-slate-500 mt-1" data-i18n="pageDesc">
+                            अपना पंजीकृत ईमेल या 10-अंकों का मोबाइल नंबर और गोपनीय कूटशब्द दर्ज करें।
+                        </p>
+                    </div>
+                    <button type="button" data-tts-action="page" class="p-2.5 sm:px-3 sm:py-2 rounded-xl bg-orange-50 hover:bg-orange-100 border-2 border-orange-200 text-[#FF671F] flex items-center gap-1.5 text-xs font-bold shrink-0 transition shadow-xs cursor-pointer" title="बोलकर सुनें (Listen to Instructions)">
+                        <span class="tts-btn-icon flex items-center"><svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></span>
+                        <span class="hidden sm:inline tts-btn-label">बोलकर सुनें</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Alert Box -->
+            <div id="alertBox" class="hidden p-3.5 rounded-xl text-xs font-semibold"></div>
+
+            <!-- Login Form -->
+            <form id="loginForm" class="space-y-4" onsubmit="handleLogin(event)" novalidate>
+
+                <!-- Email or Mobile Identifier -->
+                <div>
+                    <label for="identifier" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="identifierLabel">
+                        ईमेल पता या 10-अंकों का मोबाइल नंबर *
+                    </label>
+                    <input type="text" id="identifier" name="identifier" autocomplete="username" required
+                        class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-xs font-medium focus:outline-none focus:ring-2 focus:ring-[#FF671F]"
+                        placeholder="नागरिक@साद्दाहक.भारत या 9812000000">
+                </div>
+
+                <!-- Password -->
+                <div>
+                    <div class="flex items-center justify-between mb-1">
+                        <label for="password" class="block text-xs font-bold text-slate-700" data-i18n="passwordLabel">
+                            गोपनीय कूटशब्द *
+                        </label>
+                    </div>
+                    <div class="relative">
+                        <input type="password" id="password" name="password" autocomplete="current-password" required
+                            class="w-full px-3.5 py-2.5 pr-16 border border-slate-300 rounded-xl text-xs font-medium focus:outline-none focus:ring-2 focus:ring-[#FF671F]"
+                            placeholder="अपना गोपनीय कूटशब्द दर्ज करें">
+                        <button type="button" id="togglePwdBtn" onclick="togglePassword(this)" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] font-bold text-slate-500 hover:text-slate-800 px-1.5 py-0.5 rounded bg-slate-100">
+                            दिखाएं
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Dynamic Multi-Role Selection Box (Shown when requires_role_selection === true) -->
+                <div id="roleSelectContainer" class="hidden p-4 rounded-xl bg-orange-50 border-2 border-[#FF671F] space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <label for="roleSelect" class="text-xs font-extrabold text-slate-900" data-i18n="selectRolePrompt">
+                            🎯 एक से अधिक भूमिकाएं उपलब्ध — प्रवेश हेतु भूमिका चुनें:
+                        </label>
+                        <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-[#FF671F] text-white" data-i18n="multiRoleBadge">बहु-भूमिका</span>
+                    </div>
+                    <p class="text-[11px] text-slate-600" data-i18n="multiRoleHint">
+                        आपके खाते में एक से अधिक सक्रिय भूमिकाएं हैं। अभी कौन सा सत्र खोलना है चुनें:
+                    </p>
+                    <select id="roleSelect" name="role" class="w-full px-3 py-2.5 border border-orange-300 rounded-lg text-xs font-bold bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#FF671F]">
+                    </select>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="pt-2">
+                    <button type="submit" id="btnLogin"
+                        class="w-full py-3 px-5 rounded-xl text-sm font-extrabold text-white bg-gradient-to-r from-[#046A38] to-emerald-700 hover:from-emerald-700 hover:to-[#046A38] shadow-md hover:shadow-lg cursor-pointer transition flex items-center justify-center gap-2">
+                        <span id="btnLoginText" data-i18n="signInBtn">खाते में प्रवेश करें</span>
+                        <span>→</span>
+                    </button>
+                </div>
+            </form>
+
+            <!-- Quick Links -->
+            <div class="pt-4 border-t border-slate-100 space-y-3 text-center">
+                <p class="text-xs text-slate-600">
+                    <span data-i18n="noAccountYet">साद्दाहक पर नए हैं?</span>
+                    <a href="/register" class="font-extrabold text-[#FF671F] hover:underline ml-1" data-i18n="registerNowLink">नया खाता बनाएं →</a>
+                </p>
+                <div class="flex flex-wrap items-center justify-center gap-2 text-[11px] text-slate-500 pt-1">
+                    <a href="https://saathi.sadahaq.org/login" class="hover:text-[#FF671F] underline" data-i18n="saathiLoginLink">साथी सहयोगी प्रवेश</a>
+                    <span>·</span>
+                    <a href="https://seller.sadahaq.org/onboarding" class="hover:text-[#046A38] underline" data-i18n="sellerOnboardingLink">विक्रेता व्यापार प्रविष्टि</a>
+                    <span>·</span>
+                    <a href="/" class="hover:text-slate-900 underline" data-i18n="homeLink">मुख्य पृष्ठ</a>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        const ROLE_LABELS = {
+            hi: {
+                buyer: '🛒 खरीदार / नागरिक (खरीदारी एवं सेवाएं)',
+                seller: '🏪 उत्पाद विक्रेता (विक्रेता पोर्टल)',
+                service_provider: '🛠️ सेवा प्रदाता (सेवा पोर्टल)',
+                admin: '🛡️ मंच प्रशासक'
+            },
+            en: {
+                buyer: '🛒 Buyer / Citizen (Shop & Book Services)',
+                seller: '🏪 Product Seller (Seller Portal)',
+                service_provider: '🛠️ Service Provider (Service Portal)',
+                admin: '🛡️ Platform Administrator'
+            }
+        };
+
+        const i18n = {
+            hi: {
+                docTitle: 'साद्दाहक | प्रवेश — एकीकृत नागरिक, विक्रेता एवं सहयोगी पहचान',
+                brandLogoIcon: 'हक',
+                brandTitle: 'साद्दाहक.ऑनलाइन',
+                headerSub: 'एकीकृत नागरिक एवं सहयोगी पहचान',
+                createAccountBtn: 'नया खाता बनाएं',
+                ssoBadge: '🔒 एकल प्रवेश पहचान द्वार (साद्दाहक.ऑनलाइन)',
+                pageTitle: 'साद्दाहक में प्रवेश करें',
+                pageDesc: 'अपना पंजीकृत ईमेल अथवा १०-अंकों का मोबाइल नंबर और गोपनीय कूटशब्द दर्ज करें।',
+                identifierLabel: 'ईमेल पता अथवा १०-अंकों का मोबाइल नंबर *',
+                identifierPlaceholder: 'नागरिक@साद्दाहक.भारत अथवा ९८१२००००००',
+                passwordLabel: 'गोपनीय कूटशब्द *',
+                passwordPlaceholder: 'अपना गोपनीय कूटशब्द दर्ज करें',
+                showPwd: 'दिखाएं',
+                hidePwd: 'छिपाएं',
+                selectRolePrompt: '🎯 एक से अधिक भूमिकाएं उपलब्ध — प्रवेश हेतु अपनी भूमिका चुनें:',
+                multiRoleBadge: 'बहु-भूमिका',
+                multiRoleHint: 'आपके खाते में एक से अधिक सक्रिय भूमिकाएं हैं। अभी कौन सा सत्र खोलना है चुनें:',
+                signInBtn: 'खाते में प्रवेश करें',
+                signingInBtn: 'प्रवेश हो रहा है...',
+                continueRoleBtn: 'चयनित भूमिका के साथ आगे बढ़ें',
+                noAccountYet: 'साद्दाहक पर नए हैं?',
+                registerNowLink: 'नया खाता बनाएं →',
+                saathiLoginLink: 'साथी सहयोगी प्रवेश',
+                sellerOnboardingLink: 'विक्रेता व्यापार प्रविष्टि',
+                homeLink: 'मुख्य पृष्ठ',
+                errEnterIdentifier: 'कृपया अपना ईमेल पता अथवा १०-अंकों का मोबाइल नंबर दर्ज करें।',
+                errEnterPassword: 'कृपया अपना गोपनीय कूटशब्द दर्ज करें।',
+                msgSelectRole: 'कृपया इस सत्र के लिए अपनी भूमिका चुनें और प्रवेश करें पर क्लिक करें।',
+                errInvalidCreds: 'अमान्य ईमेल/मोबाइल नंबर अथवा कूटशब्द। कृपया पुनः प्रयास करें।',
+                welcomeRedirect: 'पुनः स्वागत है! आपके नियंत्रण पट्ट पर ले जाया जा रहा है...'
+            },
+            en: {
+                docTitle: 'Sada Haq | Sign In — Unified Citizen, Seller & Partner Login',
+                brandLogoIcon: 'SH',
+                brandTitle: 'SadaHaq.online',
+                headerSub: 'Unified Citizen & Partner Identity',
+                createAccountBtn: 'Create Account',
+                ssoBadge: '🔒 Single Sign-On (*.sadahaq.org)',
+                pageTitle: 'Sign In to Sada Haq',
+                pageDesc: 'Enter your registered Email or 10-digit Mobile Number and Password.',
+                identifierLabel: 'Email Address or 10-Digit Mobile Number *',
+                identifierPlaceholder: 'name@example.com or 9812000000',
+                passwordLabel: 'Password *',
+                passwordPlaceholder: 'Enter your password',
+                showPwd: 'Show',
+                hidePwd: 'Hide',
+                selectRolePrompt: '🎯 Multiple Roles Found — Select Role to Sign In:',
+                multiRoleBadge: 'Multi-Role',
+                multiRoleHint: 'Your account has multiple active roles. Choose which role session you want to open now:',
+                signInBtn: 'Sign In to Account',
+                signingInBtn: 'Signing In...',
+                continueRoleBtn: 'Continue with Selected Role',
+                noAccountYet: 'New to SadaHaq.online?',
+                registerNowLink: 'Create New Account →',
+                saathiLoginLink: 'Saathi Partner Sign In',
+                sellerOnboardingLink: 'Seller Onboarding',
+                homeLink: 'Home',
+                errEnterIdentifier: 'Please enter your Email Address or 10-digit Mobile Number.',
+                errEnterPassword: 'Please enter your password.',
+                msgSelectRole: 'Please select which role you want to use for this session and click Sign In.',
+                errInvalidCreds: 'Invalid email/mobile or password. Please try again.',
+                welcomeRedirect: 'Welcome back! Redirecting to your dashboard...'
+            }
+        };
+
+        let currentLang = window.getSadahaqLang ? window.getSadahaqLang() : 'hi';
+
+        function applyPageTranslations(lang) {
+            if (!i18n[lang]) lang = 'hi';
+            currentLang = lang;
+            const t = i18n[lang];
+            document.title = t.docTitle;
+            document.documentElement.lang = lang;
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (t[key] !== undefined) el.textContent = t[key];
+            });
+
+            const idInp = document.getElementById('identifier');
+            if (idInp) idInp.placeholder = t.identifierPlaceholder;
+
+            const pwdInp = document.getElementById('password');
+            if (pwdInp) pwdInp.placeholder = t.passwordPlaceholder;
+
+            const pwdBtn = document.getElementById('togglePwdBtn');
+            if (pwdBtn && pwdInp) {
+                pwdBtn.textContent = pwdInp.type === 'password' ? t.showPwd : t.hidePwd;
+            }
+
+            const roleSelect = document.getElementById('roleSelect');
+            if (roleSelect && roleSelect.options.length > 0) {
+                const labels = ROLE_LABELS[lang] || ROLE_LABELS.hi;
+                Array.from(roleSelect.options).forEach(opt => {
+                    opt.textContent = labels[opt.value] || opt.value;
+                });
+            }
+
+            if (window.syncSadahaqLangControls) {
+                window.syncSadahaqLangControls();
+            }
+        }
+        window.applyPageTranslations = applyPageTranslations;
+
+        function setLanguage(lang) {
+            if (window.setSadahaqLang) {
+                window.setSadahaqLang(lang);
+            } else {
+                applyPageTranslations(lang);
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedLang = window.getSadahaqLang ? window.getSadahaqLang() : 'hi';
+            applyPageTranslations(savedLang);
+
+            const params = new URLSearchParams(window.location.search);
+            const prefillId = params.get('login_id');
+            if (prefillId) {
+                const idInp = document.getElementById('identifier');
+                if (idInp) idInp.value = prefillId;
+            }
+        });
+
+        function togglePassword(btn) {
+            const inp = document.getElementById('password');
+            const t = i18n[currentLang] || i18n.hi;
+            if (inp.type === 'password') {
+                inp.type = 'text';
+                btn.textContent = t.hidePwd;
+            } else {
+                inp.type = 'password';
+                btn.textContent = t.showPwd;
+            }
+        }
+
+        function showAlert(msg, type) {
+            const ab = document.getElementById('alertBox');
+            ab.textContent = msg;
+            if (type === 'green') {
+                ab.className = 'p-3.5 rounded-xl text-xs font-semibold bg-emerald-50 border border-emerald-300 text-emerald-900';
+            } else if (type === 'amber') {
+                ab.className = 'p-3.5 rounded-xl text-xs font-semibold bg-amber-50 border border-amber-300 text-amber-900';
+            } else {
+                ab.className = 'p-3.5 rounded-xl text-xs font-semibold bg-red-50 border border-red-200 text-red-900';
+            }
+            ab.classList.remove('hidden');
+        }
+
+        async function handleLogin(e) {
+            e.preventDefault();
+            const t = i18n[currentLang] || i18n.hi;
+            const rawIdentifier = document.getElementById('identifier').value.trim();
+            const password = document.getElementById('password').value;
+            const roleContainer = document.getElementById('roleSelectContainer');
+            const roleSelect = document.getElementById('roleSelect');
+
+            if (!rawIdentifier) {
+                showAlert(t.errEnterIdentifier, 'red');
+                document.getElementById('identifier').focus();
+                return;
+            }
+            if (!password) {
+                showAlert(t.errEnterPassword, 'red');
+                document.getElementById('password').focus();
+                return;
+            }
+
+            const payload = { password };
+            if (rawIdentifier.includes('@')) {
+                payload.email = rawIdentifier;
+            } else {
+                const digits = rawIdentifier.replace(/\D/g, '');
+                payload.phone = digits.length === 10 ? `+91${digits}` : rawIdentifier;
+            }
+
+            if (!roleContainer.classList.contains('hidden') && roleSelect.value) {
+                payload.role = roleSelect.value;
+            }
+
+            const btn = document.getElementById('btnLogin');
+            btn.disabled = true;
+            document.getElementById('btnLoginText').textContent = t.signingInBtn;
+
+            try {
+                const res = await fetch('/api/v1/auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+
+                if (res.ok && data.requires_role_selection && Array.isArray(data.available_roles)) {
+                    const labels = ROLE_LABELS[currentLang] || ROLE_LABELS.hi;
+                    roleSelect.innerHTML = data.available_roles
+                        .map(r => `<option value="${r}">${labels[r] || r}</option>`)
+                        .join('');
+                    roleContainer.classList.remove('hidden');
+                    showAlert(t.msgSelectRole, 'amber');
+                    btn.disabled = false;
+                    document.getElementById('btnLoginText').textContent = t.continueRoleBtn;
+                    return;
+                }
+
+                if (!res.ok || !data.success) {
+                    const errMsg = currentLang === 'hi'
+                        ? t.errInvalidCreds
+                        : (data.error?.message || data.message || t.errInvalidCreds);
+                    throw new Error(errMsg);
+                }
+
+                const user = data.data.user;
+                const tokens = data.data.tokens;
+                const activeRole = data.data.active_role || payload.role || 'buyer';
+                const fullName = [user.first_name, user.last_name].filter(Boolean).join(' ') || user.email;
+
+                if (tokens?.accessToken) {
+                    localStorage.setItem('sadahaq_token', tokens.accessToken);
+                    localStorage.setItem('accessToken', tokens.accessToken);
+                    localStorage.setItem('auth_token', tokens.accessToken);
+                    localStorage.setItem('sadahaq_sso_token', tokens.accessToken);
+                    if (tokens.refreshToken) {
+                        localStorage.setItem('sadahaq_refresh', tokens.refreshToken);
+                    }
+                    document.cookie = `sadahaq_sso_token=${encodeURIComponent(tokens.accessToken)}; domain=.sadahaq.org; path=/; max-age=604800; SameSite=Lax`;
+                    document.cookie = `sadahaq_user_role=${encodeURIComponent(activeRole)}; domain=.sadahaq.org; path=/; max-age=604800; SameSite=Lax`;
+                }
+
+                localStorage.setItem('sadahaq_role', activeRole);
+                localStorage.setItem('sadahaq_user', JSON.stringify({
+                    ...user,
+                    isLoggedIn: true,
+                    name: fullName,
+                    role: activeRole,
+                    preferred_language: currentLang,
+                    language: currentLang,
+                    token: tokens?.accessToken
+                }));
+
+                showAlert(t.welcomeRedirect, 'green');
+
+                const params = new URLSearchParams(window.location.search);
+                const redirectUrl = params.get('redirect') || '/dashboard';
+                setTimeout(() => {
+                    window.location.href = redirectUrl;
+                }, 400);
+
+            } catch (err) {
+                btn.disabled = false;
+                document.getElementById('btnLoginText').textContent = t.signInBtn;
+                showAlert(err.message, 'red');
+            }
+        }
+    </script>
+    <script src="/assets/pwa-install.js"></script>
+</body>
+</html>

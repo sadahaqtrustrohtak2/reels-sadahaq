@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>साद्दाहक | उपयोगकर्ता विवरण एवं बहु-भूमिका नियंत्रण पट्ट</title>
+    <meta name="theme-color" content="#FF671F">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/svg+xml" href="/icons/sadahaq-icon.svg">
+    <script src="/assets/i18n-engine.js"></script>
+    <script src="/assets/sadahaq-tts.js" defer></script>
+    <script>
+    window.deferredPwaPrompt = null;
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      window.deferredPwaPrompt = e;
+    });
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(function () {});
+    }
+    (function () {
+      try {
+        var reason = localStorage.getItem('sadahaq_pwa_install_reason');
+        if (reason === 'direct_install_button' || reason === 'sync_restore') {
+          localStorage.removeItem('sadahaq_pwa_installed');
+          localStorage.removeItem('pwa_installed');
+          localStorage.removeItem('sadahaq_app_installed');
+          localStorage.removeItem('sadahaq_pwa_install_reason');
+        }
+        var isStandalone =
+          (window.navigator && window.navigator.standalone === true) ||
+          (document.referrer && document.referrer.indexOf('android-app://') === 0) ||
+          (window.matchMedia && (
+            window.matchMedia('(display-mode: standalone)').matches ||
+            window.matchMedia('(display-mode: fullscreen)').matches ||
+            window.matchMedia('(display-mode: minimal-ui)').matches ||
+            window.matchMedia('(display-mode: window-controls-overlay)').matches
+          )) ||
+          /[?&](source=pwa|pwa=install|pwa=1|pwa=true|mode=standalone)\b/i.test(window.location.search || '');
+        var lsInstalled = localStorage.getItem('sadahaq_pwa_v2_installed') === 'true';
+        var cookieInstalled = /(?:^|;\s*)sadahaq_pwa_v2_installed=(true|1)(?:;|$)/i.test(document.cookie || '');
+        if (isStandalone || lsInstalled || cookieInstalled) {
+          window.__SADAHAQ_PWA_INSTALLED__ = true;
+          document.documentElement.classList.add('pwa-installed');
+          localStorage.setItem('sadahaq_pwa_v2_installed', 'true');
+          document.cookie = 'sadahaq_pwa_v2_installed=true; domain=.sadahaq.org; path=/; max-age=315360000; SameSite=Lax; Secure';
+          document.cookie = 'sadahaq_pwa_v2_installed=true; path=/; max-age=315360000; SameSite=Lax';
+        }
+      } catch (e) {}
+    })();
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: 'Inter', 'Noto Sans Devanagari', sans-serif; }
+        html.pwa-installed [data-pwa-install-ui],
+        html.pwa-installed #pwaHeaderInstallBtn,
+        html.pwa-installed #pwaInstallBanner {
+            display: none !important;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen flex flex-col text-slate-800">
+
+    <!-- Top Tricolor Accent Strip -->
+    <div class="w-full h-1.5 flex">
+        <div class="h-full bg-[#FF671F]" style="width: 33.33%;"></div>
+        <div class="h-full bg-white" style="width: 33.34%;"></div>
+        <div class="h-full bg-[#046A38]" style="width: 33.33%;"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="bg-white border-b border-slate-200 py-2 sm:py-3 px-3 sm:px-8 flex flex-wrap md:flex-nowrap items-center justify-between gap-2 sm:gap-3 sticky top-0 z-30 shadow-sm">
+        <a href="/" class="order-1 flex items-center space-x-2 sm:space-x-2.5 shrink-0">
+            <span id="brandLogoIcon" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-br from-[#FF671F] to-orange-600 text-white flex items-center justify-center font-extrabold text-sm shadow" data-i18n="brandLogoIcon">हक</span>
+            <div>
+                <span id="brandTitle" class="text-sm sm:text-base font-extrabold text-slate-900 tracking-tight block leading-none" data-i18n="brandTitle">साद्दाहक.ऑनलाइन</span>
+                <span class="text-[10px] font-semibold text-[#046A38] hidden sm:block" data-i18n="headerSub">एकीकृत उपयोगकर्ता विवरण एवं नियंत्रण पट्ट</span>
+            </div>
+        </a>
+
+        <!-- CENTRE: Top Language Card Component as Dynamic Service -->
+        <div id="topLanguageCardContainer" class="order-3 md:order-2 w-full md:w-auto flex-1 flex justify-center items-center pt-1 md:pt-0">
+            <div id="topLanguageCard"></div>
+        </div>
+
+        <div class="order-2 md:order-3 flex items-center gap-1.5 sm:gap-3 shrink-0">
+            <!-- Header Text-to-Voice Listen Button -->
+            <button type="button" data-tts-action="page" id="headerListenBtn" class="px-2 sm:px-3 py-1 sm:py-1.5 text-xs font-extrabold text-saffron-800 bg-orange-50 hover:bg-orange-100 border border-orange-200 rounded-xl shadow-xs transition-all flex items-center gap-1 cursor-pointer" title="बोलकर सुनें (Listen to Page)">
+                <span class="tts-btn-icon flex items-center"><svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></span>
+                <span class="hidden sm:inline tts-btn-label">बोलकर सुनें</span>
+            </button>
+
+            <a href="/" class="px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-100 text-xs font-bold transition" data-i18n="homeBtn">
+                मुख्य पृष्ठ
+            </a>
+
+            <button type="button" onclick="handleLogout()" class="px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-bold transition" data-i18n="signOutBtn">
+                प्रस्थान करें
+            </button>
+        </div>
+    </header>
+
+    <!-- Unauthenticated Banner (Hidden when logged in) -->
+    <div id="unauthBanner" class="hidden max-w-4xl mx-auto mt-8 p-6 bg-amber-50 border-2 border-amber-300 rounded-2xl text-center space-y-3">
+        <div class="text-lg font-extrabold text-amber-950" data-i18n="guestModeTitle">आप वर्तमान में अतिथि पूर्वावलोकन मोड में देख रहे हैं</div>
+        <p class="text-xs text-amber-900" data-i18n="guestModeDesc">अपनी खरीदार, विक्रेता और सेवा प्रदाता भूमिकाओं को प्रबंधित करने के लिए प्रवेश करें अथवा नया खाता बनाएं।</p>
+        <div class="flex items-center justify-center gap-3 pt-1">
+            <a href="/login" class="px-4 py-2 rounded-xl bg-[#046A38] text-white font-bold text-xs" data-i18n="guestSignInBtn">प्रवेश करें →</a>
+            <a href="/register" class="px-4 py-2 rounded-xl bg-[#FF671F] text-white font-bold text-xs" data-i18n="guestRegisterBtn">नया खाता बनाएं →</a>
+        </div>
+    </div>
+
+    <!-- Main Dashboard Content -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-8 py-8 space-y-8">
+
+        <!-- Alert Box -->
+        <div id="alertBox" class="hidden p-4 rounded-xl text-xs font-semibold"></div>
+
+        <!-- 1. User Profile & Real-Time Language Preference Section -->
+        <section id="userProfileSection" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-6">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-b border-slate-100 pb-5">
+                <div class="space-y-1">
+                    <div class="flex items-center gap-2.5 flex-wrap">
+                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-100 text-[#FF671F] border border-orange-200" data-i18n="userProfileBadge">
+                            👤 उपयोगकर्ता विवरण
+                        </span>
+                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-100 text-[#046A38]" id="activeRoleBadge">
+                            सक्रिय भूमिका: खरीदार / नागरिक
+                        </span>
+                        <span class="text-[11px] text-slate-400 font-mono" id="userIdDisplay"></span>
+                    </div>
+                    <h1 class="text-2xl font-extrabold text-slate-900" id="welcomeHeading">साद्दाहक नियंत्रण पट्ट में आपका स्वागत है</h1>
+                    <p class="text-xs text-slate-500" id="userContactDisplay">विवरण लोड हो रहा है...</p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <!-- Listen Button -->
+                    <button type="button" data-tts-action="page" class="px-3.5 py-2 rounded-xl bg-orange-50 hover:bg-orange-100 border-2 border-orange-200 text-[#FF671F] flex items-center gap-1.5 text-xs font-bold transition shadow-xs cursor-pointer" title="बोलकर सुनें (Listen)">
+                        <span class="tts-btn-icon flex items-center"><svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></span>
+                        <span class="tts-btn-label">बोलकर सुनें</span>
+                    </button>
+                    <a href="https://seller.sadahaq.org/onboarding" id="btnQuickSellerOnboarding" class="px-4 py-2.5 rounded-xl bg-[#FF671F] hover:bg-orange-600 text-white font-extrabold text-xs shadow-sm transition" data-i18n="btnQuickSeller">
+                        🏪 विक्रेता प्रविष्टि प्रपत्र →
+                    </a>
+                    <a href="https://serviceprovider.sadahaq.org/onboarding" id="btnQuickProviderOnboarding" class="px-4 py-2.5 rounded-xl bg-[#046A38] hover:bg-emerald-800 text-white font-extrabold text-xs shadow-sm transition" data-i18n="btnQuickProvider">
+                        🛠️ सेवा प्रदाता प्रपत्र →
+                    </a>
+                </div>
+            </div>
+
+            <!-- Real-Time User Profile Language Preference Control (Radio Cards + Synchronized Dropdown per UI Standards) -->
+            <div id="userProfileLanguageCard" class="p-5 rounded-2xl bg-gradient-to-r from-orange-50/80 via-white to-emerald-50/60 border-2 border-orange-200/80 space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-base">🌐</span>
+                            <h2 class="text-base font-extrabold text-slate-900" data-i18n="profileLangTitle">
+                                उपयोगकर्ता विवरण भाषा वरीयता
+                            </h2>
+                            <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-100 text-[#046A38] border border-emerald-200" data-i18n="profileLangSavedBadge">
+                                ✓ इस डिवाइस पर हमेशा के लिए सहेजा गया
+                            </span>
+                        </div>
+                        <p class="text-xs text-slate-600 mt-1" data-i18n="profileLangDesc">
+                            अपनी पसंदीदा भाषा चुनें। चयन करते ही संपूर्ण पोर्टल वास्तविक समय में बदल जाएगा और इस डिवाइस पर हमेशा के लिए सुरक्षित रहेगा।
+                        </p>
+                    </div>
+
+                    <!-- Synchronized Dropdown Control -->
+                    <div class="flex items-center gap-2 shrink-0">
+                        <label for="profileLangSelect" class="text-xs font-bold text-slate-700 whitespace-nowrap" data-i18n="profileLangDropdownLabel">
+                            भाषा चुनें:
+                        </label>
+                        <select id="profileLangSelect" name="preferred_language" data-lang-select onchange="setLanguage(this.value)"
+                            class="px-3.5 py-2 rounded-xl border-2 border-[#FF671F] bg-white text-xs font-extrabold text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#FF671F] cursor-pointer shadow-xs">
+                            <option value="hi">हिंदी (डिफ़ॉल्ट)</option>
+                            <option value="en">अंग्रेजी</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- UI-Standard Interactive Radio Cards for Real-Time Selection -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" role="radiogroup" aria-labelledby="profileLangTitle">
+                    <label for="profileLangHi" data-lang-radio-card class="flex items-center justify-between p-3.5 rounded-xl border-2 border-[#FF671F] bg-orange-50/80 cursor-pointer transition hover:shadow-xs">
+                        <div class="flex items-center gap-3">
+                            <input type="radio" id="profileLangHi" name="profile_language" value="hi" data-lang-radio checked
+                                onchange="setLanguage('hi')"
+                                class="w-4 h-4 text-[#FF671F] border-slate-300 focus:ring-[#FF671F] cursor-pointer">
+                            <div>
+                                <div class="text-sm font-extrabold text-slate-900" data-i18n="radioHiTitle">हिंदी (डिफ़ॉल्ट भाषा)</div>
+                                <div class="text-[11px] text-slate-600" data-i18n="radioHiSub">संपूर्ण मंच शुद्ध हिंदी भाषा में देखें</div>
+                            </div>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-lg bg-[#FF671F] text-white text-[11px] font-extrabold" data-i18n="radioHiTag">हिंदी</span>
+                    </label>
+
+                    <label for="profileLangEn" data-lang-radio-card class="flex items-center justify-between p-3.5 rounded-xl border-2 border-slate-200 bg-white cursor-pointer transition hover:shadow-xs">
+                        <div class="flex items-center gap-3">
+                            <input type="radio" id="profileLangEn" name="profile_language" value="en" data-lang-radio
+                                onchange="setLanguage('en')"
+                                class="w-4 h-4 text-[#FF671F] border-slate-300 focus:ring-[#FF671F] cursor-pointer">
+                            <div>
+                                <div class="text-sm font-extrabold text-slate-900" data-i18n="radioEnTitle">अंग्रेजी भाषा</div>
+                                <div class="text-[11px] text-slate-600" data-i18n="radioEnSub">संपूर्ण मंच शुद्ध अंग्रेजी भाषा में देखें</div>
+                            </div>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-800 text-[11px] font-extrabold" data-i18n="radioEnTag">अंग्रेजी</span>
+                    </label>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Multi-Role Management Section -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">
+                <div>
+                    <h2 class="text-lg font-extrabold text-slate-900" data-i18n="multiRoleTitle">
+                        🔄 बहु-भूमिका खाता प्रबंधन
+                    </h2>
+                    <p class="text-xs text-slate-500" data-i18n="multiRoleDesc">
+                        अपनी आवंटित भूमिकाओं के बीच स्विच करें या अपने मौजूदा खाते में नई भूमिका (खरीदार, विक्रेता, सेवा प्रदाता) जोड़ें।
+                    </p>
+                </div>
+                <span class="text-[11px] font-bold text-[#FF671F] bg-orange-50 border border-orange-200 px-3 py-1 rounded-full self-start sm:self-auto" data-i18n="multiRolePill">
+                    1 खाता · अनेक भूमिकाएं
+                </span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Assigned Roles & Switcher -->
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+                    <div class="text-xs font-extrabold text-slate-800 uppercase tracking-wide" data-i18n="activeRolesHeading">
+                        आपकी सक्रिय भूमिकाएं (सत्र भूमिका बदलने हेतु क्लिक करें):
+                    </div>
+                    <div id="currentRolesList" class="flex flex-wrap gap-2">
+                        <!-- Populated dynamically -->
+                    </div>
+                    <p class="text-[11px] text-slate-500" data-i18n="activeRolesHint">
+                        सक्रिय भूमिका बदलने पर आपके नियंत्रण पट्ट उपकरण और एकल प्रवेश सत्र तुरंत अपडेट हो जाते हैं।
+                    </p>
+                </div>
+
+                <!-- Add New Role Form -->
+                <div class="p-4 rounded-xl bg-orange-50/60 border border-orange-200 space-y-3">
+                    <div class="text-xs font-extrabold text-slate-900 uppercase tracking-wide" data-i18n="addRoleHeading">
+                        ➕ अपने खाते में एक और भूमिका जोड़ें:
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-2.5">
+                        <select id="newRoleSelect" class="flex-1 px-3.5 py-2.5 rounded-xl border border-orange-300 bg-white text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#FF671F]">
+                            <option value="seller" data-i18n="optRoleSeller">🏪 उत्पाद विक्रेता (ऑनलाइन सामान बेचें)</option>
+                            <option value="service_provider" data-i18n="optRoleProvider">🛠️ सेवा प्रदाता (सेवाएं प्रदान करें)</option>
+                            <option value="buyer" data-i18n="optRoleBuyer">🛒 खरीदार / नागरिक (खरीदारी व बुकिंग)</option>
+                        </select>
+                        <button type="button" id="btnAddRole" onclick="handleAddRole()" class="px-5 py-2.5 rounded-xl bg-[#FF671F] hover:bg-orange-600 text-white font-extrabold text-xs shadow-sm transition whitespace-nowrap" data-i18n="btnAddRoleText">
+                            + भूमिका जोड़ें
+                        </button>
+                    </div>
+                    <p class="text-[11px] text-slate-600" data-i18n="addRoleApiHint">
+                        आपकी एकल पहचान पर चयनित भूमिका को तुरंत सक्रिय करता है।
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Role-Specific Workspace Cards -->
+        <section class="space-y-3">
+            <h2 class="text-lg font-extrabold text-slate-900" id="workspaceTitle">आपकी सक्रिय भूमिका कार्यशाला</h2>
+            <div id="roleActionGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <!-- Populated dynamically based on activeRole and currentLang -->
+            </div>
+        </section>
+
+        <!-- 4. Live Sadahaq Super-App Ecosystem Directory -->
+        <section class="space-y-4">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h2 class="text-lg font-extrabold text-slate-900" data-i18n="ecosystemTitle">🌐 लाइव साद्दाहक पोर्टल एवं सेवाएं</h2>
+                    <p class="text-xs text-slate-500" data-i18n="ecosystemDesc">अपनी एकीकृत पहचान के साथ हरियाणा सुपर-ऐप पारिस्थितिकी तंत्र की किसी भी लाइव सेवा को खोलें।</p>
+                </div>
+            </div>
+
+            <div id="ecosystemPortalsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <!-- Populated dynamically based on currentLang -->
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        const ROLE_META = {
+            hi: {
+                buyer: {
+                    label: '🛒 खरीदार / नागरिक',
+                    badgeText: 'सक्रिय भूमिका: खरीदार / नागरिक',
+                    workspaceHeading: '🛒 खरीदार / नागरिक — त्वरित कार्य',
+                    cards: [
+                        { icon: '🛍️', title: 'स्थानीय बाज़ार देखें', desc: 'सत्यापित हरियाणा व्यवसायों से उत्पाद और सेवाएं खोजें।', href: '/', cta: 'खोलें →' },
+                        { icon: '🏠', title: 'शून्य-दलाली संपत्ति खोजें', desc: 'रोहतक और हरियाणा में सीधे संपत्ति मालिकों से जुड़ें।', href: 'https://property.sadahaq.org', cta: 'खोलें →' },
+                        { icon: '🏍️', title: 'बाइक टैक्सी / ऑटो राइड बुक करें', desc: 'बिना अतिरिक्त शुल्क के तेज़ और उचित किराए की स्थानीय यात्रा।', href: 'https://biketaxi.sadahaq.org', cta: 'खोलें →' }
+                    ]
+                },
+                seller: {
+                    label: '🏪 उत्पाद विक्रेता',
+                    badgeText: 'सक्रिय भूमिका: उत्पाद विक्रेता',
+                    workspaceHeading: '🏪 उत्पाद विक्रेता — त्वरित कार्य',
+                    cards: [
+                        { icon: '📋', title: 'विक्रेता व्यापार प्रोफ़ाइल पूर्ण करें', desc: 'अपना व्यापार विवरण, श्रेणियां और वैकल्पिक कर विवरण दर्ज करें।', href: 'https://seller.sadahaq.org/onboarding', cta: 'खोलें →' },
+                        { icon: '📦', title: 'उत्पाद सूची जोड़ें व प्रबंधित करें', desc: 'मूल्य निर्धारण और स्थानीय डिलीवरी विकल्पों के साथ भौतिक उत्पाद सूचीबद्ध करें।', href: 'https://seller.sadahaq.org/onboarding', cta: 'खोलें →' },
+                        { icon: '🛵', title: 'साथी डिलीवरी नेटवर्क जोड़ें', desc: 'स्थानीय साथी डिलीवरी पार्टनर्स का उपयोग करके ऑर्डर भेजें।', href: 'https://saathi.sadahaq.org', cta: 'खोलें →' }
+                    ]
+                },
+                service_provider: {
+                    label: '🛠️ सेवा प्रदाता',
+                    badgeText: 'सक्रिय भूमिका: सेवा प्रदाता',
+                    workspaceHeading: '🛠️ सेवा प्रदाता — त्वरित कार्य',
+                    cards: [
+                        { icon: '🛠️', title: 'सेवा प्रदाता प्रोफ़ाइल पूर्ण करें', desc: 'अपनी सेवा श्रेणियां, कार्य क्षेत्र और शुल्क निर्धारित करें।', href: 'https://serviceprovider.sadahaq.org/onboarding', cta: 'खोलें →' },
+                        { icon: '📍', title: 'सेवा क्षेत्र एवं उपलब्धता', desc: 'अपने कार्य के घंटे और ग्राहक भ्रमण प्राथमिकताएं सेट करें।', href: 'https://serviceprovider.sadahaq.org/onboarding', cta: 'खोलें →' },
+                        { icon: '🎙️', title: 'आवाज़ कृत्रिम बुद्धिमत्ता व्यापार सलाहकार', desc: 'सरकारी अनुदान, ऋण और व्यापार वृद्धि पर मार्गदर्शन प्राप्त करें।', href: 'https://saathi.sadahaq.org/knowledgebase', cta: 'खोलें →' }
+                    ]
+                }
+            },
+            en: {
+                buyer: {
+                    label: '🛒 Buyer / Citizen',
+                    badgeText: 'ACTIVE ROLE: BUYER',
+                    workspaceHeading: '🛒 Buyer / Citizen — Quick Actions',
+                    cards: [
+                        { icon: '🛍️', title: 'Browse Local Marketplace', desc: 'Discover products & services from verified Haryana businesses.', href: '/', cta: 'Launch →' },
+                        { icon: '🏠', title: 'Search Zero-Brokerage Properties', desc: 'Connect directly with property owners in Rohtak & Haryana.', href: 'https://property.sadahaq.org', cta: 'Launch →' },
+                        { icon: '🏍️', title: 'Book Bike Taxi / Auto Ride', desc: 'Fast, fair-fare local rides with zero surge pricing.', href: 'https://biketaxi.sadahaq.org', cta: 'Launch →' }
+                    ]
+                },
+                seller: {
+                    label: '🏪 Product Seller',
+                    badgeText: 'ACTIVE ROLE: SELLER',
+                    workspaceHeading: '🏪 Product Seller — Quick Actions',
+                    cards: [
+                        { icon: '📋', title: 'Complete Seller Business Profile', desc: 'Submit your business details, categories, and optional GST/PAN.', href: 'https://seller.sadahaq.org/onboarding', cta: 'Launch →' },
+                        { icon: '📦', title: 'Add & Manage Product Catalog', desc: 'List physical products with pricing and local delivery options.', href: 'https://seller.sadahaq.org/onboarding', cta: 'Launch →' },
+                        { icon: '🛵', title: 'Connect Saathi Delivery Fleet', desc: 'Dispatch orders using local Saathi delivery partners.', href: 'https://saathi.sadahaq.org', cta: 'Launch →' }
+                    ]
+                },
+                service_provider: {
+                    label: '🛠️ Service Provider',
+                    badgeText: 'ACTIVE ROLE: SERVICE PROVIDER',
+                    workspaceHeading: '🛠️ Service Provider — Quick Actions',
+                    cards: [
+                        { icon: '🛠️', title: 'Complete Service Provider Profile', desc: 'Configure your service categories, travel radius, and pricing.', href: 'https://serviceprovider.sadahaq.org/onboarding', cta: 'Launch →' },
+                        { icon: '📍', title: 'Service Area & Availability', desc: 'Set your operating hours and customer visit preferences.', href: 'https://serviceprovider.sadahaq.org/onboarding', cta: 'Launch →' },
+                        { icon: '🎙️', title: 'Voice AI Business Advisor', desc: 'Get guidance on government subsidies, loans & business growth.', href: 'https://saathi.sadahaq.org/knowledgebase', cta: 'Launch →' }
+                    ]
+                }
+            }
+        };
+
+        const PORTALS_LIST = [
+            {
+                href: 'https://saathi.sadahaq.org/register',
+                icon: '🛵',
+                badgeClass: 'bg-orange-50 text-[#FF671F]',
+                hoverClass: 'group-hover:text-[#FF671F]',
+                hi: { domain: 'साथी.साद्दाहक.ऑनलाइन', title: 'साथी पार्टनर मंच', desc: '6-इन-1 ड्राइवर व डिलीवरी पार्टनर ऑनबोर्डिंग एवं व्यापार सलाहकार।', cta: 'साथी पोर्टल खोलें →' },
+                en: { domain: 'saathi.sadahaq.org', title: 'Saathi Partner Platform', desc: '6-in-1 Driver & Delivery Partner Onboarding + Voice AI Business Advisor.', cta: 'Open Saathi Portal →' }
+            },
+            {
+                href: 'https://seller.sadahaq.org/onboarding',
+                icon: '🏪',
+                badgeClass: 'bg-orange-50 text-[#FF671F]',
+                hoverClass: 'group-hover:text-[#FF671F]',
+                hi: { domain: 'विक्रेता.साद्दाहक.ऑनलाइन', title: 'विक्रेता ऑनबोर्डिंग पोर्टल', desc: 'शून्य कमीशन पर उत्पाद बेचने के लिए अपनी खुदरा दुकान या उद्यम पंजीकृत करें।', cta: 'विक्रेता ऑनबोर्डिंग खोलें →' },
+                en: { domain: 'seller.sadahaq.org', title: 'Seller Onboarding Portal', desc: 'Register your retail shop, MSME, or SHG to sell products with zero commission.', cta: 'Open Seller Onboarding →' }
+            },
+            {
+                href: 'https://serviceprovider.sadahaq.org/onboarding',
+                icon: '🛠️',
+                badgeClass: 'bg-emerald-50 text-[#046A38]',
+                hoverClass: 'group-hover:text-[#046A38]',
+                hi: { domain: 'सेवाप्रदाता.साद्दाहक.ऑनलाइन', title: 'सेवा प्रदाता ऑनबोर्डिंग', desc: 'तकनीशियन, प्लंबर, इलेक्ट्रीशियन, सलाहकार या घरेलू सेवा विशेषज्ञ के रूप में जुड़ें।', cta: 'सेवा पोर्टल खोलें →' },
+                en: { domain: 'serviceprovider.sadahaq.org', title: 'Service Provider Onboarding', desc: 'Onboard as a technician, plumber, electrician, consultant, or home service pro.', cta: 'Open Service Portal →' }
+            },
+            {
+                href: 'https://property.sadahaq.org',
+                icon: '🏠',
+                badgeClass: 'bg-orange-50 text-[#FF671F]',
+                hoverClass: 'group-hover:text-[#FF671F]',
+                hi: { domain: 'संपत्ति.साद्दाहक.ऑनलाइन', title: 'शून्य-दलाली संपत्ति केंद्र', desc: 'आवासीय, व्यावसायिक एवं कृषि संपत्ति सीधे खरीदें, बेचें या किराए पर लें।', cta: 'संपत्ति पोर्टल खोलें →' },
+                en: { domain: 'property.sadahaq.org', title: 'Zero-Brokerage Property Hub', desc: 'Buy, sell, or rent residential, commercial & agricultural property directly.', cta: 'Open Property Portal →' }
+            },
+            {
+                href: 'https://biketaxi.sadahaq.org',
+                icon: '🏍️',
+                badgeClass: 'bg-orange-50 text-[#FF671F]',
+                hoverClass: 'group-hover:text-[#FF671F]',
+                hi: { domain: 'बाइकटैक्सी.साद्दाहक.ऑनलाइन', title: 'बाइक टैक्सी एवं स्थानीय यात्रा', desc: 'पूरे हरियाणा में तत्काल स्थानीय बाइक टैक्सी, ई-रिक्शा और ऑटो बुकिंग।', cta: 'राइड बुक करें →' },
+                en: { domain: 'biketaxi.sadahaq.org', title: 'Bike Taxi & Local Rides', desc: 'Instant local bike taxi, e-rickshaw, and auto ride booking across Haryana.', cta: 'Book a Ride →' }
+            },
+            {
+                href: 'https://rti.sadahaq.org',
+                icon: '⚖️',
+                badgeClass: 'bg-emerald-50 text-[#046A38]',
+                hoverClass: 'group-hover:text-[#046A38]',
+                hi: { domain: 'सूचनाअधिकार.साद्दाहक.ऑनलाइन', title: 'नागरिक सूचना अधिकार एवं कानूनी पोर्टल', desc: 'सूचना का अधिकार आवेदन तैयार करें, जन सूचना अधिकारी खोजें और शिकायतें ट्रैक करें।', cta: 'सूचना अधिकार पोर्टल खोलें →' },
+                en: { domain: 'rti.sadahaq.org', title: 'Citizen RTI & Legal Portal', desc: 'Draft RTI applications, find Haryana PIOs, and track citizen grievances.', cta: 'Open RTI Portal →' }
+            }
+        ];
+
+        const i18n = {
+            hi: {
+                docTitle: 'साद्दाहक | उपयोगकर्ता विवरण एवं बहु-भूमिका नियंत्रण पट्ट',
+                brandLogoIcon: 'हक',
+                brandTitle: 'साद्दाहक.ऑनलाइन',
+                headerSub: 'एकीकृत उपयोगकर्ता विवरण एवं नियंत्रण पट्ट',
+                homeBtn: 'मुख्य पृष्ठ',
+                signOutBtn: 'प्रस्थान करें',
+                guestModeTitle: 'आप वर्तमान में अतिथि पूर्वावलोकन मोड में देख रहे हैं',
+                guestModeDesc: 'अपनी खरीदार, विक्रेता और सेवा प्रदाता भूमिकाओं को प्रबंधित करने के लिए प्रवेश करें या नया खाता बनाएं।',
+                guestSignInBtn: 'प्रवेश करें →',
+                guestRegisterBtn: 'नया खाता बनाएं →',
+                userProfileBadge: '👤 उपयोगकर्ता विवरण',
+                guestWelcomeHeading: 'साद्दाहक नियंत्रण पट्ट में आपका स्वागत है (अतिथि पूर्वावलोकन)',
+                guestContactText: 'अपनी व्यक्तिगत भूमिकाएं और विवरण देखने के लिए प्रवेश करें।',
+                btnQuickSeller: '🏪 विक्रेता प्रविष्टि प्रपत्र →',
+                btnQuickProvider: '🛠️ सेवा प्रदाता प्रपत्र →',
+                profileLangTitle: 'उपयोगकर्ता भाषा वरीयता',
+                profileLangSavedBadge: '✓ इस डिवाइस पर हमेशा के लिए सहेजा गया',
+                profileLangDesc: 'अपनी पसंदीदा भाषा चुनें। चयन करते ही संपूर्ण पोर्टल वास्तविक समय में बदल जाएगा और इस डिवाइस पर हमेशा के लिए सुरक्षित रहेगा।',
+                profileLangDropdownLabel: 'भाषा चुनें:',
+                radioHiTitle: 'हिंदी (डिफ़ॉल्ट भाषा)',
+                radioHiSub: 'संपूर्ण मंच शुद्ध हिंदी भाषा में देखें',
+                radioHiTag: 'हिंदी',
+                radioEnTitle: 'अंग्रेजी भाषा',
+                radioEnSub: 'संपूर्ण मंच शुद्ध अंग्रेजी भाषा में देखें',
+                radioEnTag: 'अंग्रेजी',
+                multiRoleTitle: '🔄 बहु-भूमिका खाता प्रबंधन',
+                multiRoleDesc: 'अपनी आवंटित भूमिकाओं के बीच चयन करें अथवा अपने खाते में नई भूमिका (खरीदार, विक्रेता, सेवा प्रदाता) जोड़ें।',
+                multiRolePill: '१ खाता · अनेक भूमिकाएं',
+                activeRolesHeading: 'आपकी सक्रिय भूमिकाएं (सत्र भूमिका बदलने हेतु क्लिक करें):',
+                activeRolesHint: 'सक्रिय भूमिका बदलने पर आपके नियंत्रण पट्ट उपकरण और एकल प्रवेश सत्र तुरंत अपडेट हो जाते हैं।',
+                activePillTag: 'सक्रिय',
+                addRoleHeading: '➕ अपने खाते में एक और भूमिका जोड़ें:',
+                optRoleSeller: '🏪 उत्पाद विक्रेता (ऑनलाइन सामान बेचें)',
+                optRoleProvider: '🛠️ सेवा प्रदाता (सेवाएं प्रदान करें)',
+                optRoleBuyer: '🛒 खरीदार / नागरिक (खरीदारी व बुकिंग)',
+                btnAddRoleText: '+ भूमिका जोड़ें',
+                btnAddingRole: 'जोड़ा जा रहा है...',
+                addRoleApiHint: 'आपकी एकल पहचान पर चयनित भूमिका को तुरंत सक्रिय करता है।',
+                ecosystemTitle: '🌐 लाइव साद्दाहक पोर्टल एवं सेवाएं',
+                ecosystemDesc: 'अपनी एकीकृत पहचान के साथ हरियाणा सुपर-ऐप पारिस्थितिकी तंत्र की किसी भी लाइव सेवा को खोलें।',
+                msgSwitchedRole: 'सक्रिय सत्र भूमिका सफलतापूर्वक बदल दी गई है।',
+                msgAlreadyHasRole: 'आपके पास यह भूमिका पहले से है! आपका सक्रिय दृश्य बदल दिया गया है।',
+                msgAddedRole: 'आपके खाते में नई भूमिका सफलतापूर्वक जोड़ दी गई है!',
+                msgLangChangedHi: 'भाषा बदलकर हिंदी कर दी गई है और इस डिवाइस पर हमेशा के लिए सहेज ली गई है।'
+            },
+            en: {
+                docTitle: 'Sada Haq | User Profile & Unified Multi-Role Dashboard',
+                brandLogoIcon: 'SH',
+                brandTitle: 'SadaHaq.online',
+                headerSub: 'Unified User Profile & Multi-Role Dashboard',
+                homeBtn: 'Super-App Home',
+                signOutBtn: 'Sign Out',
+                guestModeTitle: 'You are currently viewing in Guest Preview Mode',
+                guestModeDesc: 'Sign in or create an account to manage your Buyer, Seller, and Service Provider roles.',
+                guestSignInBtn: 'Sign In →',
+                guestRegisterBtn: 'Create Account →',
+                userProfileBadge: '👤 User Profile',
+                guestWelcomeHeading: 'Welcome to Sada Haq Dashboard (Guest Preview)',
+                guestContactText: 'Sign in to view your personal roles and profile.',
+                btnQuickSeller: '🏪 Seller Onboarding Form →',
+                btnQuickProvider: '🛠️ Service Provider Form →',
+                profileLangTitle: 'User Profile Language Preference',
+                profileLangSavedBadge: '✓ Persisted Forever on This Device',
+                profileLangDesc: 'Choose your preferred language in real time. The entire portal updates immediately and your selection is saved forever on this device.',
+                profileLangDropdownLabel: 'Select Language:',
+                radioHiTitle: 'Hindi (Default Language)',
+                radioHiSub: 'View complete platform in pure Hindi language',
+                radioHiTag: 'Hindi',
+                radioEnTitle: 'English Language',
+                radioEnSub: 'View complete platform in pure English language',
+                radioEnTag: 'English',
+                multiRoleTitle: '🔄 Multi-Role Account Management',
+                multiRoleDesc: 'Switch between your active roles or assign a new role (Buyer, Seller, Service Provider) to your existing account.',
+                multiRolePill: '1 Account · Multiple Roles',
+                activeRolesHeading: 'Your Active Roles (Click to Switch Session Role):',
+                activeRolesHint: 'Switching your active role instantly updates your dashboard tools and SSO session.',
+                activePillTag: 'Active',
+                addRoleHeading: '➕ Add Another Role to Your Account:',
+                optRoleSeller: '🏪 Product Seller (Sell Goods Online)',
+                optRoleProvider: '🛠️ Service Provider (Offer Services)',
+                optRoleBuyer: '🛒 Buyer / Citizen (Shop & Book)',
+                btnAddRoleText: '+ Add Role',
+                btnAddingRole: 'Adding Role...',
+                addRoleApiHint: 'Instantly activates the selected role on your unified profile.',
+                ecosystemTitle: '🌐 Live Sada Haq Portals & Services',
+                ecosystemDesc: 'Access any live vertical of the Haryana Super-App ecosystem with your unified identity.',
+                msgSwitchedRole: 'Active session role successfully switched.',
+                msgAlreadyHasRole: 'You already have this role! Your active view has been switched.',
+                msgAddedRole: 'New role successfully added to your account!',
+                msgLangChangedHi: 'Language changed to Hindi and persisted forever on this device.'
+            }
+        };
+
+        let currentLang = window.getSadahaqLang ? window.getSadahaqLang() : 'hi';
+        let currentToken = '';
+        let currentUser = null;
+        let userRoles = ['buyer'];
+        let activeRole = 'buyer';
+
+        function getCookie(name) {
+            const match = document.cookie.match(new RegExp('(^| )' + name + '=([^;]+)'));
+            return match ? decodeURIComponent(match[2]) : '';
+        }
+
+        function showAlert(msg, type) {
+            const ab = document.getElementById('alertBox');
+            ab.textContent = msg;
+            ab.className = type === 'green'
+                ? 'p-4 rounded-xl text-xs font-bold bg-emerald-50 border border-emerald-300 text-emerald-900'
+                : 'p-4 rounded-xl text-xs font-bold bg-red-50 border border-red-200 text-red-900';
+            ab.classList.remove('hidden');
+        }
+
+        function renderUserProfileHeader() {
+            const t = i18n[currentLang] || i18n.hi;
+            const welcomeEl = document.getElementById('welcomeHeading');
+            const contactEl = document.getElementById('userContactDisplay');
+            const idEl = document.getElementById('userIdDisplay');
+
+            if (!currentToken && !currentUser) {
+                if (welcomeEl) welcomeEl.textContent = t.guestWelcomeHeading;
+                if (contactEl) contactEl.textContent = t.guestContactText;
+                if (idEl) idEl.textContent = '';
+                return;
+            }
+
+            if (currentUser) {
+                const rawName = currentUser.name || [currentUser.first_name, currentUser.last_name].filter(Boolean).join(' ') || '';
+                const phoneDigits = (currentUser.phone || '').replace(/[^\d+]/g, '');
+                if (currentLang === 'hi') {
+                    const hasHindiName = /[\u0900-\u097F]/.test(rawName) && !/[A-Za-z]/.test(rawName);
+                    const displayHiName = hasHindiName ? rawName : 'नागरिक सदस्य';
+                    welcomeEl.textContent = `नमस्ते, ${displayHiName}!`;
+                    contactEl.textContent = phoneDigits ? `पंजीकृत मोबाइल: ${phoneDigits}` : 'सत्यापित साद्दाहक प्रोफ़ाइल';
+                    idEl.textContent = 'सत्यापित पहचान';
+                } else {
+                    const hasCleanEnName = /[A-Za-z]/.test(rawName) && !/[\u0900-\u097F]/.test(rawName);
+                    const displayEnName = hasCleanEnName ? rawName : 'Citizen Member';
+                    welcomeEl.textContent = `Welcome, ${displayEnName}!`;
+                    const cleanEmail = (currentUser.email && !/[\u0900-\u097F]/.test(currentUser.email)) ? currentUser.email : '';
+                    contactEl.textContent = [cleanEmail, phoneDigits].filter(Boolean).join(' · ') || 'Verified Sada Haq Profile';
+                    idEl.textContent = currentUser.id ? `ID: ${String(currentUser.id).slice(0, 8)}` : 'Verified ID';
+                }
+            }
+        }
+
+        function renderPortalsGrid() {
+            const grid = document.getElementById('ecosystemPortalsGrid');
+            if (!grid) return;
+            grid.innerHTML = PORTALS_LIST.map(p => {
+                const info = p[currentLang] || p.hi;
+                return `
+                    <a href="${p.href}" class="group bg-white p-5 rounded-2xl border border-slate-200 hover:border-[#FF671F] shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-2xl">${p.icon}</span>
+                                <span class="text-[10px] font-bold px-2 py-0.5 rounded ${p.badgeClass}">${info.domain}</span>
+                            </div>
+                            <h3 class="text-sm font-extrabold text-slate-900 ${p.hoverClass}">${info.title}</h3>
+                            <p class="text-xs text-slate-500 mt-1">${info.desc}</p>
+                        </div>
+                        <span class="text-xs font-bold text-[#046A38] mt-4 inline-block">${info.cta}</span>
+                    </a>
+                `;
+            }).join('');
+        }
+
+        function renderRoleWorkspace() {
+            const langMeta = ROLE_META[currentLang] || ROLE_META.hi;
+            const t = i18n[currentLang] || i18n.hi;
+            const meta = langMeta[activeRole] || langMeta.buyer;
+
+            document.getElementById('activeRoleBadge').textContent = meta.badgeText;
+
+            const listEl = document.getElementById('currentRolesList');
+            listEl.innerHTML = userRoles.map(r => {
+                const isAct = r === activeRole;
+                const label = langMeta[r]?.label || r;
+                return `
+                    <button type="button" onclick="switchActiveRole('${r}')"
+                        class="px-3.5 py-2 rounded-xl text-xs font-extrabold border-2 transition flex items-center gap-1.5 cursor-pointer ${
+                            isAct
+                                ? 'bg-[#046A38] text-white border-[#046A38] shadow-sm'
+                                : 'bg-white text-slate-700 border-slate-300 hover:border-[#FF671F]'
+                        }">
+                        <span>${label}</span>
+                        ${isAct ? `<span class="text-[10px] bg-white/20 px-1.5 py-0.5 rounded">${t.activePillTag}</span>` : ''}
+                    </button>
+                `;
+            }).join('');
+
+            document.getElementById('workspaceTitle').textContent = meta.workspaceHeading;
+            document.getElementById('roleActionGrid').innerHTML = meta.cards.map(c => `
+                <a href="${c.href}" class="bg-white p-5 rounded-2xl border border-slate-200 hover:border-[#FF671F] shadow-sm hover:shadow-md transition block">
+                    <div class="text-2xl mb-2">${c.icon}</div>
+                    <h3 class="text-sm font-extrabold text-slate-900">${c.title}</h3>
+                    <p class="text-xs text-slate-500 mt-1">${c.desc}</p>
+                    <span class="text-xs font-bold text-[#FF671F] mt-3 inline-block">${c.cta}</span>
+                </a>
+            `).join('');
+        }
+
+        function applyPageTranslations(lang) {
+            if (!i18n[lang]) lang = 'hi';
+            currentLang = lang;
+            const t = i18n[lang];
+            document.title = t.docTitle;
+            document.documentElement.lang = lang;
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (t[key] !== undefined) el.textContent = t[key];
+            });
+
+            renderUserProfileHeader();
+            renderRoleWorkspace();
+            renderPortalsGrid();
+
+            if (window.syncSadahaqLangControls) {
+                window.syncSadahaqLangControls();
+            }
+        }
+        window.applyPageTranslations = applyPageTranslations;
+
+        function setLanguage(lang) {
+            if (window.setSadahaqLang) {
+                window.setSadahaqLang(lang);
+            } else {
+                applyPageTranslations(lang);
+            }
+        }
+
+        function switchActiveRole(newRole) {
+            const t = i18n[currentLang] || i18n.hi;
+            activeRole = newRole;
+            localStorage.setItem('sadahaq_role', newRole);
+            document.cookie = `sadahaq_user_role=${encodeURIComponent(newRole)}; domain=.sadahaq.org; path=/; max-age=604800; SameSite=Lax`;
+            if (currentUser) {
+                currentUser.role = newRole;
+                localStorage.setItem('sadahaq_user', JSON.stringify(currentUser));
+            }
+            renderRoleWorkspace();
+            showAlert(t.msgSwitchedRole, 'green');
+        }
+
+        async function loadUserRolesFromApi() {
+            if (!currentToken) return;
+            try {
+                const res = await fetch('/api/v1/users/me/roles', {
+                    headers: { 'Authorization': `Bearer ${currentToken}` }
+                });
+                const data = await res.json();
+                if (res.ok && data.success && Array.isArray(data.data?.roles) && data.data.roles.length > 0) {
+                    userRoles = data.data.roles;
+                    if (!userRoles.includes(activeRole)) {
+                        activeRole = userRoles[0];
+                        localStorage.setItem('sadahaq_role', activeRole);
+                    }
+                    renderRoleWorkspace();
+                }
+            } catch (e) {}
+        }
+
+        async function handleAddRole() {
+            const t = i18n[currentLang] || i18n.hi;
+            const roleToAdd = document.getElementById('newRoleSelect').value;
+            if (!currentToken) {
+                window.location.href = '/login?redirect=/dashboard';
+                return;
+            }
+            if (userRoles.includes(roleToAdd)) {
+                switchActiveRole(roleToAdd);
+                showAlert(t.msgAlreadyHasRole, 'green');
+                return;
+            }
+
+            const btn = document.getElementById('btnAddRole');
+            btn.disabled = true;
+            btn.textContent = t.btnAddingRole;
+
+            try {
+                const res = await fetch('/api/v1/users/me/roles', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${currentToken}`
+                    },
+                    body: JSON.stringify({ role: roleToAdd })
+                });
+                const data = await res.json();
+                if (!res.ok || !data.success) {
+                    throw new Error(data.error?.message || 'Failed to add role');
+                }
+
+                if (!userRoles.includes(roleToAdd)) {
+                    userRoles.push(roleToAdd);
+                }
+                switchActiveRole(roleToAdd);
+                showAlert(t.msgAddedRole, 'green');
+            } catch (err) {
+                showAlert(err.message, 'red');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = t.btnAddRoleText;
+            }
+        }
+
+        async function handleLogout() {
+            try {
+                if (currentToken) {
+                    await fetch('/api/v1/auth/logout', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': `Bearer ${currentToken}`
+                        },
+                        body: JSON.stringify({
+                            refresh_token: localStorage.getItem('sadahaq_refresh') || undefined
+                        })
+                    });
+                }
+            } catch (e) {}
+            ['sadahaq_token', 'sadahaq_refresh', 'accessToken', 'auth_token', 'sadahaq_sso_token', 'sadahaq_user', 'sadahaq_role'].forEach(k => localStorage.removeItem(k));
+            document.cookie = 'sadahaq_sso_token=; domain=.sadahaq.org; path=/; max-age=0';
+            document.cookie = 'sadahaq_user_role=; domain=.sadahaq.org; path=/; max-age=0';
+            window.location.href = '/login';
+        }
+
+        window.addEventListener('DOMContentLoaded', async () => {
+            currentToken = localStorage.getItem('sadahaq_token')
+                || localStorage.getItem('accessToken')
+                || localStorage.getItem('sadahaq_sso_token')
+                || getCookie('sadahaq_sso_token')
+                || '';
+
+            activeRole = localStorage.getItem('sadahaq_role')
+                || getCookie('sadahaq_user_role')
+                || 'buyer';
+
+            try {
+                currentUser = JSON.parse(localStorage.getItem('sadahaq_user') || 'null');
+            } catch (e) {
+                currentUser = null;
+            }
+
+            if (!currentToken && !currentUser) {
+                document.getElementById('unauthBanner').classList.remove('hidden');
+            } else if (currentUser) {
+                if (Array.isArray(currentUser.roles) && currentUser.roles.length > 0) {
+                    userRoles = currentUser.roles;
+                } else if (currentUser.role) {
+                    userRoles = [currentUser.role];
+                }
+            }
+
+            const savedLang = window.getSadahaqLang ? window.getSadahaqLang() : 'hi';
+            applyPageTranslations(savedLang);
+            await loadUserRolesFromApi();
+        });
+    </script>
+    <script src="/assets/pwa-install.js"></script>
+</body>
+</html>

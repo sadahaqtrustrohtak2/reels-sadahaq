@@ -1,0 +1,11 @@
+{
+  "app_id": "volunteers",
+  "title_en": "Disaster & Emergency Volunteers",
+  "tag_en": "Volunteers Corps",
+  "desc_en": "Official Disaster & Emergency Volunteers broadcast for volunteers on Sada Haq.",
+  "cta_url": "https://volunteers.sadahaq.org",
+  "audio_url": "/ads_inventory/volunteers/audio/volunteers_60s_audio.mp3",
+  "cover_url": "/ads_inventory/volunteers/cover_images/volunteers_cover_art.jpg",
+  "video_url": "/ads_inventory/volunteers/reels_video/volunteers_reel_60s.mp4",
+  "duration_seconds": 60.0
+}

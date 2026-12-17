@@ -1,0 +1,11 @@
+{
+  "app_id": "property",
+  "title_en": "Verified Homes & Sector Lights",
+  "tag_en": "Zero Brokerage",
+  "desc_en": "Official Verified Homes & Sector Lights broadcast for property on Sada Haq.",
+  "cta_url": "https://property.sadahaq.org",
+  "audio_url": "/ads_inventory/property/audio/property_60s_audio.mp3",
+  "cover_url": "/ads_inventory/property/cover_images/property_cover_art.jpg",
+  "video_url": "/ads_inventory/property/reels_video/property_reel_60s.mp4",
+  "duration_seconds": 60.0
+}

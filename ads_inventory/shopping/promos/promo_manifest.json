@@ -1,0 +1,11 @@
+{
+  "app_id": "shopping",
+  "title_en": "Grand Finale Zero Commission",
+  "tag_en": "Fashion Anthem",
+  "desc_en": "Official Grand Finale Zero Commission broadcast for shopping on Sada Haq.",
+  "cta_url": "https://shopping.sadahaq.org",
+  "audio_url": "/ads_inventory/shopping/audio/shopping_60s_audio.mp3",
+  "cover_url": "/ads_inventory/shopping/cover_images/shopping_cover_art.jpg",
+  "video_url": "/ads_inventory/shopping/reels_video/shopping_reel_60s.mp4",
+  "duration_seconds": 60.0
+}

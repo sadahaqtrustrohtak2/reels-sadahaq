@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg4" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF671F"/>
+      <stop offset="100%" stop-color="#C2410C"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="108" fill="url(#bg4)"/>
+  <!-- Outer White & Green Medallion Rings -->
+  <circle cx="256" cy="224" r="184" fill="#FFFFFF" stroke="#046A38" stroke-width="12"/>
+  <circle cx="256" cy="224" r="162" fill="#FFF7ED" stroke="#000080" stroke-width="5" stroke-dasharray="12 8"/>
+  <!-- Crown above Lion -->
+  <polygon points="196,108 222,72 256,98 290,72 316,108" fill="#FF671F" stroke="#000080" stroke-width="4"/>
+  <!-- Bold Heraldic Lion Face -->
+  <path d="M256 96 C338 96 382 150 374 228 C368 292 318 344 256 356 C194 344 144 292 138 228 C130 150 174 96 256 96 Z" fill="#FF671F" stroke="#7C2D12" stroke-width="5"/>
+  <!-- Mane Waves -->
+  <path d="M164 148 Q138 190 156 236 Q142 280 184 312 M348 148 Q374 190 356 236 Q370 280 328 312" fill="none" stroke="#FDE047" stroke-width="6" stroke-linecap="round"/>
+  <!-- Inner Face -->
+  <path d="M188 148 C188 124 324 124 324 148 L330 228 C330 274 298 308 256 318 C214 308 182 274 182 228 Z" fill="#FFFFFF" stroke="#7C2D12" stroke-width="4"/>
+  <!-- Eyes & Brows -->
+  <path d="M198 188 Q222 178 242 196" fill="none" stroke="#000080" stroke-width="6" stroke-linecap="round"/>
+  <path d="M314 188 Q290 178 270 196" fill="none" stroke="#000080" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="220" cy="204" r="9" fill="#FF671F"/>
+  <circle cx="220" cy="204" r="4" fill="#000080"/>
+  <circle cx="292" cy="204" r="9" fill="#FF671F"/>
+  <circle cx="292" cy="204" r="4" fill="#000080"/>
+  <!-- Nose & Whiskers -->
+  <polygon points="236,232 276,232 256,258" fill="#046A38"/>
+  <path d="M256 258 V282 M224 282 Q256 298 288 282" fill="none" stroke="#000080" stroke-width="6" stroke-linecap="round"/>
+  <line x1="194" y1="256" x2="224" y2="262" stroke="#7C2D12" stroke-width="4" stroke-linecap="round"/>
+  <line x1="194" y1="270" x2="224" y2="272" stroke="#7C2D12" stroke-width="4" stroke-linecap="round"/>
+  <line x1="318" y1="256" x2="288" y2="262" stroke="#7C2D12" stroke-width="4" stroke-linecap="round"/>
+  <line x1="318" y1="270" x2="288" y2="272" stroke="#7C2D12" stroke-width="4" stroke-linecap="round"/>
+  <!-- Arched / Ribbon Text Plate -->
+  <rect x="28" y="376" width="456" height="104" rx="30" fill="#046A38" stroke="#FFFFFF" stroke-width="6"/>
+  <text x="256" y="434" font-family="'Poppins', 'Inter', 'DejaVu Sans', sans-serif" font-size="50" font-weight="900" text-anchor="middle" fill="#FFFFFF" letter-spacing="3.5">SADAHAQ</text>
+  <text x="256" y="464" font-family="'Noto Sans Devanagari', 'FreeSans', sans-serif" font-size="22" font-weight="800" text-anchor="middle" fill="#FDE047">साद्दाहक • शेर-ए-हरियाणा मंच</text>
+</svg>

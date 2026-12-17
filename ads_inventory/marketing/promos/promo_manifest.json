@@ -1,0 +1,11 @@
+{
+  "app_id": "marketing",
+  "title_en": "Arzi Verse & Chorus Anthem",
+  "tag_en": "Sada Haq Song",
+  "desc_en": "Official Arzi Verse & Chorus Anthem broadcast for marketing on Sada Haq.",
+  "cta_url": "https://marketing.sadahaq.org",
+  "audio_url": "/ads_inventory/marketing/audio/marketing_60s_audio.mp3",
+  "cover_url": "/ads_inventory/marketing/cover_images/marketing_cover_art.jpg",
+  "video_url": "/ads_inventory/marketing/reels_video/marketing_reel_60s.mp4",
+  "duration_seconds": 60.0
+}

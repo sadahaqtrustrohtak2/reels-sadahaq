@@ -1,0 +1,11 @@
+{
+  "app_id": "biketaxi",
+  "title_en": "Fleet Transit & Bike Taxi",
+  "tag_en": "Fast Transit",
+  "desc_en": "Official Fleet Transit & Bike Taxi broadcast for biketaxi on Sada Haq.",
+  "cta_url": "https://biketaxi.sadahaq.org",
+  "audio_url": "/ads_inventory/biketaxi/audio/biketaxi_60s_audio.mp3",
+  "cover_url": "/ads_inventory/biketaxi/cover_images/biketaxi_cover_art.jpg",
+  "video_url": "/ads_inventory/biketaxi/reels_video/biketaxi_reel_60s.mp4",
+  "duration_seconds": 60.0
+}

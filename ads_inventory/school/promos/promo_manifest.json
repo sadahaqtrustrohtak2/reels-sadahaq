@@ -1,0 +1,11 @@
+{
+  "app_id": "school",
+  "title_en": "Schools & Academies Index",
+  "tag_en": "K-12 Education",
+  "desc_en": "Official Schools & Academies Index broadcast for school on Sada Haq.",
+  "cta_url": "https://school.sadahaq.org",
+  "audio_url": "/ads_inventory/school/audio/school_60s_audio.mp3",
+  "cover_url": "/ads_inventory/school/cover_images/school_cover_art.jpg",
+  "video_url": "/ads_inventory/school/reels_video/school_reel_60s.mp4",
+  "duration_seconds": 60.0
+}

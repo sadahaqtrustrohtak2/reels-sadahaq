@@ -1,0 +1,11 @@
+{
+  "app_id": "entertainment",
+  "title_en": "Cultural Rights Anthem",
+  "tag_en": "Culture & Media",
+  "desc_en": "Official Cultural Rights Anthem broadcast for entertainment on Sada Haq.",
+  "cta_url": "https://entertainment.sadahaq.org",
+  "audio_url": "/ads_inventory/entertainment/audio/entertainment_60s_audio.mp3",
+  "cover_url": "/ads_inventory/entertainment/cover_images/entertainment_cover_art.jpg",
+  "video_url": "/ads_inventory/entertainment/reels_video/entertainment_reel_60s.mp4",
+  "duration_seconds": 60.0
+}

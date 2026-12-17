@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sada Haq Reels & Ads Central Inventory Explorer | Admin Studio</title>
+  <link rel="icon" type="image/svg+xml" href="/icons/sadahaq-icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: { 50: '#FFFDF9', 100: '#FFF8F0', 200: '#F5EDE0', 300: '#EAD9C3' },
+            gold: { 400: '#E5C158', 500: '#D4AF37', 600: '#B8941F' },
+            brown: { 800: '#42281D', 900: '#2C1810', 950: '#1F110B' },
+            terracotta: { 500: '#C85A32', 600: '#A34421' },
+            forest: { 500: '#197D09', 600: '#146307' }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #2C1810;
+      color: #FFFDF9;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: rgba(44, 24, 16, 0.6);
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #D4AF37;
+      border-radius: 3px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col custom-scrollbar">
+
+  <!-- ============================================================== -->
+  <!-- 1. LOCKED GATE (POST-LOGIN ONLY: VISIBLE WHEN NOT LOGGED IN)   -->
+  <!-- ============================================================== -->
+  <div id="lockedScreen" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-brown-950 via-brown-900 to-brown-950">
+    <div class="max-w-md w-full bg-brown-900 border-2 border-gold-500 rounded-3xl p-8 shadow-2xl relative text-center">
+      
+      <!-- Brand Logo / Icon -->
+      <div class="w-16 h-16 rounded-2xl bg-gold-500/20 border-2 border-gold-400 text-3xl flex items-center justify-center mx-auto mb-4 text-gold-400 shadow-inner">
+        <i class="fa-solid fa-lock"></i>
+      </div>
+
+      <div class="inline-block px-3 py-1 rounded-full bg-gold-500/20 border border-gold-500/40 text-gold-400 text-xs font-black uppercase tracking-wider mb-2">
+        Restricted Admin Portal
+      </div>
+
+      <h1 class="text-2xl font-black text-cream-50 tracking-wide mb-1">
+        SADA HAQ REELS STUDIO
+      </h1>
+      <p class="text-xs text-cream-300 mb-6">
+        Post-login access only. Enter master password to unlock central reels inventory, folder navigation, bulk controls, and ingestion.
+      </p>
+
+      <form onsubmit="handleGateLogin(event)" class="space-y-4 text-left">
+        <div>
+          <label class="block text-xs font-extrabold text-cream-100 uppercase tracking-wider mb-1.5">
+            Master Admin Password
+          </label>
+          <div class="relative">
+            <input type="password" id="gatePasswordInput" required placeholder="Enter Saanvi... password" class="w-full pl-10 pr-4 py-3 bg-brown-950 border border-gold-500/50 rounded-xl text-sm font-mono text-cream-50 focus:outline-none focus:border-gold-400 placeholder-cream-300/40">
+            <i class="fa-solid fa-key absolute left-3.5 top-3.5 text-gold-500/70"></i>
+          </div>
+        </div>
+
+        <button type="submit" id="gateSubmitBtn" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-brown-950 font-black text-sm transition-all shadow-lg flex items-center justify-center gap-2 cursor-pointer active:scale-95">
+          <i class="fa-solid fa-unlock-keyhole"></i>
+          <span>Unlock Admin Studio</span>
+        </button>
+
+        <div id="gateErrorMsg" class="text-xs text-rose-400 text-center font-bold hidden bg-rose-950/60 p-2.5 rounded-lg border border-rose-500/40"></div>
+      </form>
+
+      <div class="mt-6 pt-4 border-t border-brown-800 text-[11px] text-cream-300/60 flex items-center justify-between">
+        <span>Sada Haq Central Governance</span>
+        <a href="https://sadahaq.org" class="hover:text-gold-400 underline">Return to Platform</a>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ============================================================== -->
+  <!-- 2. MAIN DASHBOARD (REVEALED ONLY POST-LOGIN)                   -->
+  <!-- ============================================================== -->
+  <div id="mainDashboard" class="hidden flex-1 flex flex-col">
+
+    <!-- TOP HEADER -->
+    <header class="bg-brown-900 border-b-2 border-gold-500 sticky top-0 z-40 shadow-xl backdrop-blur-md bg-opacity-95">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+
+        <!-- Left: Brand & Title -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gold-500/20 border border-gold-400 flex items-center justify-center text-xl text-gold-400">
+            🎬
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-black text-lg tracking-wider text-cream-50">SADA HAQ</span>
+              <span class="px-2 py-0.5 text-[10px] font-black rounded-full bg-gold-500/20 text-gold-400 border border-gold-500/40 uppercase">REELS CENTRAL</span>
+            </div>
+            <p class="text-[11px] text-cream-300">Central Reels Content Inventory</p>
+          </div>
+        </div>
+
+        <!-- Center: Quick Nav Tabs -->
+        <div class="flex items-center gap-2 bg-brown-950/80 p-1 rounded-xl border border-gold-500/30">
+          <button type="button" onclick="switchMainTab('explorer')" id="tabBtnExplorer" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all bg-gold-500 text-brown-950 shadow-sm flex items-center gap-2">
+            <i class="fa-solid fa-folder-tree"></i>
+            <span>Folder Explorer</span>
+          </button>
+          <button type="button" onclick="switchMainTab('manager')" id="tabBtnManager" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all text-cream-200 hover:text-gold-400 flex items-center gap-2">
+            <i class="fa-solid fa-list-check"></i>
+            <span>Bulk Reel Manager</span>
+          </button>
+          <button type="button" onclick="switchMainTab('upload')" id="tabBtnUpload" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all text-cream-200 hover:text-gold-400 flex items-center gap-2">
+            <i class="fa-solid fa-cloud-arrow-up"></i>
+            <span>Upload Studio</span>
+          </button>
+        </div>
+
+        <!-- Right: Auth Badge & Logout -->
+        <div class="flex items-center gap-3">
+          <a href="/music-demo.html" class="px-3 py-1.5 rounded-xl border border-cream-200/30 text-cream-100 hover:border-gold-400 text-xs font-bold transition flex items-center gap-1.5">
+            <i class="fa-solid fa-play text-gold-400"></i>
+            <span>Live Player</span>
+          </a>
+
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-1 rounded-full bg-forest-500/20 border border-forest-500/40 text-forest-500 text-[11px] font-black flex items-center gap-1.5">
+              <i class="fa-solid fa-lock-open text-[10px]"></i>
+              <span>Admin Unlocked</span>
+            </span>
+            <button type="button" onclick="logoutAdmin()" class="px-3 py-1.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-cream-50 font-bold text-xs transition shadow-md flex items-center gap-1">
+              <i class="fa-solid fa-arrow-right-from-bracket"></i> Logout
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- APP-SPECIFIC CONTEXT BANNER (Shown when ?app=<app_id> is active) -->
+      <div id="appScopeBanner" class="hidden bg-gradient-to-r from-amber-600/30 via-gold-500/20 to-amber-600/30 border-t border-gold-500/40 px-4 py-2 text-xs">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-gold-400 animate-pulse"></span>
+            <span class="font-extrabold text-gold-300">App Admin Panel:</span>
+            <span id="appScopeName" class="font-black text-cream-50 bg-brown-950 px-2 py-0.5 rounded font-mono">marketing</span>
+            <span class="text-cream-300 text-[11px]">— Scoped to 5 content subfolders & app-specific reels</span>
+          </div>
+          <button type="button" onclick="clearAppScope()" class="px-2.5 py-1 rounded-lg bg-brown-950 hover:bg-brown-900 border border-gold-500/50 text-gold-400 font-extrabold text-[11px] transition">
+            🌐 View All 42 Platform Apps
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN BODY -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
+
+      <!-- METRICS STRIP -->
+      <section class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3 mb-6">
+        <div class="bg-brown-900/70 border border-gold-500/30 rounded-2xl p-3.5">
+          <span class="text-[10px] font-bold text-cream-300 uppercase tracking-wider block">Total Apps</span>
+          <span class="text-2xl font-black text-gold-400" id="statApps">42</span>
+          <span class="text-[10px] text-cream-300 block">Standardized Apps</span>
+        </div>
+        <div class="bg-brown-900/70 border border-gold-500/30 rounded-2xl p-3.5">
+          <span class="text-[10px] font-bold text-cream-300 uppercase tracking-wider block">Total Folders</span>
+          <span class="text-2xl font-black text-cream-50" id="statFolders">210</span>
+          <span class="text-[10px] text-cream-300 block">5 per App</span>
+        </div>
+        <div class="bg-brown-900/70 border border-gold-500/30 rounded-2xl p-3.5">
+          <span class="text-[10px] font-bold text-cream-300 uppercase tracking-wider block">Video Reels</span>
+          <span class="text-2xl font-black text-terracotta-500" id="statVideos">43</span>
+          <span class="text-[10px] text-cream-300 block">60s MP4 Assets</span>
+        </div>
+        <div class="bg-brown-900/70 border border-gold-500/30 rounded-2xl p-3.5">
+          <span class="text-[10px] font-bold text-cream-300 uppercase tracking-wider block">Audio Tracks</span>
+          <span class="text-2xl font-black text-forest-500" id="statAudio">43</span>
+          <span class="text-[10px] text-cream-300 block">Distinct MP3s</span>
+        </div>
+        <div class="bg-brown-900/70 border border-gold-500/30 rounded-2xl p-3.5">
+          <span class="text-[10px] font-bold text-cream-300 uppercase tracking-wider block">Covers & Art</span>
+          <span class="text-2xl font-black text-gold-400" id="statCovers">85</span>
+          <span class="text-[10px] text-cream-300 block">Thumbnails & Banners</span>
+        </div>
+        <div class="bg-brown-900/70 border border-gold-500/30 rounded-2xl p-3.5">
+          <span class="text-[10px] font-bold text-cream-300 uppercase tracking-wider block">Storage Used</span>
+          <span class="text-2xl font-black text-cream-50" id="statStorage">443.4 MB</span>
+          <span class="text-[10px] text-cream-300 block">High-Speed NVMe</span>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- TAB 1: URL-WISE FOLDER EXPLORER                                -->
+      <!-- ============================================================== -->
+      <div id="paneExplorer" class="block">
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-3 mb-6 bg-brown-900/60 p-3 rounded-2xl border border-gold-500/30">
+          <div class="relative w-full sm:w-96">
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-gold-500/60 text-xs"></i>
+            <input type="text" id="explorerSearchInput" oninput="filterExplorerApps()" placeholder="Search app name or folder (e.g. legal, shopping, food)..." class="w-full pl-9 pr-3 py-2 bg-brown-950 border border-gold-500/40 rounded-xl text-xs text-cream-50 placeholder-cream-300/60 focus:outline-none focus:border-gold-400">
+          </div>
+          <div class="flex items-center gap-2 w-full sm:w-auto">
+            <span class="text-xs text-cream-300 font-bold whitespace-nowrap">Filter Content:</span>
+            <select id="folderTypeSelect" onchange="filterExplorerApps()" class="bg-brown-950 border border-gold-500/40 text-cream-50 text-xs rounded-xl px-3 py-2 focus:outline-none focus:border-gold-400">
+              <option value="all">All 5 Content Folders</option>
+              <option value="reels_video">🎬 reels_video/ (MP4)</option>
+              <option value="audio">🎵 audio/ (MP3)</option>
+              <option value="cover_images">🖼️ cover_images/ (JPG)</option>
+              <option value="banners">📢 banners/</option>
+              <option value="promos">✨ promos/</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="explorerAppsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- ============================================================== -->
+      <!-- TAB 2: BULK REEL MANAGER (HIDE / VIEW)                         -->
+      <!-- ============================================================== -->
+      <div id="paneManager" class="hidden">
+        <div class="p-4 bg-brown-900/90 border border-gold-500/40 rounded-2xl mb-4 flex flex-wrap items-center justify-between gap-3 shadow-lg">
+          <div class="flex items-center gap-3">
+            <label class="flex items-center gap-2 cursor-pointer font-bold text-xs text-cream-100">
+              <input type="checkbox" id="selectAllReelsCb" onchange="toggleSelectAllReels()" class="w-4 h-4 rounded text-gold-500 border-gold-500/50 bg-brown-950 focus:ring-0">
+              <span>Select All (<span id="selectedReelsCount">0</span> selected)</span>
+            </label>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <select id="managerAppFilter" onchange="loadManagerReels()" class="bg-brown-950 border border-gold-500/40 text-cream-50 text-xs rounded-xl px-3 py-1.5 focus:outline-none focus:border-gold-400">
+              <option value="all">All Apps</option>
+            </select>
+            <select id="managerStatusFilter" onchange="loadManagerReels()" class="bg-brown-950 border border-gold-500/40 text-cream-50 text-xs rounded-xl px-3 py-1.5 focus:outline-none focus:border-gold-400">
+              <option value="all">Status: All</option>
+              <option value="active">Active Only</option>
+              <option value="hidden">Hidden Only</option>
+            </select>
+            <button type="button" onclick="executeBulkStatusChange(true)" class="px-3.5 py-1.5 rounded-xl bg-forest-500 hover:bg-forest-600 text-cream-50 font-bold text-xs transition shadow-md flex items-center gap-1.5">
+              <i class="fa-solid fa-eye"></i>
+              <span>Make Selected Visible</span>
+            </button>
+            <button type="button" onclick="executeBulkStatusChange(false)" class="px-3.5 py-1.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-cream-50 font-bold text-xs transition shadow-md flex items-center gap-1.5">
+              <i class="fa-solid fa-eye-slash"></i>
+              <span>Hide Selected Reels</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-brown-900/60 border border-gold-500/30 rounded-2xl overflow-hidden shadow-xl">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-brown-950 border-b border-gold-500/30 text-gold-400 uppercase font-black tracking-wider text-[11px]">
+                <tr>
+                  <th class="py-3 px-4 w-10 text-center">Sel</th>
+                  <th class="py-3 px-4">Reel / Track Details</th>
+                  <th class="py-3 px-4">App Target</th>
+                  <th class="py-3 px-4">Audio Stream</th>
+                  <th class="py-3 px-4">Video Asset</th>
+                  <th class="py-3 px-4 text-center">Status</th>
+                  <th class="py-3 px-4 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="managerReelsTbody" class="divide-y divide-brown-800/60">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================================== -->
+      <!-- TAB 3: UPLOAD STUDIO (LOCAL & GDRIVE)                          -->
+      <!-- ============================================================== -->
+      <div id="paneUpload" class="hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+          <!-- Method 1: Local File Ingestion -->
+          <div class="bg-brown-900/70 border border-gold-500/30 rounded-2xl p-5 shadow-lg">
+            <div class="flex items-center gap-3 mb-4 border-b border-brown-800 pb-3">
+              <div class="w-10 h-10 rounded-xl bg-terracotta-500/20 border border-terracotta-500 text-terracotta-500 flex items-center justify-center text-lg">
+                <i class="fa-solid fa-laptop"></i>
+              </div>
+              <div>
+                <h3 class="font-black text-sm text-cream-50">Upload from Local Machine</h3>
+                <p class="text-[11px] text-cream-300">Upload video MP4, audio MP3, or artwork into app folder</p>
+              </div>
+            </div>
+
+            <form id="localUploadForm" onsubmit="handleLocalUpload(event)" class="space-y-4">
+              <div>
+                <label class="block text-xs font-bold text-cream-200 mb-1">Target Platform App *</label>
+                <select id="localAppSelect" required class="w-full bg-brown-950 border border-gold-500/40 rounded-xl px-3 py-2 text-xs text-cream-50 focus:outline-none focus:border-gold-400 font-mono">
+                  <!-- Populated dynamically -->
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-cream-200 mb-1">Target Content Subfolder *</label>
+                <select id="localContentTypeSelect" required class="w-full bg-brown-950 border border-gold-500/40 rounded-xl px-3 py-2 text-xs text-cream-50 focus:outline-none focus:border-gold-400">
+                  <option value="reels_video">🎬 reels_video/ (Auto-extracts MP3 audio & cover art thumbnail)</option>
+                  <option value="audio">🎵 audio/ (MP3 Audio Track)</option>
+                  <option value="cover_images">🖼️ cover_images/ (Album Art / Thumbnail JPG)</option>
+                  <option value="banners">📢 banners/ (Marketing Display Banners)</option>
+                  <option value="promos">✨ promos/ (Promo Material)</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-cream-200 mb-1">Choose File *</label>
+                <div onclick="document.getElementById('localFileInput').click()" class="border-2 border-dashed border-gold-500/40 rounded-2xl p-6 text-center cursor-pointer hover:border-gold-400 transition bg-brown-950/40">
+                  <i class="fa-solid fa-cloud-arrow-up text-gold-400 text-2xl mb-2"></i>
+                  <p class="text-xs font-bold text-cream-100" id="localFileLabel">Click or drag file here</p>
+                  <p class="text-[10px] text-cream-300 mt-1">Supports .mp4, .mp3, .jpg, .png (Max 100 MB)</p>
+                  <input type="file" id="localFileInput" required onchange="onLocalFileChosen()" class="hidden" accept="video/mp4,video/*,audio/mpeg,audio/*,image/*">
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-bold text-cream-200 mb-1">Reel / Track Title</label>
+                  <input type="text" id="localTitleInput" placeholder="e.g. Legal Justice 60s Anthem" class="w-full bg-brown-950 border border-gold-500/40 rounded-xl px-3 py-2 text-xs text-cream-50 focus:outline-none focus:border-gold-400">
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-cream-200 mb-1">Category / Tag</label>
+                  <input type="text" id="localTagInput" placeholder="e.g. Official Reel" class="w-full bg-brown-950 border border-gold-500/40 rounded-xl px-3 py-2 text-xs text-cream-50 focus:outline-none focus:border-gold-400">
+                </div>
+              </div>
+
+              <button type="submit" id="localSubmitBtn" class="w-full py-2.5 rounded-xl bg-gold-500 hover:bg-gold-600 text-brown-950 font-black text-xs transition shadow-md flex items-center justify-center gap-2 cursor-pointer">
+                <i class="fa-solid fa-upload"></i>
+                <span>Upload to Inventory Folder</span>
+              </button>
+              <div id="localUploadMsg" class="text-xs font-bold text-center mt-2 hidden"></div>
+            </form>
+          </div>
+
+          <!-- Method 2: Google Drive Ingestion -->
+          <div class="bg-brown-900/70 border border-gold-500/30 rounded-2xl p-5 shadow-lg">
+            <div class="flex items-center gap-3 mb-4 border-b border-brown-800 pb-3">
+              <div class="w-10 h-10 rounded-xl bg-gold-500/20 border border-gold-400 text-gold-400 flex items-center justify-center text-lg">
+                <i class="fa-brands fa-google-drive"></i>
+              </div>
+              <div>
+                <h3 class="font-black text-sm text-cream-50">Import from Google Drive</h3>
+                <p class="text-[11px] text-cream-300">Paste public Google Drive share link to ingest directly</p>
+              </div>
+            </div>
+
+            <form id="gdriveUploadForm" onsubmit="handleGDriveUpload(event)" class="space-y-4">
+              <div>
+                <label class="block text-xs font-bold text-cream-200 mb-1">Google Drive Sharing Link *</label>
+                <input type="url" id="gdriveUrlInput" required placeholder="https://drive.google.com/file/d/1A2B3C.../view?usp=sharing" class="w-full bg-brown-950 border border-gold-500/40 rounded-xl px-3 py-2 text-xs text-cream-50 focus:outline-none focus:border-gold-400 font-mono">
+                <span class="text-[10px] text-cream-300 block mt-1">Make sure access is set to 'Anyone with the link can view'</span>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-cream-200 mb-1">Target Platform App *</label>
+                <select id="gdriveAppSelect" required class="w-full bg-brown-950 border border-gold-500/40 rounded-xl px-3 py-2 text-xs text-cream-50 focus:outline-none focus:border-gold-400 font-mono">
+                  <!-- Populated dynamically -->
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-cream-200 mb-1">Target Content Subfolder *</label>
+                <select id="gdriveContentTypeSelect" required class="w-full bg-brown-950 border border-gold-500/40 rounded-xl px-3 py-2 text-xs text-cream-50 focus:outline-none focus:border-gold-400">
+                  <option value="reels_video">🎬 reels_video/ (Auto-extracts MP3 audio & cover art thumbnail)</option>
+                  <option value="audio">🎵 audio/ (MP3 Audio Track)</option>
+                  <option value="cover_images">🖼️ cover_images/ (Album Art / Thumbnail JPG)</option>
+                  <option value="banners">📢 banners/ (Marketing Banners)</option>
+                  <option value="promos">✨ promos/ (Campaign Promos)</option>
+                </select>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-bold text-cream-200 mb-1">Reel / Track Title</label>
+                  <input type="text" id="gdriveTitleInput" placeholder="e.g. Diwalifest 60s Promo" class="w-full bg-brown-950 border border-gold-500/40 rounded-xl px-3 py-2 text-xs text-cream-50 focus:outline-none focus:border-gold-400">
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-cream-200 mb-1">Category / Tag</label>
+                  <input type="text" id="gdriveTagInput" placeholder="e.g. GDrive Campaign" class="w-full bg-brown-950 border border-gold-500/40 rounded-xl px-3 py-2 text-xs text-cream-50 focus:outline-none focus:border-gold-400">
+                </div>
+              </div>
+
+              <button type="submit" id="gdriveSubmitBtn" class="w-full py-2.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-cream-50 font-black text-xs transition shadow-md flex items-center justify-center gap-2 cursor-pointer">
+                <i class="fa-solid fa-cloud-arrow-down"></i>
+                <span>Download & Ingest from Google Drive</span>
+              </button>
+              <div id="gdriveUploadMsg" class="text-xs font-bold text-center mt-2 hidden"></div>
+            </form>
+          </div>
+
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- JAVASCRIPT LOGIC ENGINE -->
+  <script>
+    let currentAdminPassword = localStorage.getItem('sadahaq_admin_pwd') || '';
+    let inventoryData = null;
+    let reelsData = [];
+    let selectedReelIds = new Set();
+    let scopedAppId = null;
+
+    // Check query params on load (e.g. ?app=marketing)
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.has('app')) {
+      scopedAppId = urlParams.get('app').toLowerCase().trim();
+    }
+
+    async function init() {
+      // Check if already authenticated with valid master password
+      if (currentAdminPassword === 'Saanvi02052016@') {
+        showDashboard();
+      } else {
+        showLockedGate();
+      }
+    }
+
+    function showLockedGate() {
+      document.getElementById('lockedScreen').classList.remove('hidden');
+      document.getElementById('mainDashboard').classList.add('hidden');
+      document.getElementById('gatePasswordInput').focus();
+    }
+
+    function showDashboard() {
+      document.getElementById('lockedScreen').classList.add('hidden');
+      document.getElementById('mainDashboard').classList.remove('hidden');
+
+      // Update Scoped App Banner if ?app= was passed
+      if (scopedAppId) {
+        const banner = document.getElementById('appScopeBanner');
+        const nameEl = document.getElementById('appScopeName');
+        if (banner) banner.classList.remove('hidden');
+        if (nameEl) nameEl.textContent = scopedAppId;
+      }
+
+      loadInventorySummary();
+      loadManagerReels();
+    }
+
+    async function handleGateLogin(e) {
+      e.preventDefault();
+      const pwd = document.getElementById('gatePasswordInput').value;
+      const err = document.getElementById('gateErrorMsg');
+      const btn = document.getElementById('gateSubmitBtn');
+
+      err.classList.add('hidden');
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Authenticating...';
+
+      try {
+        const res = await fetch('/api/v1/admin/auth', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ password: pwd })
+        });
+        const data = await res.json();
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-unlock-keyhole"></i> <span>Unlock Admin Studio</span>';
+
+        if (res.ok && data.status === 'authenticated') {
+          currentAdminPassword = pwd;
+          localStorage.setItem('sadahaq_admin_pwd', pwd);
+          showDashboard();
+        } else {
+          err.textContent = 'Invalid Master Password. Access Denied.';
+          err.classList.remove('hidden');
+        }
+      } catch (err2) {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-unlock-keyhole"></i> <span>Unlock Admin Studio</span>';
+        if (pwd === 'Saanvi02052016@') {
+          currentAdminPassword = pwd;
+          localStorage.setItem('sadahaq_admin_pwd', pwd);
+          showDashboard();
+        } else {
+          err.textContent = 'Network authentication error.';
+          err.classList.remove('hidden');
+        }
+      }
+    }
+
+    function logoutAdmin() {
+      currentAdminPassword = '';
+      localStorage.removeItem('sadahaq_admin_pwd');
+      showLockedGate();
+    }
+
+    function clearAppScope() {
+      scopedAppId = null;
+      window.history.replaceState({}, '', window.location.pathname);
+      const banner = document.getElementById('appScopeBanner');
+      if (banner) banner.classList.add('hidden');
+      renderExplorerGrid();
+      loadManagerReels();
+    }
+
+    function switchMainTab(tab) {
+      const tabs = ['explorer', 'manager', 'upload'];
+      tabs.forEach(t => {
+        const pane = document.getElementById('pane' + t.charAt(0).toUpperCase() + t.slice(1));
+        const btn = document.getElementById('tabBtn' + t.charAt(0).toUpperCase() + t.slice(1));
+        if (t === tab) {
+          pane.classList.remove('hidden');
+          btn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all bg-gold-500 text-brown-950 shadow-sm flex items-center gap-2';
+        } else {
+          pane.classList.add('hidden');
+          btn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all text-cream-200 hover:text-gold-400 flex items-center gap-2';
+        }
+      });
+    }
+
+    async function loadInventorySummary() {
+      try {
+        const res = await fetch('/api/v1/inventory/summary');
+        inventoryData = await res.json();
+
+        document.getElementById('statApps').textContent = inventoryData.total_apps;
+        document.getElementById('statFolders').textContent = inventoryData.total_apps * 5;
+        document.getElementById('statStorage').textContent = inventoryData.total_storage_mb + ' MB';
+        if (inventoryData.category_counts) {
+          document.getElementById('statVideos').textContent = inventoryData.category_counts.reels_video || 43;
+          document.getElementById('statAudio').textContent = inventoryData.category_counts.audio || 43;
+          document.getElementById('statCovers').textContent = inventoryData.category_counts.cover_images || 85;
+        }
+
+        populateAppDropdowns();
+        renderExplorerGrid();
+      } catch (err) {
+        console.error('Failed loading inventory summary:', err);
+      }
+    }
+
+    function populateAppDropdowns() {
+      if (!inventoryData) return;
+      const selects = [document.getElementById('localAppSelect'), document.getElementById('gdriveAppSelect'), document.getElementById('managerAppFilter')];
+      selects.forEach(sel => {
+        if (!sel) return;
+        const currentVal = sel.value;
+        sel.innerHTML = sel.id === 'managerAppFilter' ? '<option value="all">All Apps</option>' : '';
+        Object.keys(inventoryData.apps).forEach(appId => {
+          const opt = document.createElement('option');
+          opt.value = appId;
+          opt.textContent = `${appId.toUpperCase()} (${inventoryData.apps[appId].app_name})`;
+          if (scopedAppId && appId === scopedAppId) {
+            opt.selected = true;
+          }
+          sel.appendChild(opt);
+        });
+        if (currentVal && !scopedAppId) sel.value = currentVal;
+      });
+    }
+
+    function renderExplorerGrid() {
+      const grid = document.getElementById('explorerAppsGrid');
+      if (!grid || !inventoryData) return;
+      grid.innerHTML = '';
+
+      let appKeys = Object.keys(inventoryData.apps);
+      if (scopedAppId && inventoryData.apps[scopedAppId]) {
+        appKeys = [scopedAppId];
+      }
+
+      appKeys.forEach(appId => {
+        const app = inventoryData.apps[appId];
+        const card = document.createElement('div');
+        card.className = 'bg-brown-900/80 border border-gold-500/30 hover:border-gold-400 rounded-2xl p-4 transition-all duration-200 shadow-md flex flex-col justify-between';
+
+        let subfoldersHtml = '';
+        const types = ['reels_video', 'audio', 'cover_images', 'banners', 'promos'];
+        const typeIcons = {
+          reels_video: '🎬',
+          audio: '🎵',
+          cover_images: '🖼️',
+          banners: '📢',
+          promos: '✨'
+        };
+
+        types.forEach(ct => {
+          const ctData = app.content_types[ct] || { file_count: 0, folder_url: '#' };
+          subfoldersHtml += `
+            <div class="flex items-center justify-between p-2 rounded-xl bg-brown-950/60 border border-gold-500/20 text-xs hover:border-gold-400/50 transition">
+              <div class="flex items-center gap-2 truncate">
+                <span>${typeIcons[ct]}</span>
+                <span class="font-mono text-cream-100">${ct}/</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded-full bg-forest-500/20 text-forest-500 font-extrabold text-[10px]">${ctData.file_count} files</span>
+                <a href="${ctData.folder_url}" target="_blank" class="text-gold-400 hover:text-gold-300 text-[11px]" title="Direct Folder URL">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+              </div>
+            </div>
+          `;
+        });
+
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="font-mono text-xs font-bold text-gold-400 bg-gold-500/10 px-2 py-0.5 rounded border border-gold-500/30">${app.app_id}</span>
+              <a href="${app.folder_url}" target="_blank" class="text-[10px] text-cream-300 hover:text-gold-400 underline font-mono flex items-center gap-1">
+                <span>Root URL</span> <i class="fa-solid fa-external-link text-[8px]"></i>
+              </a>
+            </div>
+            <h4 class="font-black text-sm text-cream-50 mb-1">${app.app_name}</h4>
+            <p class="text-[11px] text-cream-300 mb-3">${app.total_files} active media files ingested</p>
+
+            <div class="space-y-1.5 pt-2 border-t border-brown-800">
+              ${subfoldersHtml}
+            </div>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-brown-800 flex items-center justify-between text-xs">
+            <a href="https://${app.app_id}.sadahaq.org" target="_blank" class="text-gold-400 hover:text-gold-300 font-bold flex items-center gap-1">
+              <span>Visit App</span> <i class="fa-solid fa-arrow-right text-[10px]"></i>
+            </a>
+            <button type="button" onclick="openAppUpload('${app.app_id}')" class="px-2.5 py-1 rounded-lg bg-gold-500/20 hover:bg-gold-500/30 text-gold-400 font-bold text-[11px] border border-gold-500/40">
+              + Ingest Asset
+            </button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function filterExplorerApps() {
+      if (!inventoryData) return;
+      const q = document.getElementById('explorerSearchInput').value.toLowerCase().trim();
+      const filtered = {};
+      Object.entries(inventoryData.apps).forEach(([k, v]) => {
+        if (k.toLowerCase().includes(q) || v.app_name.toLowerCase().includes(q)) {
+          filtered[k] = v;
+        }
+      });
+      const tempInv = inventoryData;
+      inventoryData = { ...tempInv, apps: filtered };
+      renderExplorerGrid();
+      inventoryData = tempInv;
+    }
+
+    function openAppUpload(appId) {
+      switchMainTab('upload');
+      const localSel = document.getElementById('localAppSelect');
+      const gdriveSel = document.getElementById('gdriveAppSelect');
+      if (localSel) localSel.value = appId;
+      if (gdriveSel) gdriveSel.value = appId;
+    }
+
+    async function loadManagerReels() {
+      const app = scopedAppId || document.getElementById('managerAppFilter').value || 'all';
+      const status = document.getElementById('managerStatusFilter').value || 'all';
+      try {
+        const res = await fetch(`/api/v1/admin/reels?app=${encodeURIComponent(app)}&status=${encodeURIComponent(status)}`);
+        const data = await res.json();
+        reelsData = data.reels || [];
+        renderManagerReelsTable();
+      } catch (err) {
+        console.error('Failed loading reels for manager:', err);
+      }
+    }
+
+    function renderManagerReelsTable() {
+      const tbody = document.getElementById('managerReelsTbody');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+
+      if (!reelsData.length) {
+        tbody.innerHTML = '<tr><td colspan="7" class="py-8 text-center text-xs text-cream-300">No reels found matching current filter.</td></tr>';
+        return;
+      }
+
+      reelsData.forEach(r => {
+        const isChecked = selectedReelIds.has(r.id);
+        const isActive = r.is_active !== false;
+
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-brown-950/40 transition';
+        tr.innerHTML = `
+          <td class="py-3 px-4 text-center">
+            <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleReelRowSelection('${r.id}', this)" class="w-4 h-4 rounded text-gold-500 border-gold-500/50 bg-brown-950 focus:ring-0 cursor-pointer">
+          </td>
+          <td class="py-3 px-4">
+            <div class="flex items-center gap-3">
+              <img src="${r.thumbnail_url || '/ads_inventory/marketing/cover_images/marketing_cover_art.jpg'}" class="w-10 h-10 object-cover rounded-lg border border-gold-500/40 shadow" alt="thumb">
+              <div>
+                <span class="font-extrabold text-cream-50 block">${r.title_en || r.id}</span>
+                <span class="text-[10px] text-cream-300 font-mono">${r.id}</span>
+              </div>
+            </div>
+          </td>
+          <td class="py-3 px-4">
+            <span class="px-2 py-0.5 rounded-full bg-gold-500/20 text-gold-400 font-bold font-mono text-[10px]">${r.app_target}</span>
+          </td>
+          <td class="py-3 px-4 text-[11px] font-mono">
+            <a href="${r.audio_url}" target="_blank" class="text-forest-500 hover:underline flex items-center gap-1 truncate max-w-[140px]" title="${r.audio_url}">
+              <i class="fa-solid fa-volume-high"></i> ${r.audio_url ? r.audio_url.split('/').pop() : 'none'}
+            </a>
+          </td>
+          <td class="py-3 px-4 text-[11px] font-mono">
+            <a href="${r.video_url}" target="_blank" class="text-gold-400 hover:underline flex items-center gap-1 truncate max-w-[140px]" title="${r.video_url}">
+              <i class="fa-solid fa-film"></i> ${r.video_url ? r.video_url.split('/').pop() : 'none'}
+            </a>
+          </td>
+          <td class="py-3 px-4 text-center">
+            <span class="px-2.5 py-1 rounded-full text-[10px] font-black ${isActive ? 'bg-forest-500/20 text-forest-500 border border-forest-500/40' : 'bg-terracotta-500/20 text-terracotta-500 border border-terracotta-500/40'}">
+              ${isActive ? '✓ VISIBLE' : '✕ HIDDEN'}
+            </span>
+          </td>
+          <td class="py-3 px-4 text-right">
+            <button type="button" onclick="singleReelStatusToggle('${r.id}', ${!isActive})" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border transition ${isActive ? 'bg-brown-950 border-terracotta-500/50 text-terracotta-500 hover:bg-terracotta-500 hover:text-cream-50' : 'bg-forest-500 border-forest-500 text-cream-50 hover:bg-forest-600'}">
+              ${isActive ? 'Hide' : 'Show'}
+            </button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function toggleReelRowSelection(id, cb) {
+      if (cb.checked) selectedReelIds.add(id);
+      else selectedReelIds.delete(id);
+      document.getElementById('selectedReelsCount').textContent = selectedReelIds.size;
+    }
+
+    function toggleSelectAllReels() {
+      const cb = document.getElementById('selectAllReelsCb');
+      if (cb.checked) {
+        reelsData.forEach(r => selectedReelIds.add(r.id));
+      } else {
+        selectedReelIds.clear();
+      }
+      document.getElementById('selectedReelsCount').textContent = selectedReelIds.size;
+      renderManagerReelsTable();
+    }
+
+    async function singleReelStatusToggle(id, newStatus) {
+      await executeStatusUpdate([id], newStatus);
+    }
+
+    async function executeBulkStatusChange(newStatus) {
+      if (selectedReelIds.size === 0) {
+        alert('Please select at least one reel using the checkboxes.');
+        return;
+      }
+      await executeStatusUpdate(Array.from(selectedReelIds), newStatus);
+    }
+
+    async function executeStatusUpdate(ids, is_active) {
+      try {
+        const res = await fetch('/api/v1/admin/reels/bulk-status', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            reel_ids: ids,
+            is_active: is_active,
+            password: currentAdminPassword
+          })
+        });
+        const data = await res.json();
+        if (data.status === 'success') {
+          alert(`Success: Updated ${data.updated_count} reels to ${is_active ? 'Visible' : 'Hidden'}!`);
+          selectedReelIds.clear();
+          document.getElementById('selectedReelsCount').textContent = '0';
+          document.getElementById('selectAllReelsCb').checked = false;
+          loadManagerReels();
+        } else {
+          alert(data.detail || 'Status update failed.');
+        }
+      } catch (err) {
+        alert('Network error updating status.');
+      }
+    }
+
+    function onLocalFileChosen() {
+      const inp = document.getElementById('localFileInput');
+      const lbl = document.getElementById('localFileLabel');
+      if (inp.files && inp.files[0]) {
+        lbl.textContent = inp.files[0].name + ` (${(inp.files[0].size / (1024*1024)).toFixed(2)} MB)`;
+      }
+    }
+
+    async function handleLocalUpload(e) {
+      e.preventDefault();
+      const inp = document.getElementById('localFileInput');
+      if (!inp.files || !inp.files[0]) {
+        alert('Please choose a file to upload.');
+        return;
+      }
+
+      const btn = document.getElementById('localSubmitBtn');
+      const msg = document.getElementById('localUploadMsg');
+      btn.disabled = true;
+      msg.className = 'text-xs font-bold text-center mt-2 text-gold-400 block';
+      msg.textContent = 'Uploading and generating audio/thumbnail...';
+
+      const formData = new FormData();
+      formData.append('file', inp.files[0]);
+      formData.append('app_id', document.getElementById('localAppSelect').value);
+      formData.append('content_type', document.getElementById('localContentTypeSelect').value);
+      formData.append('title', document.getElementById('localTitleInput').value);
+      formData.append('tag', document.getElementById('localTagInput').value);
+      formData.append('password', currentAdminPassword);
+
+      try {
+        const res = await fetch('/api/v1/admin/upload/local', {
+          method: 'POST',
+          body: formData
+        });
+        const data = await res.json();
+        if (data.status === 'success') {
+          msg.className = 'text-xs font-bold text-center mt-2 text-forest-500 block';
+          msg.textContent = `✓ Uploaded successfully into ${data.app_id}/${data.content_type}/!`;
+          alert(`Success! File saved to ${data.file_url}.`);
+          loadInventorySummary();
+          loadManagerReels();
+          e.target.reset();
+        } else {
+          msg.className = 'text-xs font-bold text-center mt-2 text-terracotta-500 block';
+          msg.textContent = data.detail || 'Upload failed.';
+        }
+      } catch (err) {
+        msg.className = 'text-xs font-bold text-center mt-2 text-terracotta-500 block';
+        msg.textContent = 'Upload error: ' + err.message;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function handleGDriveUpload(e) {
+      e.preventDefault();
+      const btn = document.getElementById('gdriveSubmitBtn');
+      const msg = document.getElementById('gdriveUploadMsg');
+      btn.disabled = true;
+      msg.className = 'text-xs font-bold text-center mt-2 text-gold-400 block';
+      msg.textContent = 'Downloading from Google Drive and extracting audio/thumbnail...';
+
+      const payload = {
+        gdrive_url: document.getElementById('gdriveUrlInput').value,
+        app_id: document.getElementById('gdriveAppSelect').value,
+        content_type: document.getElementById('gdriveContentTypeSelect').value,
+        title: document.getElementById('gdriveTitleInput').value,
+        tag: document.getElementById('gdriveTagInput').value,
+        password: currentAdminPassword
+      };
+
+      try {
+        const res = await fetch('/api/v1/admin/upload/gdrive', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (data.status === 'success') {
+          msg.className = 'text-xs font-bold text-center mt-2 text-forest-500 block';
+          msg.textContent = `✓ Google Drive asset imported into ${data.app_id}/${data.content_type}/!`;
+          alert(`Google Drive import complete! File available at ${data.file_url}`);
+          loadInventorySummary();
+          loadManagerReels();
+          e.target.reset();
+        } else {
+          msg.className = 'text-xs font-bold text-center mt-2 text-terracotta-500 block';
+          msg.textContent = data.detail || 'Google Drive import failed.';
+        }
+      } catch (err) {
+        msg.className = 'text-xs font-bold text-center mt-2 text-terracotta-500 block';
+        msg.textContent = 'Import error: ' + err.message;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => init());
+  </script>
+</body>
+</html>

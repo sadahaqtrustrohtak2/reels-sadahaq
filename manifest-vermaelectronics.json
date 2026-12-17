@@ -1,0 +1,46 @@
+{
+  "name": "Bhaia'mobile by verma electronics",
+  "short_name": "Bhaia'mobile",
+  "description": "Bhaia'mobile by verma electronics — Complete Bhatia Mobile (The Phone Studio) Product Catalog, Dealer NLC Lookup, Investor Filings & ROC Portal on vermaelectronics.sadahaq.org",
+  "id": "https://vermaelectronics.sadahaq.org/?pwa=install",
+  "start_url": "/?pwa=install",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FF671F",
+  "theme_color": "#FF671F",
+  "lang": "hi",
+  "dir": "ltr",
+  "categories": ["shopping", "business", "finance", "utilities"],
+  "icons": [
+    {
+      "src": "/icons/bhatia-verma-icon.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Mobile Catalog (207 Products)",
+      "short_name": "Catalog",
+      "description": "Browse all 207 harvested smartphones, watches & accessories",
+      "url": "/?tab=catalog#vermaelectronics",
+      "icons": [{ "src": "/icons/bhatia-verma-icon.svg", "sizes": "192x192", "type": "image/svg+xml" }]
+    },
+    {
+      "name": "Dealer NLC & App Simulator",
+      "short_name": "Dealer NLC",
+      "description": "Open Bhaia'mobile Dealer NLC & Stock Utilization Simulator",
+      "url": "/?tab=pwa#vermaelectronics",
+      "icons": [{ "src": "/icons/bhatia-verma-icon.svg", "sizes": "192x192", "type": "image/svg+xml" }]
+    },
+    {
+      "name": "ROC & 758 PDF Filings",
+      "short_name": "ROC & Filings",
+      "description": "View Company ROC (L32109GJ2008PLC053336) & 758 BSE/AGM PDFs",
+      "url": "/?tab=roc#vermaelectronics",
+      "icons": [{ "src": "/icons/bhatia-verma-icon.svg", "sizes": "192x192", "type": "image/svg+xml" }]
+    }
+  ]
+}

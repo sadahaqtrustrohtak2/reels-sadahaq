@@ -1,0 +1,11 @@
+{
+  "app_id": "food",
+  "title_en": "Grand Festive Cafe & Food",
+  "tag_en": "Food Delivery",
+  "desc_en": "Official Grand Festive Cafe & Food broadcast for food on Sada Haq.",
+  "cta_url": "https://food.sadahaq.org",
+  "audio_url": "/ads_inventory/food/audio/food_60s_audio.mp3",
+  "cover_url": "/ads_inventory/food/cover_images/food_cover_art.jpg",
+  "video_url": "/ads_inventory/food/reels_video/food_reel_60s.mp4",
+  "duration_seconds": 60.0
+}

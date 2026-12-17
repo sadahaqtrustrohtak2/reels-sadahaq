@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sadahaq Reels & YouTube-Music Player Demo</title>
+  <style>
+    body {
+      background: #FFF8F0;
+      color: #2C1810;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      margin: 0;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .demo-header {
+      text-align: center;
+      margin-bottom: 20px;
+      max-width: 640px;
+    }
+    .demo-header h1 {
+      font-size: 24px;
+      color: #2C1810;
+      margin-bottom: 8px;
+    }
+    .demo-header p {
+      font-size: 14px;
+      color: #5C4033;
+    }
+    .app-select-bar {
+      margin-bottom: 20px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .app-btn {
+      padding: 6px 12px;
+      border-radius: 12px;
+      border: 1px solid #D4AF37;
+      background: #FFFDF9;
+      color: #2C1810;
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .app-btn:hover {
+      background: #D4AF37;
+      color: #FFF;
+    }
+  </style>
+  <link rel="stylesheet" href="/embed/sadahaq-reels.css">
+</head>
+<body>
+  <div class="demo-header">
+    <h1>Sadahaq Dual-Mode Reels & Music Player</h1>
+    <p>Switch between YouTube-Music Style Audio (rotating vinyl, waveform, ambient glow) and Full-Motion 60s MP4 Reels with 42 distinct migrated audio and video tracks.</p>
+  </div>
+
+  <div class="app-select-bar">
+    <button class="app-btn" onclick="SadahaqReels.init({app:'all'})">All Platform (42 Tracks)</button>
+    <button class="app-btn" onclick="SadahaqReels.init({app:'food'})">Food & Dining</button>
+    <button class="app-btn" onclick="SadahaqReels.init({app:'shopping'})">Shopping & Boutiques</button>
+    <button class="app-btn" onclick="SadahaqReels.init({app:'vermaelectronics'})">Verma Electronics</button>
+    <button class="app-btn" onclick="SadahaqReels.init({app:'marketing'})">Marketing Anthems</button>
+    <button class="app-btn" onclick="SadahaqReels.init({app:'rti'})">RTI Haryana</button>
+  </div>
+
+  <!-- Player Mount Container -->
+  <div id="sadahaqReels" data-app="all"></div>
+
+  <script src="/embed/sadahaq-reels.js"></script>
+</body>
+</html>

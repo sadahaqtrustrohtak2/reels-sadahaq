@@ -1,0 +1,11 @@
+{
+  "app_id": "civic",
+  "title_en": "Civic Vigilance & Public Action",
+  "tag_en": "Civic Action",
+  "desc_en": "Official Civic Vigilance & Public Action broadcast for civic on Sada Haq.",
+  "cta_url": "https://civic.sadahaq.org",
+  "audio_url": "/ads_inventory/civic/audio/civic_60s_audio.mp3",
+  "cover_url": "/ads_inventory/civic/cover_images/civic_cover_art.jpg",
+  "video_url": "/ads_inventory/civic/reels_video/civic_reel_60s.mp4",
+  "duration_seconds": 60.0
+}

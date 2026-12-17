@@ -1,0 +1,11 @@
+{
+  "app_id": "rti",
+  "title_en": "Haryana RTI Administrative Service",
+  "tag_en": "RTI Haryana",
+  "desc_en": "Official Haryana RTI Administrative Service broadcast for rti on Sada Haq.",
+  "cta_url": "https://rti.sadahaq.org",
+  "audio_url": "/ads_inventory/rti/audio/rti_60s_audio.mp3",
+  "cover_url": "/ads_inventory/rti/cover_images/rti_cover_art.jpg",
+  "video_url": "/ads_inventory/rti/reels_video/rti_reel_60s.mp4",
+  "duration_seconds": 60.0
+}

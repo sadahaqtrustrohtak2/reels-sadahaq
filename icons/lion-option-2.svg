@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bg2" cx="50%" cy="40%" r="65%">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#090D16"/>
+    </radialGradient>
+    <linearGradient id="gold2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDE047"/>
+      <stop offset="45%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#EA580C"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="108" fill="url(#bg2)"/>
+  <!-- Top & Bottom Tricolor Accents -->
+  <path d="M108 0 H404 C463 0 512 49 512 108 V18 H0 V108 C0 49 49 0 108 0 Z" fill="#FF671F"/>
+  <circle cx="256" cy="216" r="168" fill="none" stroke="url(#gold2)" stroke-width="5" stroke-dasharray="14 8" opacity="0.55"/>
+  <circle cx="256" cy="216" r="150" fill="#0F172A" stroke="url(#gold2)" stroke-width="6"/>
+  <!-- Regal Geometric Lion Mane -->
+  <path d="M256 48 L294 74 L342 68 L360 112 L404 128 L394 176 L424 216 L392 256 L402 302 L354 322 L336 362 L288 356 L256 382 L224 356 L176 362 L158 322 L110 302 L120 256 L88 216 L118 176 L108 128 L152 112 L170 68 L218 74 Z" fill="url(#gold2)"/>
+  <!-- Sculpted Dark Inner Lion Face -->
+  <path d="M182 132 L256 108 L330 132 L346 216 L312 296 L256 324 L200 296 L166 216 Z" fill="#0F172A"/>
+  <!-- Golden Facial Plates -->
+  <polygon points="256,118 220,148 256,196 292,148" fill="url(#gold2)"/>
+  <polygon points="178,152 214,154 230,192 174,186" fill="url(#gold2)"/>
+  <polygon points="334,152 298,154 282,192 338,186" fill="url(#gold2)"/>
+  <!-- Glowing Eyes -->
+  <polygon points="190,198 236,208 226,222 186,212" fill="#FFFFFF"/>
+  <polygon points="322,198 276,208 286,222 326,212" fill="#FFFFFF"/>
+  <circle cx="214" cy="210" r="5" fill="#FF671F"/>
+  <circle cx="298" cy="210" r="5" fill="#FF671F"/>
+  <!-- Cheek & Nose Plates -->
+  <polygon points="256,202 234,244 256,262 278,244" fill="#FF671F"/>
+  <polygon points="176,218 226,228 216,274 182,256" fill="url(#gold2)"/>
+  <polygon points="336,218 286,228 296,274 330,256" fill="url(#gold2)"/>
+  <!-- Roaring Jaw / Chin -->
+  <path d="M214 276 L256 296 L298 276 L286 312 L256 322 L226 312 Z" fill="url(#gold2)"/>
+  <!-- SADAHAQ Pedestal -->
+  <rect x="36" y="388" width="440" height="92" rx="24" fill="url(#gold2)"/>
+  <rect x="42" y="394" width="428" height="80" rx="20" fill="#090D16"/>
+  <text x="256" y="440" font-family="'Poppins', 'Inter', 'DejaVu Sans', sans-serif" font-size="46" font-weight="900" text-anchor="middle" fill="#FDE047" letter-spacing="4">SADAHAQ</text>
+  <text x="256" y="464" font-family="'Noto Sans Devanagari', 'FreeSans', sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#4ADE80">साद्दाहक • सत्यमेव जयते</text>
+</svg>

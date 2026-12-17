@@ -1,0 +1,11 @@
+{
+  "app_id": "serviceprovider",
+  "title_en": "Smart Appliance & Device Repair",
+  "tag_en": "Technicians",
+  "desc_en": "Official Smart Appliance & Device Repair broadcast for serviceprovider on Sada Haq.",
+  "cta_url": "https://serviceprovider.sadahaq.org",
+  "audio_url": "/ads_inventory/serviceprovider/audio/serviceprovider_60s_audio.mp3",
+  "cover_url": "/ads_inventory/serviceprovider/cover_images/serviceprovider_cover_art.jpg",
+  "video_url": "/ads_inventory/serviceprovider/reels_video/serviceprovider_reel_60s.mp4",
+  "duration_seconds": 60.0
+}

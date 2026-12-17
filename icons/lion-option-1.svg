@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg1" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FF671F"/>
+      <stop offset="55%" stop-color="#FFF7ED"/>
+      <stop offset="100%" stop-color="#046A38"/>
+    </linearGradient>
+    <linearGradient id="mane1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF671F"/>
+      <stop offset="50%" stop-color="#EA580C"/>
+      <stop offset="100%" stop-color="#9A3412"/>
+    </linearGradient>
+    <linearGradient id="face1" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FBBF24"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="108" fill="url(#bg1)"/>
+  <rect x="12" y="12" width="488" height="488" rx="98" fill="none" stroke="#FFFFFF" stroke-width="6" opacity="0.7"/>
+  <!-- Shield Backing -->
+  <path d="M256 36 L432 96 L432 250 C432 355 352 420 256 456 C160 420 80 355 80 250 L80 96 Z" fill="#0F172A" stroke="#FBBF24" stroke-width="8"/>
+  <!-- Outer Lion Mane (Spiked Royal Symmetry) -->
+  <path d="M256 54 L288 78 L328 66 L344 102 L386 106 L384 146 L418 168 L398 206 L422 242 L390 274 L400 314 L358 332 L348 370 L304 368 L256 398 L208 368 L164 370 L154 332 L112 314 L122 274 L90 242 L114 206 L94 168 L128 146 L126 106 L168 102 L184 66 L224 78 Z" fill="url(#mane1)" stroke="#FDE68A" stroke-width="3"/>
+  <!-- Inner Mane Layer -->
+  <path d="M256 84 L296 104 L336 100 L352 140 L376 176 L362 224 L374 268 L338 304 L310 342 L256 364 L202 342 L174 304 L138 268 L150 224 L136 176 L160 140 L176 100 L216 104 Z" fill="#B45309"/>
+  <!-- Ears -->
+  <circle cx="168" cy="128" r="24" fill="url(#face1)" stroke="#78350F" stroke-width="4"/>
+  <circle cx="168" cy="128" r="12" fill="#78350F"/>
+  <circle cx="344" cy="128" r="24" fill="url(#face1)" stroke="#78350F" stroke-width="4"/>
+  <circle cx="344" cy="128" r="12" fill="#78350F"/>
+  <!-- Lion Head Core -->
+  <path d="M176 144 C176 116 336 116 336 144 L346 226 C346 278 306 322 256 332 C206 322 166 278 166 226 Z" fill="url(#face1)" stroke="#78350F" stroke-width="4"/>
+  <!-- Forehead Crown / Tilak Markings -->
+  <path d="M256 132 L268 166 L256 184 L244 166 Z" fill="#FF671F" stroke="#FFF" stroke-width="2"/>
+  <path d="M214 148 L234 162 L218 170 Z" fill="#78350F"/>
+  <path d="M298 148 L278 162 L294 170 Z" fill="#78350F"/>
+  <!-- Fierce Brows & Eyes -->
+  <path d="M188 188 L236 202 L232 212 L184 200 Z" fill="#0F172A"/>
+  <path d="M324 188 L276 202 L280 212 L328 200 Z" fill="#0F172A"/>
+  <polygon points="196,204 230,210 222,222 194,216" fill="#FFFFFF"/>
+  <circle cx="212" cy="212" r="5" fill="#FF671F"/>
+  <polygon points="316,204 282,210 290,222 318,216" fill="#FFFFFF"/>
+  <circle cx="300" cy="212" r="5" fill="#FF671F"/>
+  <!-- Nose Bridge & Nose -->
+  <path d="M242 184 L270 184 L276 242 L236 242 Z" fill="#FEF3C7" opacity="0.6"/>
+  <polygon points="234,240 278,240 256,266" fill="#78350F" stroke="#0F172A" stroke-width="3"/>
+  <!-- Muzzle & Whiskers -->
+  <path d="M256 266 L256 292 M256 292 C236 306 212 302 204 284 M256 292 C276 306 300 302 308 284" fill="none" stroke="#0F172A" stroke-width="6" stroke-linecap="round"/>
+  <path d="M224 298 L288 298 L276 318 L236 318 Z" fill="#FFFFFF"/>
+  <!-- Bottom Ribbon with SADAHAQ + साद्दाहक -->
+  <rect x="44" y="382" width="424" height="94" rx="26" fill="#FFFFFF" stroke="#FF671F" stroke-width="6"/>
+  <rect x="54" y="390" width="404" height="6" rx="3" fill="#FF671F"/>
+  <text x="256" y="438" font-family="'Poppins', 'Inter', 'DejaVu Sans', sans-serif" font-size="48" font-weight="900" text-anchor="middle" fill="#0F172A" letter-spacing="3">SADAHAQ</text>
+  <text x="256" y="466" font-family="'Noto Sans Devanagari', 'FreeSans', sans-serif" font-size="22" font-weight="800" text-anchor="middle" fill="#046A38">साद्दाहक • हरियाणा सुपर ऐप</text>
+</svg>

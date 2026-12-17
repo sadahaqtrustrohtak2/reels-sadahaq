@@ -1,0 +1,11 @@
+{
+  "app_id": "vendors",
+  "title_en": "Security Forces & Vendor Network",
+  "tag_en": "Security & Facility",
+  "desc_en": "Official Security Forces & Vendor Network broadcast for vendors on Sada Haq.",
+  "cta_url": "https://vendors.sadahaq.org",
+  "audio_url": "/ads_inventory/vendors/audio/vendors_60s_audio.mp3",
+  "cover_url": "/ads_inventory/vendors/cover_images/vendors_cover_art.jpg",
+  "video_url": "/ads_inventory/vendors/reels_video/vendors_reel_60s.mp4",
+  "duration_seconds": 60.0
+}

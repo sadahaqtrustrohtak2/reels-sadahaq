@@ -1,0 +1,11 @@
+{
+  "app_id": "cpgrams",
+  "title_en": "Public Grievances Redressal",
+  "tag_en": "CPGRAMS Portal",
+  "desc_en": "Official Public Grievances Redressal broadcast for cpgrams on Sada Haq.",
+  "cta_url": "https://cpgrams.sadahaq.org",
+  "audio_url": "/ads_inventory/cpgrams/audio/cpgrams_60s_audio.mp3",
+  "cover_url": "/ads_inventory/cpgrams/cover_images/cpgrams_cover_art.jpg",
+  "video_url": "/ads_inventory/cpgrams/reels_video/cpgrams_reel_60s.mp4",
+  "duration_seconds": 60.0
+}

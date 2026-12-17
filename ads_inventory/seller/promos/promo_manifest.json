@@ -1,0 +1,11 @@
+{
+  "app_id": "seller",
+  "title_en": "Merchant AC & LED Direct Sale",
+  "tag_en": "Merchant Seller",
+  "desc_en": "Official Merchant AC & LED Direct Sale broadcast for seller on Sada Haq.",
+  "cta_url": "https://seller.sadahaq.org",
+  "audio_url": "/ads_inventory/seller/audio/seller_60s_audio.mp3",
+  "cover_url": "/ads_inventory/seller/cover_images/seller_cover_art.jpg",
+  "video_url": "/ads_inventory/seller/reels_video/seller_reel_60s.mp4",
+  "duration_seconds": 60.0
+}

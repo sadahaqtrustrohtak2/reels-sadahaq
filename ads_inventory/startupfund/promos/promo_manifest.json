@@ -1,0 +1,11 @@
+{
+  "app_id": "startupfund",
+  "title_en": "Tech Appliances Innovation Hub",
+  "tag_en": "Startup Fund",
+  "desc_en": "Official Tech Appliances Innovation Hub broadcast for startupfund on Sada Haq.",
+  "cta_url": "https://startupfund.sadahaq.org",
+  "audio_url": "/ads_inventory/startupfund/audio/startupfund_60s_audio.mp3",
+  "cover_url": "/ads_inventory/startupfund/cover_images/startupfund_cover_art.jpg",
+  "video_url": "/ads_inventory/startupfund/reels_video/startupfund_reel_60s.mp4",
+  "duration_seconds": 60.0
+}

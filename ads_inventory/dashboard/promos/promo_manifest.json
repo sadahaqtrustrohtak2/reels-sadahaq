@@ -1,0 +1,11 @@
+{
+  "app_id": "dashboard",
+  "title_en": "Platform Analytics & Super-Apps",
+  "tag_en": "Unified Dashboard",
+  "desc_en": "Official Platform Analytics & Super-Apps broadcast for dashboard on Sada Haq.",
+  "cta_url": "https://dashboard.sadahaq.org",
+  "audio_url": "/ads_inventory/dashboard/audio/dashboard_60s_audio.mp3",
+  "cover_url": "/ads_inventory/dashboard/cover_images/dashboard_cover_art.jpg",
+  "video_url": "/ads_inventory/dashboard/reels_video/dashboard_reel_60s.mp4",
+  "duration_seconds": 60.0
+}

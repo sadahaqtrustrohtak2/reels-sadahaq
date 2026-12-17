@@ -1,0 +1,11 @@
+{
+  "app_id": "beauty",
+  "title_en": "Home Salon & Wellness Care",
+  "tag_en": "Beauty & Salon",
+  "desc_en": "Official Home Salon & Wellness Care broadcast for beauty on Sada Haq.",
+  "cta_url": "https://beauty.sadahaq.org",
+  "audio_url": "/ads_inventory/beauty/audio/beauty_60s_audio.mp3",
+  "cover_url": "/ads_inventory/beauty/cover_images/beauty_cover_art.jpg",
+  "video_url": "/ads_inventory/beauty/reels_video/beauty_reel_60s.mp4",
+  "duration_seconds": 60.0
+}

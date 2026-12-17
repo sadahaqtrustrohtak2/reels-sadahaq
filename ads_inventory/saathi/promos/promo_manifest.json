@@ -1,0 +1,11 @@
+{
+  "app_id": "saathi",
+  "title_en": "Saathi Intercity Worker Connect",
+  "tag_en": "Hyperlocal Transit",
+  "desc_en": "Official Saathi Intercity Worker Connect broadcast for saathi on Sada Haq.",
+  "cta_url": "https://saathi.sadahaq.org",
+  "audio_url": "/ads_inventory/saathi/audio/saathi_60s_audio.mp3",
+  "cover_url": "/ads_inventory/saathi/cover_images/saathi_cover_art.jpg",
+  "video_url": "/ads_inventory/saathi/reels_video/saathi_reel_60s.mp4",
+  "duration_seconds": 60.0
+}

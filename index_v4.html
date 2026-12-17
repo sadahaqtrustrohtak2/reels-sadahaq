@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sadahaq - Haryana Super App</title>
+    <style>
+        * {margin:0;padding:0;box-sizing:border-box;}
+        body {
+            font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Oxygen,Ubuntu,sans-serif;
+            background:#FF9933;
+            min-height:100vh;
+            padding:20px;
+        }
+        .tricolor-strip {
+            position:fixed;
+            top:0;
+            left:0;
+            right:0;
+            height:4px;
+            display:flex;
+            z-index:1000;
+        }
+        .tricolor-saffron {flex:80;background:#FF9933;}
+        .tricolor-green {flex:20;background:#138808;}
+        .header {
+            background:#FF9933;
+            padding:20px;
+            text-align:center;
+            color:white;
+            margin-bottom:30px;
+        }
+        .header h1 {font-size:1.8em;font-weight:600;}
+        .container {
+            max-width:500px;
+            margin:0 auto;
+            background:#FF9933;
+            padding:30px;
+            border-radius:12px;
+        }
+        .tabs {
+            display:flex;
+            margin-bottom:25px;
+            gap:10px;
+        }
+        .tab {
+            flex:1;
+            padding:12px;
+            text-align:center;
+            cursor:pointer;
+            background:#138808;
+            color:white;
+            border:none;
+            border-radius:6px;
+            font-weight:600;
+            font-size:1em;
+        }
+        .tab.active {
+            background:#0f6d06;
+        }
+        .form-section {display:none;}
+        .form-section.active {display:block;}
+        h2 {color:white;margin-bottom:20px;font-size:1.3em;text-align:center;}
+        .form-group {margin-bottom:18px;}
+        label {
+            display:block;
+            margin-bottom:6px;
+            font-weight:500;
+            color:white;
+        }
+        input,select {
+            width:100%;
+            padding:12px 15px;
+            border:3px solid #138808;
+            border-radius:6px;
+            font-size:1em;
+            background:white;
+            color:#333;
+        }
+        input:focus,select:focus {
+            outline:none;
+            border-color:#0f6d06;
+            border-width:3px;
+        }
+        button {
+            width:100%;
+            padding:15px;
+            background:#138808;
+            color:white;
+            border:none;
+            border-radius:6px;
+            font-weight:600;
+            font-size:1.1em;
+            cursor:pointer;
+            margin-top:10px;
+        }
+        button:hover {background:#0f6d06;}
+        .message {
+            margin-top:15px;
+            padding:12px;
+            border-radius:6px;
+            text-align:center;
+            font-weight:500;
+        }
+        .error {background:#ffebee;color:#c62828;border:2px solid #c62828;}
+        .success {background:#e8f5e9;color:#2e7d32;border:2px solid #2e7d32;}
+        .info {color:white;font-size:0.85em;margin-top:4px;}
+        .footer {
+            text-align:center;
+            padding:20px;
+            color:white;
+            font-size:0.9em;
+            margin-top:30px;
+        }
+        .hidden {display:none;}
+    </style>
+</head>
+<body>
+    <div class="tricolor-strip">
+        <div class="tricolor-saffron"></div>
+        <div class="tricolor-green"></div>
+    </div>
+    <div class="header">
+        <h1>🇮🇳 Sadahaq Platform</h1>
+        <p>Haryana Super App</p>
+    </div>
+    <div class="container">
+        <div class="tabs">
+            <button class="tab active" onclick="showTab('register')">Register</button>
+            <button class="tab" onclick="showTab('login')">Login</button>
+        </div>
+        <div id="register-form" class="form-section active">
+            <h2>Create Account</h2>
+            <form onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <label for="reg-role">I am a *</label>
+                    <select id="reg-role" required>
+                        <option value="">Select your role</option>
+                        <option value="buyer">Buyer (Customer)</option>
+                        <option value="seller">Seller (Business Owner)</option>
+                        <option value="service_provider">Service Provider</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="reg-email">Email *</label>
+                    <input type="email" id="reg-email" required placeholder="your@email.com">
+                </div>
+                <div class="form-group">
+                    <label for="reg-phone">Phone Number *</label>
+                    <input type="tel" id="reg-phone" required placeholder="+919876543210" pattern="\+91[0-9]{10}">
+                    <span class="info">Format: +919876543210</span>
+                </div>
+                <div class="form-group">
+                    <label for="reg-fname">First Name *</label>
+                    <input type="text" id="reg-fname" required>
+                </div>
+                <div class="form-group">
+                    <label for="reg-lname">Last Name *</label>
+                    <input type="text" id="reg-lname" required>
+                </div>
+                <div class="form-group">
+                    <label for="reg-password">Password *</label>
+                    <input type="password" id="reg-password" required minlength="8" placeholder="Minimum 8 characters">
+                </div>
+                <button type="submit">Register</button>
+                <div id="register-message"></div>
+            </form>
+        </div>
+        <div id="login-form" class="form-section">
+            <h2>Login</h2>
+            <form onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label for="login-email">Email *</label>
+                    <input type="email" id="login-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password *</label>
+                    <input type="password" id="login-password" required>
+                </div>
+                <div id="role-selector" class="form-group hidden">
+                    <label for="login-role">Login as *</label>
+                    <select id="login-role"></select>
+                </div>
+                <button type="submit">Login</button>
+                <div id="login-message"></div>
+            </form>
+        </div>
+    </div>
+    <div class="footer">
+        <p>Sadahaq Platform © 2026 | Serving Haryana</p>
+    </div>
+    <script>
+        let availableRoles=[];
+        let loginEmail='';
+        let loginPassword='';
+        function showTab(t){
+            document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+            document.querySelectorAll('.form-section').forEach(x=>x.classList.remove('active'));
+            event.target.classList.add('active');
+            document.getElementById(t+'-form').classList.add('active');
+            document.getElementById('register-message').innerHTML='';
+            document.getElementById('login-message').innerHTML='';
+            document.getElementById('role-selector').classList.add('hidden');
+        }
+        async function handleRegister(e){
+            e.preventDefault();
+            const m=document.getElementById('register-message');
+            m.innerHTML='<p class="message" style="background:white;color:#138808;">Registering...</p>';
+            try{
+                const r=await fetch('/api/v1/auth/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({role:document.getElementById('reg-role').value,email:document.getElementById('reg-email').value,phone:document.getElementById('reg-phone').value,first_name:document.getElementById('reg-fname').value,last_name:document.getElementById('reg-lname').value,password:document.getElementById('reg-password').value})});
+                const d=await r.json();
+                if(d.success){m.innerHTML='<p class="message success">✓ Success! Please login.</p>';e.target.reset();setTimeout(()=>{showTab('login');document.querySelectorAll('.tab')[1].click();},2000);}else{m.innerHTML='<p class="message error">✗ '+(d.error?.message||'Failed')+'</p>';}
+            }catch(err){m.innerHTML='<p class="message error">✗ '+err.message+'</p>';}
+        }
+        async function handleLogin(e){
+            e.preventDefault();
+            const m=document.getElementById('login-message');
+            const roleSelector=document.getElementById('role-selector');
+            const roleSelect=document.getElementById('login-role');
+            if(roleSelector.classList.contains('hidden')){
+                m.innerHTML='<p class="message" style="background:white;color:#138808;">Logging in...</p>';
+                loginEmail=document.getElementById('login-email').value;
+                loginPassword=document.getElementById('login-password').value;
+                try{
+                    const r=await fetch('/api/v1/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:loginEmail,password:loginPassword})});
+                    const d=await r.json();
+                    if(d.requires_role_selection){
+                        availableRoles=d.available_roles;
+                        roleSelect.innerHTML=d.available_roles.map(role=>'<option value="'+role+'">'+role.charAt(0).toUpperCase()+role.slice(1).replace('_',' ')+'</option>').join('');
+                        roleSelector.classList.remove('hidden');
+                        m.innerHTML='<p class="message" style="background:white;color:#138808;">Please select your role</p>';
+                        return;
+                    }
+                    if(d.success){
+                        localStorage.setItem('sadahaq_token',d.data.tokens.accessToken);
+                        localStorage.setItem('sadahaq_refresh',d.data.tokens.refreshToken);
+                        localStorage.setItem('sadahaq_user',JSON.stringify(d.data.user));
+                        localStorage.setItem('sadahaq_role',d.data.active_role);
+                        m.innerHTML='<p class="message success">✓ Login successful as '+d.data.active_role+'!</p>';
+                        setTimeout(()=>window.location.href='/dashboard',1500);
+                    }else{
+                        m.innerHTML='<p class="message error">✗ '+(d.error?.message||'Failed')+'</p>';
+                    }
+                }catch(err){m.innerHTML='<p class="message error">✗ '+err.message+'</p>';}
+            }else{
+                m.innerHTML='<p class="message" style="background:white;color:#138808;">Logging in...</p>';
+                const selectedRole=roleSelect.value;
+                try{
+                    const r=await fetch('/api/v1/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:loginEmail,password:loginPassword,role:selectedRole})});
+                    const d=await r.json();
+                    if(d.success){
+                        localStorage.setItem('sadahaq_token',d.data.tokens.accessToken);
+                        localStorage.setItem('sadahaq_refresh',d.data.tokens.refreshToken);
+                        localStorage.setItem('sadahaq_user',JSON.stringify(d.data.user));
+                        localStorage.setItem('sadahaq_role',d.data.active_role);
+                        m.innerHTML='<p class="message success">✓ Login successful as '+d.data.active_role+'!</p>';
+                        setTimeout(()=>window.location.href='/dashboard',1500);
+                    }else{
+                        m.innerHTML='<p class="message error">✗ '+(d.error?.message||'Failed')+'</p>';
+                    }
+                }catch(err){m.innerHTML='<p class="message error">✗ '+err.message+'</p>';}
+            }
+        }
+    </script>
+</body>
+</html>

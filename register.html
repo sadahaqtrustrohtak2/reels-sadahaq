@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#FF671F">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/svg+xml" href="/icons/sadahaq-icon.svg">
+    <script src="/assets/i18n-engine.js"></script>
+    <script src="/assets/sadahaq-tts.js" defer></script>
+    <script>
+    window.deferredPwaPrompt = null;
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      window.deferredPwaPrompt = e;
+    });
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(function () {});
+    }
+    (function () {
+      try {
+        var reason = localStorage.getItem('sadahaq_pwa_install_reason');
+        if (reason === 'direct_install_button' || reason === 'sync_restore') {
+          localStorage.removeItem('sadahaq_pwa_installed');
+          localStorage.removeItem('pwa_installed');
+          localStorage.removeItem('sadahaq_app_installed');
+          localStorage.removeItem('sadahaq_pwa_install_reason');
+        }
+        var isStandalone =
+          (window.navigator && window.navigator.standalone === true) ||
+          (document.referrer && document.referrer.indexOf('android-app://') === 0) ||
+          (window.matchMedia && (
+            window.matchMedia('(display-mode: standalone)').matches ||
+            window.matchMedia('(display-mode: fullscreen)').matches ||
+            window.matchMedia('(display-mode: minimal-ui)').matches ||
+            window.matchMedia('(display-mode: window-controls-overlay)').matches
+          )) ||
+          /[?&](source=pwa|pwa=install|pwa=1|pwa=true|mode=standalone)\b/i.test(window.location.search || '');
+        var lsInstalled = localStorage.getItem('sadahaq_pwa_v2_installed') === 'true';
+        var cookieInstalled = /(?:^|;\s*)sadahaq_pwa_v2_installed=(true|1)(?:;|$)/i.test(document.cookie || '');
+        if (isStandalone || lsInstalled || cookieInstalled) {
+          window.__SADAHAQ_PWA_INSTALLED__ = true;
+          document.documentElement.classList.add('pwa-installed');
+          localStorage.setItem('sadahaq_pwa_v2_installed', 'true');
+          document.cookie = 'sadahaq_pwa_v2_installed=true; domain=.sadahaq.org; path=/; max-age=315360000; SameSite=Lax; Secure';
+          document.cookie = 'sadahaq_pwa_v2_installed=true; path=/; max-age=315360000; SameSite=Lax';
+        }
+      } catch (e) {}
+    })();
+    </script>
+    <title>साद्दाहक | नया खाता बनाएं — नागरिक, विक्रेता एवं सेवा प्रदाता पंजीकरण</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <style>
+        body { font-family: 'Inter', 'Noto Sans Devanagari', sans-serif; }
+        html.pwa-installed [data-pwa-install-ui],
+        html.pwa-installed #pwaHeaderInstallBtn,
+        html.pwa-installed #pwaInstallBanner {
+            display: none !important;
+        }
+        .valid-field {
+            border-color: #10b981 !important;
+            background-color: #f0fdf4 !important;
+        }
+        .invalid-field {
+            border-color: #ef4444 !important;
+            background-color: #fef2f2 !important;
+        }
+        .role-card.active {
+            border-color: #FF671F !important;
+            background-color: #fff7ed !important;
+            box-shadow: 0 4px 12px rgba(255, 103, 31, 0.15);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen flex flex-col text-slate-800">
+
+    <!-- Top Tricolor Accent Strip -->
+    <div class="w-full h-1.5 flex">
+        <div class="h-full bg-[#FF671F]" style="width: 33.33%;"></div>
+        <div class="h-full bg-white" style="width: 33.34%;"></div>
+        <div class="h-full bg-[#046A38]" style="width: 33.33%;"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="bg-white border-b border-slate-200 py-2 sm:py-3 px-3 sm:px-8 flex flex-wrap md:flex-nowrap items-center justify-between gap-2 sm:gap-3 sticky top-0 z-30 shadow-sm">
+        <a href="/" class="order-1 flex items-center space-x-2 sm:space-x-2.5 shrink-0">
+            <span id="brandLogoIcon" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-br from-[#FF671F] to-orange-600 text-white flex items-center justify-center font-extrabold text-sm shadow" data-i18n="brandLogoIcon">हक</span>
+            <div>
+                <span id="brandTitle" class="text-sm sm:text-base font-extrabold text-slate-900 tracking-tight block leading-none" data-i18n="brandTitle">साद्दाहक.ऑनलाइन</span>
+                <span class="text-[10px] font-semibold text-[#046A38] hidden sm:block" data-i18n="headerSub">एकीकृत नागरिक एवं सहयोगी पहचान</span>
+            </div>
+        </a>
+
+        <!-- CENTRE: Top Language Card Component as Dynamic Service -->
+        <div id="topLanguageCardContainer" class="order-3 md:order-2 w-full md:w-auto flex-1 flex justify-center items-center pt-1 md:pt-0">
+            <div id="topLanguageCard"></div>
+        </div>
+
+        <div class="order-2 md:order-3 flex items-center gap-1.5 sm:gap-3 shrink-0">
+            <!-- Header Text-to-Voice Listen Button -->
+            <button type="button" data-tts-action="page" id="headerListenBtn" class="px-2 sm:px-3 py-1 sm:py-1.5 text-xs font-extrabold text-saffron-800 bg-orange-50 hover:bg-orange-100 border border-orange-200 rounded-xl shadow-xs transition-all flex items-center gap-1 cursor-pointer" title="बोलकर सुनें (Listen to Instructions)">
+                <span class="tts-btn-icon flex items-center"><svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></span>
+                <span class="hidden sm:inline tts-btn-label">बोलकर सुनें</span>
+            </button>
+
+            <a href="/login" class="px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-lg border border-[#046A38] text-[#046A38] hover:bg-[#046A38] hover:text-white text-xs font-bold transition" data-i18n="signInBtn">
+                प्रवेश करें
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex items-center justify-center p-4 py-8">
+        <div class="max-w-xl w-full bg-white rounded-2xl shadow-md border border-slate-200 p-6 sm:p-8 space-y-6">
+
+            <!-- Title -->
+            <div class="border-b border-slate-100 pb-4">
+                <div class="flex items-start justify-between gap-3">
+                    <div>
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-orange-50 text-[#FF671F] border border-orange-200 mb-2" data-i18n="ssoBadge">
+                            🇮🇳 हरियाणा सुपर-ऐप एकल पहचान
+                        </span>
+                        <h1 class="text-2xl font-extrabold text-slate-900" data-i18n="pageTitle">अपना साद्दाहक खाता बनाएं</h1>
+                        <p class="text-xs text-slate-500 mt-1" data-i18n="pageDesc">
+                            सभी साद्दाहक.ऑनलाइन पोर्टल पर खरीदारों, उत्पाद विक्रेताओं और सेवा प्रदाताओं के लिए एक ही एकीकृत खाता।
+                        </p>
+                    </div>
+                    <button type="button" data-tts-action="page" class="p-2.5 sm:px-3 sm:py-2 rounded-xl bg-orange-50 hover:bg-orange-100 border-2 border-orange-200 text-[#FF671F] flex items-center gap-1.5 text-xs font-bold shrink-0 transition shadow-xs cursor-pointer" title="बोलकर सुनें (Listen to Instructions)">
+                        <span class="tts-btn-icon flex items-center"><svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></span>
+                        <span class="hidden sm:inline tts-btn-label">बोलकर सुनें</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Alert Box -->
+            <div id="alertBox" class="hidden p-3.5 rounded-xl text-xs font-semibold"></div>
+
+            <!-- Optional 1-Tap Assisted Autofill -->
+            <div class="p-3.5 rounded-xl bg-amber-50/80 border border-amber-200 space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-bold text-amber-950 flex items-center gap-1.5" data-i18n="quickFillTitle">
+                        ⚡ 1-टैप त्वरित प्रोफ़ाइल ऑटोफिल (गूगल / सोशल पहचान)
+                    </span>
+                    <span class="text-[10px] bg-amber-200 text-amber-900 px-2 py-0.5 rounded font-bold" data-i18n="optionalBadge">वैकल्पिक</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <button type="button" id="btnConsentGoogleOAuth" onclick="requestGoogleConsentAndRead()" class="py-2 px-3 rounded-lg bg-[#FF671F] hover:bg-orange-600 text-white font-bold text-xs shadow-sm transition flex items-center justify-center gap-1.5">
+                        <span data-i18n="gmailAutofillBtn">📱 1-टैप जीमेल ऑटोफिल</span>
+                    </button>
+                    <select id="providerDropdown" onchange="onProviderSelect(this.value)" class="px-3 py-2 border border-amber-300 rounded-lg text-xs font-semibold bg-white text-slate-700 focus:outline-none">
+                        <option value="" selected data-i18n="providerOptDefault">-- या पहचान प्रदाता चुनें --</option>
+                        <option value="google" data-i18n="providerOptGoogle">गूगल</option>
+                        <option value="digilocker" data-i18n="providerOptDigilocker">डिजिलॉकर (सरकारी पहचान)</option>
+                        <option value="truecaller" data-i18n="providerOptTruecaller">ट्रूकॉलर</option>
+                        <option value="microsoft" data-i18n="providerOptMicrosoft">माइक्रोसॉफ्ट</option>
+                        <option value="facebook" data-i18n="providerOptFacebook">फेसबुक</option>
+                    </select>
+                </div>
+                <div id="consentStatus" class="hidden text-xs font-semibold text-emerald-900 bg-white p-2.5 rounded-lg border border-emerald-300"></div>
+                <div id="newAccountCard" class="hidden p-2.5 rounded-lg bg-white border border-slate-200 space-y-2 text-xs">
+                    <label class="block font-semibold text-slate-700" id="providerEmailPromptLabel" data-i18n="providerEmailPrompt">प्रदाता ईमेल पता दर्ज करें:</label>
+                    <div class="flex gap-2">
+                        <input type="email" id="newAccountInput" placeholder="नागरिक@साद्दाहक.भारत" class="flex-1 px-3 py-1.5 border border-slate-300 rounded text-xs">
+                        <button type="button" onclick="applyNewAccount()" class="px-3 py-1.5 rounded bg-[#046A38] text-white font-bold text-xs" data-i18n="autofillApplyBtn">ऑटोफिल करें</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MAIN REGISTRATION FORM -->
+            <form id="regForm" class="space-y-4" onsubmit="submitForm(event)" novalidate>
+
+                <!-- Step 1: Role Selection Cards -->
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-2" data-i18n="selectRoleLabel">
+                        1. अपनी मुख्य खाता भूमिका चुनें *
+                    </label>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                        <button type="button" onclick="selectRoleCard('buyer')" id="card-role-buyer" class="role-card active p-3 rounded-xl border-2 border-slate-200 text-left transition">
+                            <div class="text-base mb-0.5">🛒</div>
+                            <div class="text-xs font-extrabold text-slate-900" data-i18n="roleBuyer">खरीदार / नागरिक</div>
+                            <div class="text-[10px] text-slate-500 leading-tight mt-0.5" data-i18n="roleBuyerSub">उत्पाद खरीदें व सेवाएं बुक करें</div>
+                        </button>
+                        <button type="button" onclick="selectRoleCard('seller')" id="card-role-seller" class="role-card p-3 rounded-xl border-2 border-slate-200 text-left transition">
+                            <div class="text-base mb-0.5">🏪</div>
+                            <div class="text-xs font-extrabold text-slate-900" data-i18n="roleSeller">उत्पाद विक्रेता</div>
+                            <div class="text-[10px] text-slate-500 leading-tight mt-0.5" data-i18n="roleSellerSub">अपना सामान ऑनलाइन बेचें</div>
+                        </button>
+                        <button type="button" onclick="selectRoleCard('service_provider')" id="card-role-service_provider" class="role-card p-3 rounded-xl border-2 border-slate-200 text-left transition">
+                            <div class="text-base mb-0.5">🛠️</div>
+                            <div class="text-xs font-extrabold text-slate-900" data-i18n="roleProvider">सेवा प्रदाता</div>
+                            <div class="text-[10px] text-slate-500 leading-tight mt-0.5" data-i18n="roleProviderSub">स्थानीय या ऑनलाइन सेवाएं दें</div>
+                        </button>
+                    </div>
+                    <!-- Synchronized Select Dropdown -->
+                    <select id="role" name="role" class="mt-2 w-full px-3 py-2 border border-slate-300 rounded-lg text-xs font-semibold bg-white focus:outline-none focus:ring-2 focus:ring-[#FF671F]" onchange="selectRoleCard(this.value)">
+                        <option value="buyer" selected data-i18n="roleOptBuyer">खरीदार / नागरिक (खरीदारी एवं सेवाएं)</option>
+                        <option value="seller" data-i18n="roleOptSeller">उत्पाद विक्रेता (सामान सूचीबद्ध करें व बेचें)</option>
+                        <option value="service_provider" data-i18n="roleOptProvider">सेवा प्रदाता (पेशेवर सेवाएं प्रदान करें)</option>
+                    </select>
+                    <div id="errRole" class="text-[11px] text-red-600 mt-1 hidden"></div>
+                </div>
+
+                <!-- Step 2: First Name & Last Name -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label for="firstName" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="firstNameLabel">
+                            पहला नाम *
+                        </label>
+                        <input type="text" id="firstName" name="first_name" autocomplete="given-name" required
+                            class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-xs font-medium focus:outline-none focus:ring-2 focus:ring-[#FF671F]"
+                            placeholder="उदा. राजेश" oninput="validateFirstName(this.value)">
+                        <div id="errFirstName" class="text-[11px] text-red-600 mt-1 hidden"></div>
+                    </div>
+
+                    <div>
+                        <label for="lastName" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lastNameLabel">
+                            उपनाम
+                        </label>
+                        <input type="text" id="lastName" name="last_name" autocomplete="family-name"
+                            class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-xs font-medium focus:outline-none focus:ring-2 focus:ring-[#FF671F]"
+                            placeholder="उदा. कुमार" oninput="validateLastName(this.value)">
+                        <div id="errLastName" class="text-[11px] text-red-600 mt-1 hidden"></div>
+                    </div>
+                </div>
+
+                <!-- Step 3: Email Address -->
+                <div>
+                    <div class="flex items-center justify-between mb-1">
+                        <label for="email" class="block text-xs font-bold text-slate-700" data-i18n="emailLabel">ईमेल पता *</label>
+                        <span id="badgeEmailStatus" class="text-[10px] font-semibold text-emerald-700" data-i18n="badgeReady">तैयार</span>
+                    </div>
+                    <input type="email" id="email" name="email" autocomplete="email" required
+                        class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-xs font-medium focus:outline-none focus:ring-2 focus:ring-[#FF671F]"
+                        placeholder="नागरिक@साद्दाहक.भारत" oninput="validateEmail(this.value)">
+                    <div id="errEmail" class="text-[11px] text-red-600 mt-1 hidden"></div>
+                </div>
+
+                <!-- Step 4: Mobile Number (+91) -->
+                <div>
+                    <div class="flex items-center justify-between mb-1">
+                        <label for="mobile" class="block text-xs font-bold text-slate-700" data-i18n="mobileLabel">मोबाइल नंबर (10-अंकों का भारतीय मोबाइल) *</label>
+                        <span id="badgeMobileStatus" class="text-[10px] font-semibold text-slate-400"></span>
+                    </div>
+                    <div class="flex">
+                        <span class="inline-flex items-center px-3.5 border border-r-0 border-slate-300 bg-slate-100 text-slate-700 font-bold text-xs rounded-l-xl select-none">
+                            🇮🇳 +91
+                        </span>
+                        <input type="tel" id="mobile" name="mobile" autocomplete="tel-national" maxlength="10" required
+                            class="flex-1 px-3.5 py-2.5 border border-slate-300 rounded-r-xl text-xs font-medium focus:outline-none focus:ring-2 focus:ring-[#FF671F]"
+                            placeholder="9812000000" oninput="validateMobile(this)" onblur="validateMobileBlur(this.value)">
+                    </div>
+                    <div id="errMobile" class="text-[11px] text-red-600 mt-1 hidden"></div>
+                </div>
+
+                <!-- Step 5: Password & Confirm Password -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label for="password" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="passwordLabel">गोपनीय कूटशब्द (न्यूनतम ८ अक्षर) *</label>
+                        <div class="relative">
+                            <input type="password" id="password" name="password" autocomplete="new-password" required
+                                class="w-full px-3.5 py-2.5 pr-16 border border-slate-300 rounded-xl text-xs font-medium focus:outline-none focus:ring-2 focus:ring-[#FF671F]"
+                                placeholder="कम से कम ८ अक्षर" oninput="validatePassword(this.value)">
+                            <button type="button" id="togglePwd1" onclick="togglePwd('password', this)" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] font-bold text-slate-500 hover:text-slate-800 px-1.5 py-0.5 rounded bg-slate-100">
+                                दिखाएं
+                            </button>
+                        </div>
+                        <div id="errPassword" class="text-[11px] text-red-600 mt-1 hidden"></div>
+                    </div>
+
+                    <div>
+                        <label for="confirmPassword" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="confirmPasswordLabel">गोपनीय कूटशब्द की पुष्टि करें *</label>
+                        <div class="relative">
+                            <input type="password" id="confirmPassword" name="confirm_password" autocomplete="new-password" required
+                                class="w-full px-3.5 py-2.5 pr-16 border border-slate-300 rounded-xl text-xs font-medium focus:outline-none focus:ring-2 focus:ring-[#FF671F]"
+                                placeholder="कूटशब्द दोबारा दर्ज करें" oninput="validateConfirmPassword(this.value)">
+                            <button type="button" id="togglePwd2" onclick="togglePwd('confirmPassword', this)" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] font-bold text-slate-500 hover:text-slate-800 px-1.5 py-0.5 rounded bg-slate-100">
+                                दिखाएं
+                            </button>
+                        </div>
+                        <div id="errConfirmPassword" class="text-[11px] text-red-600 mt-1 hidden"></div>
+                    </div>
+                </div>
+
+                <!-- Step 6: Terms Checkbox -->
+                <div class="pt-1">
+                    <label class="flex items-start gap-2.5 cursor-pointer select-none">
+                        <input type="checkbox" id="termsAccepted" checked
+                            class="mt-0.5 w-4 h-4 rounded border-slate-300 text-[#046A38] focus:ring-[#FF671F]"
+                            onchange="validateTerms(this.checked)">
+                        <span class="text-xs text-slate-600 leading-snug" data-i18n="termsText">
+                            मैं साद्दाहक की सेवा शर्तों, गोपनीयता नीति और एकीकृत पहचान दिशा-निर्देशों को स्वीकार करता/करती हूं।
+                        </span>
+                    </label>
+                    <div id="errTerms" class="text-[11px] text-red-600 mt-1 hidden"></div>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="pt-2">
+                    <button type="submit" id="btnSubmit"
+                        class="w-full py-3 px-5 rounded-xl text-sm font-extrabold text-white bg-gradient-to-r from-[#FF671F] to-orange-600 hover:from-orange-600 hover:to-[#FF671F] shadow-md hover:shadow-lg cursor-pointer transition flex items-center justify-center gap-2">
+                        <span id="btnSubmitText" data-i18n="createAccountBtn">खाता बनाएं एवं आगे बढ़ें</span>
+                        <span>→</span>
+                    </button>
+                </div>
+
+                <div class="text-center pt-2 border-t border-slate-100">
+                    <p class="text-xs text-slate-600">
+                        <span data-i18n="alreadyHaveAccount">क्या आपका पहले से साद्दाहक खाता है?</span>
+                        <a href="/login" class="font-extrabold text-[#046A38] hover:underline ml-1" data-i18n="loginNowLink">यहां प्रवेश करें →</a>
+                    </p>
+                </div>
+            </form>
+
+            <!-- Success Card -->
+            <div id="successCard" class="hidden p-5 rounded-2xl bg-emerald-50 border-2 border-emerald-400 text-xs space-y-3">
+                <div class="flex items-center gap-2">
+                    <span class="w-8 h-8 rounded-full bg-[#046A38] text-white flex items-center justify-center font-bold text-base">✓</span>
+                    <div>
+                        <div class="text-base font-extrabold text-emerald-950" data-i18n="successTitle">खाता बन गया और लॉगिन सफल!</div>
+                        <div class="text-[11px] text-emerald-800" id="successDetails"></div>
+                    </div>
+                </div>
+                <p class="text-xs text-slate-700 leading-relaxed" data-i18n="successBody">
+                    आपका साद्दाहक एकल प्रवेश सत्र अब सभी पोर्टलों पर सक्रिय है। आप अपने डैशबोर्ड से कभी भी अतिरिक्त भूमिकाएं जोड़ सकते हैं।
+                </p>
+                <div class="flex flex-wrap gap-2.5 pt-2">
+                    <a href="/dashboard" id="btnGoDashboard" class="px-4 py-2.5 rounded-xl bg-[#046A38] hover:bg-emerald-800 text-white font-extrabold text-xs shadow transition" data-i18n="openDashboardBtn">
+                        मेरा डैशबोर्ड खोलें →
+                    </a>
+                    <a href="https://seller.sadahaq.org/onboarding" id="btnRolePortal" class="hidden px-4 py-2.5 rounded-xl bg-[#FF671F] hover:bg-orange-600 text-white font-extrabold text-xs shadow transition">
+                    </a>
+                    <a href="/" class="px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 font-bold text-xs transition" data-i18n="exploreHomeBtn">
+                        मुख्य पृष्ठ देखें
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        const i18n = {
+            hi: {
+                docTitle: 'साद्दाहक | नया खाता बनाएं — नागरिक, विक्रेता एवं सेवा प्रदाता पंजीकरण',
+                brandLogoIcon: 'हक',
+                brandTitle: 'साद्दाहक.ऑनलाइन',
+                headerSub: 'एकीकृत नागरिक एवं सहयोगी पहचान',
+                signInBtn: 'प्रवेश करें',
+                ssoBadge: '🇮🇳 हरियाणा सुपर-ऐप एकल पहचान',
+                pageTitle: 'अपना साद्दाहक खाता बनाएं',
+                pageDesc: 'सभी साद्दाहक.ऑनलाइन पोर्टलों पर खरीदारों, उत्पाद विक्रेताओं और सेवा प्रदाताओं के लिए एक ही एकीकृत खाता।',
+                quickFillTitle: '⚡ १-क्लिक त्वरित विवरण पूर्ति (वैकल्पिक)',
+                optionalBadge: 'वैकल्पिक',
+                gmailAutofillBtn: '📱 १-क्लिक त्वरित पहचान',
+                providerOptDefault: '-- अथवा पहचान प्रदाता चुनें --',
+                providerOptGoogle: 'गूगल',
+                providerOptDigilocker: 'डिजिलॉकर (सरकारी पहचान)',
+                providerOptTruecaller: 'ट्रूकॉलर',
+                providerOptMicrosoft: 'माइक्रोसॉफ्ट',
+                providerOptFacebook: 'फेसबुक',
+                providerEmailPrompt: 'प्रदाता ईमेल पता दर्ज करें:',
+                autofillApplyBtn: 'स्वतः भरें',
+                selectRoleLabel: '१. अपनी मुख्य खाता भूमिका चुनें *',
+                roleBuyer: 'नागरिक / खरीदार',
+                roleBuyerSub: 'उत्पाद खरीदें व सेवाएं प्राप्त करें',
+                roleSeller: 'उत्पाद विक्रेता',
+                roleSellerSub: 'अपना सामान ऑनलाइन बेचें',
+                roleProvider: 'सेवा प्रदाता',
+                roleProviderSub: 'स्थानीय अथवा ऑनलाइन सेवाएं प्रदान करें',
+                roleOptBuyer: 'नागरिक / खरीदार (खरीदारी एवं सेवाएं)',
+                roleOptSeller: 'उत्पाद विक्रेता (सामान सूचीबद्ध करें व बेचें)',
+                roleOptProvider: 'सेवा प्रदाता (व्यावसायिक सेवाएं प्रदान करें)',
+                firstNameLabel: 'पहला नाम *',
+                firstNamePlaceholder: 'उदा. राजेश',
+                lastNameLabel: 'उपनाम',
+                lastNamePlaceholder: 'उदा. कुमार',
+                emailLabel: 'ईमेल पता *',
+                emailPlaceholder: 'नागरिक@साद्दाहक.भारत',
+                badgeReady: 'तैयार',
+                badgeChecking: 'जांच हो रही है...',
+                badgeVerifying: 'उपलब्धता जांची जा रही है...',
+                badgeAvailable: '✓ उपलब्ध',
+                badgeTaken: '✕ पहले से पंजीकृत',
+                mobileLabel: 'मोबाइल नंबर (१०-अंकों का भारतीय मोबाइल) *',
+                mobilePlaceholder: '९८१२००००००',
+                passwordLabel: 'गोपनीय कूटशब्द (न्यूनतम ८ अक्षर) *',
+                passwordPlaceholder: 'कम से कम ८ अक्षर',
+                confirmPasswordLabel: 'गोपनीय कूटशब्द की पुष्टि करें *',
+                confirmPasswordPlaceholder: 'कूटशब्द दोबारा दर्ज करें',
+                showPwd: 'दिखाएं',
+                hidePwd: 'छिपाएं',
+                termsText: 'मैं साद्दाहक की सेवा शर्तों, गोपनीयता नीति और एकीकृत पहचान दिशा-निर्देशों को स्वीकार करता/करती हूं।',
+                createAccountBtn: 'खाता बनाएं एवं आगे बढ़ें',
+                creatingAccountBtn: 'खाता बनाया जा रहा है...',
+                alreadyHaveAccount: 'क्या आपका पहले से साद्दाहक खाता है?',
+                loginNowLink: 'यहां प्रवेश करें →',
+                successTitle: 'खाता बन गया और प्रवेश सफल!',
+                successBody: 'आपका साद्दाहक एकल प्रवेश सत्र अब सभी पोर्टलों पर सक्रिय है। आप अपने नियंत्रण पट्ट से कभी भी अतिरिक्त भूमिकाएं जोड़ सकते हैं।',
+                openDashboardBtn: 'मेरा नियंत्रण पट्ट खोलें →',
+                sellerPortalBtn: 'विक्रेता व्यापार प्रविष्टि पूर्ण करें →',
+                providerPortalBtn: 'सेवा प्रदाता प्रविष्टि पूर्ण करें →',
+                exploreHomeBtn: 'मुख्य पृष्ठ देखें',
+                consentPromptTitle: '📱 त्वरित पहचान के लिए अपना डिवाइस जीमेल दर्ज करें:',
+                consentQuickFillBtn: 'त्वरित भरें',
+                consentFilledMsg: '✓ विवरण स्वतः पूर्ति पूर्ण। कृपया नीचे अपना मोबाइल नंबर और कूटशब्द दर्ज करें।',
+                errFirstName: 'पहला नाम कम से कम २ अक्षरों का होना चाहिए।',
+                errValidEmail: 'कृपया एक मान्य ईमेल पता दर्ज करें।',
+                errEmailTaken: 'यह ईमेल पहले से पंजीकृत है।',
+                errMobileTaken: 'यह मोबाइल नंबर पहले से पंजीकृत है।',
+                signInInstead: 'इसके बजाय प्रवेश करें →',
+                errMobileStart: 'भारतीय मोबाइल नंबर ६, ७, ८ या ९ से शुरू होना चाहिए।',
+                errMobileLen: 'मोबाइल नंबर ठीक १० अंकों का होना चाहिए।',
+                errPwdLen: 'कूटशब्द कम से कम ८ अक्षरों का होना चाहिए।',
+                errPwdMatch: 'दोनों कूटशब्द मेल नहीं खाते।',
+                errTerms: 'कृपया सेवा की शर्तें और गोपनीयता नीति स्वीकार करें।',
+                errConflictFields: 'कृपया नीचे चिह्नित फ़ील्ड को ठीक करें।',
+                errRegFailed: 'पंजीकरण विफल रहा। कृपया पुनः प्रयास करें।'
+            },
+            en: {
+                docTitle: 'Sada Haq | Create Account — Citizen, Seller & Service Provider Registration',
+                brandLogoIcon: 'SH',
+                brandTitle: 'SadaHaq.online',
+                headerSub: 'Unified Citizen & Partner Identity',
+                signInBtn: 'Sign In',
+                ssoBadge: '🇮🇳 Haryana Super-App SSO',
+                pageTitle: 'Create Your Sada Haq Account',
+                pageDesc: 'One unified account for Buyers, Product Sellers, and Service Providers across all *.sadahaq.org portals.',
+                quickFillTitle: '⚡ Optional 1-Tap Quick Fill (Google / Social Identity)',
+                optionalBadge: 'Optional',
+                gmailAutofillBtn: '📱 1-Tap Gmail Autofill',
+                providerOptDefault: '-- Or Pick Identity Provider --',
+                providerOptGoogle: 'Google',
+                providerOptDigilocker: 'DigiLocker (Govt ID)',
+                providerOptTruecaller: 'Truecaller',
+                providerOptMicrosoft: 'Microsoft',
+                providerOptFacebook: 'Facebook',
+                providerEmailPrompt: 'Enter Provider Email Address:',
+                autofillApplyBtn: 'Autofill',
+                selectRoleLabel: '1. Choose Your Primary Account Role *',
+                roleBuyer: 'Buyer / Citizen',
+                roleBuyerSub: 'Shop products & book services',
+                roleSeller: 'Product Seller',
+                roleSellerSub: 'Sell physical goods online',
+                roleProvider: 'Service Provider',
+                roleProviderSub: 'Offer local or online services',
+                roleOptBuyer: 'Buyer / Citizen (Shop & Book Services)',
+                roleOptSeller: 'Product Seller (List & Sell Products)',
+                roleOptProvider: 'Service Provider (Offer Professional Services)',
+                firstNameLabel: 'First Name *',
+                firstNamePlaceholder: 'e.g. Rajesh',
+                lastNameLabel: 'Last Name',
+                lastNamePlaceholder: 'e.g. Kumar',
+                emailLabel: 'Email Address *',
+                emailPlaceholder: 'name@example.com',
+                badgeReady: 'Ready',
+                badgeChecking: 'Checking...',
+                badgeVerifying: 'Verifying uniqueness...',
+                badgeAvailable: '✓ Available',
+                badgeTaken: '✕ Already Registered',
+                mobileLabel: 'Mobile Number (10-digit Indian Mobile) *',
+                mobilePlaceholder: '9812000000',
+                passwordLabel: 'Password (Min 8 chars) *',
+                passwordPlaceholder: 'Minimum 8 characters',
+                confirmPasswordLabel: 'Confirm Password *',
+                confirmPasswordPlaceholder: 'Re-enter password',
+                showPwd: 'Show',
+                hidePwd: 'Hide',
+                termsText: 'I accept the Sada Haq Terms of Service, Privacy Policy, and Unified SSO Identity Guidelines.',
+                createAccountBtn: 'Create Account & Continue',
+                creatingAccountBtn: 'Creating Account...',
+                alreadyHaveAccount: 'Already have a Sada Haq account?',
+                loginNowLink: 'Sign In here →',
+                successTitle: 'Account Created & Signed In!',
+                successBody: 'Your Sada Haq SSO session is now active across all *.sadahaq.org portals. You can add more roles anytime from your Dashboard.',
+                openDashboardBtn: 'Open My Dashboard →',
+                sellerPortalBtn: 'Complete Seller Business Onboarding →',
+                providerPortalBtn: 'Complete Service Provider Onboarding →',
+                exploreHomeBtn: 'Explore Super-App Home',
+                consentPromptTitle: '📱 Enter or Tap Your Device Gmail to Quick-Fill:',
+                consentQuickFillBtn: 'Quick Fill',
+                consentFilledMsg: '✓ Quick-filled profile. Please enter your mobile number and password below.',
+                errFirstName: 'First name must be at least 2 characters.',
+                errValidEmail: 'Please enter a valid email address.',
+                errEmailTaken: 'This email is already registered.',
+                errMobileTaken: 'This mobile number is already registered.',
+                signInInstead: 'Sign In instead →',
+                errMobileStart: 'Indian mobile number must start with 6, 7, 8, or 9.',
+                errMobileLen: 'Mobile number must be exactly 10 digits.',
+                errPwdLen: 'Password must be at least 8 characters.',
+                errPwdMatch: 'Passwords do not match.',
+                errTerms: 'Please accept the Terms and Privacy Policy.',
+                errConflictFields: 'Please resolve the highlighted conflicting field(s) below.',
+                errRegFailed: 'Registration failed. Please try again.'
+            }
+        };
+
+        let currentLang = window.getSadahaqLang ? window.getSadahaqLang() : 'hi';
+
+        function applyPageTranslations(lang) {
+            if (!i18n[lang]) lang = 'hi';
+            currentLang = lang;
+            const t = i18n[lang];
+            document.title = t.docTitle;
+            document.documentElement.lang = lang;
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (t[key] !== undefined) el.textContent = t[key];
+            });
+
+            const fn = document.getElementById('firstName');
+            if (fn) fn.placeholder = t.firstNamePlaceholder;
+            const ln = document.getElementById('lastName');
+            if (ln) ln.placeholder = t.lastNamePlaceholder;
+            const em = document.getElementById('email');
+            if (em) em.placeholder = t.emailPlaceholder;
+            const mob = document.getElementById('mobile');
+            if (mob) mob.placeholder = t.mobilePlaceholder;
+            const pwd = document.getElementById('password');
+            if (pwd) pwd.placeholder = t.passwordPlaceholder;
+            const cpwd = document.getElementById('confirmPassword');
+            if (cpwd) cpwd.placeholder = t.confirmPasswordPlaceholder;
+            const newAcc = document.getElementById('newAccountInput');
+            if (newAcc) newAcc.placeholder = t.emailPlaceholder;
+
+            const tBtn1 = document.getElementById('togglePwd1');
+            if (tBtn1 && pwd) tBtn1.textContent = pwd.type === 'password' ? t.showPwd : t.hidePwd;
+            const tBtn2 = document.getElementById('togglePwd2');
+            if (tBtn2 && cpwd) tBtn2.textContent = cpwd.type === 'password' ? t.showPwd : t.hidePwd;
+
+            const badgeEmail = document.getElementById('badgeEmailStatus');
+            if (badgeEmail && isEmailUnique === null && !checkingEmail) {
+                badgeEmail.textContent = t.badgeReady;
+            } else if (badgeEmail && isEmailUnique === true) {
+                badgeEmail.textContent = t.badgeAvailable;
+            } else if (badgeEmail && isEmailUnique === false) {
+                badgeEmail.textContent = t.badgeTaken;
+            }
+
+            if (window.syncSadahaqLangControls) {
+                window.syncSadahaqLangControls();
+            }
+        }
+        window.applyPageTranslations = applyPageTranslations;
+
+        function setLanguage(lang) {
+            if (window.setSadahaqLang) {
+                window.setSadahaqLang(lang);
+            } else {
+                applyPageTranslations(lang);
+            }
+        }
+
+        function selectRoleCard(roleVal) {
+            if (!['buyer', 'seller', 'service_provider'].includes(roleVal)) roleVal = 'buyer';
+            document.getElementById('role').value = roleVal;
+            ['buyer', 'seller', 'service_provider'].forEach(r => {
+                const card = document.getElementById('card-role-' + r);
+                if (card) {
+                    if (r === roleVal) card.classList.add('active');
+                    else card.classList.remove('active');
+                }
+            });
+            document.getElementById('errRole').classList.add('hidden');
+        }
+
+        function togglePwd(fieldId, btn) {
+            const inp = document.getElementById(fieldId);
+            if (!inp) return;
+            const t = i18n[currentLang] || i18n.hi;
+            if (inp.type === 'password') {
+                inp.type = 'text';
+                btn.textContent = t.hidePwd;
+            } else {
+                inp.type = 'password';
+                btn.textContent = t.showPwd;
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const roleParam = params.get('role');
+            if (roleParam && ['buyer', 'seller', 'service_provider'].includes(roleParam)) {
+                selectRoleCard(roleParam);
+            }
+            const savedLang = window.getSadahaqLang ? window.getSadahaqLang() : 'hi';
+            applyPageTranslations(savedLang);
+        });
+
+        function requestGoogleConsentAndRead() {
+            const t = i18n[currentLang] || i18n.hi;
+            const statusBox = document.getElementById('consentStatus');
+            statusBox.innerHTML = `
+                <div class="space-y-2">
+                    <div class="font-bold text-amber-950">${t.consentPromptTitle}</div>
+                    <div class="flex gap-2">
+                        <input type="email" id="deviceEmailDirectInput" autocomplete="email" placeholder="${t.emailPlaceholder}" class="flex-1 px-3 py-1.5 border border-amber-300 rounded text-xs bg-white">
+                        <button type="button" onclick="confirmDeviceAccountInput()" class="px-3 py-1.5 bg-[#FF671F] hover:bg-orange-600 text-white font-bold text-xs rounded">${t.consentQuickFillBtn}</button>
+                    </div>
+                </div>
+            `;
+            statusBox.classList.remove('hidden');
+            setTimeout(() => document.getElementById('deviceEmailDirectInput')?.focus(), 80);
+        }
+
+        function confirmDeviceAccountInput() {
+            const t = i18n[currentLang] || i18n.hi;
+            const val = (document.getElementById('deviceEmailDirectInput')?.value || '').trim();
+            if (!val || !val.includes('@')) {
+                showAlert(t.errValidEmail, 'red');
+                return;
+            }
+            const rawName = val.split('@')[0].replace(/[._0-9]+/g, ' ').trim();
+            const firstName = rawName ? rawName.charAt(0).toUpperCase() + rawName.slice(1) : (currentLang === 'hi' ? 'नागरिक' : 'Citizen');
+            applyAccountDetails(firstName, val);
+            document.getElementById('consentStatus').textContent = t.consentFilledMsg;
+        }
+
+        function onProviderSelect(provider) {
+            const newCard = document.getElementById('newAccountCard');
+            if (!provider) {
+                newCard.classList.add('hidden');
+                return;
+            }
+            if (provider === 'google') {
+                requestGoogleConsentAndRead();
+                return;
+            }
+            newCard.classList.remove('hidden');
+        }
+
+        function applyNewAccount() {
+            const t = i18n[currentLang] || i18n.hi;
+            const val = (document.getElementById('newAccountInput')?.value || '').trim();
+            if (!val || !val.includes('@')) {
+                showAlert(t.errValidEmail, 'red');
+                return;
+            }
+            const rawName = val.split('@')[0].replace(/[._0-9]+/g, ' ').trim();
+            const firstName = rawName ? rawName.charAt(0).toUpperCase() + rawName.slice(1) : (currentLang === 'hi' ? 'नागरिक' : 'Citizen');
+            applyAccountDetails(firstName, val);
+            document.getElementById('newAccountCard').classList.add('hidden');
+        }
+
+        function applyAccountDetails(name, email) {
+            const fnInput = document.getElementById('firstName');
+            const emInput = document.getElementById('email');
+            if (!fnInput.value) fnInput.value = name;
+            emInput.value = email;
+            validateFirstName(fnInput.value);
+            validateEmail(email);
+            document.getElementById('mobile').focus();
+        }
+
+        function validateFirstName(val) {
+            const t = i18n[currentLang] || i18n.hi;
+            const clean = (val || '').trim();
+            const inp = document.getElementById('firstName');
+            const err = document.getElementById('errFirstName');
+            if (clean.length >= 2) {
+                inp.classList.remove('invalid-field');
+                inp.classList.add('valid-field');
+                err.classList.add('hidden');
+                return true;
+            } else {
+                inp.classList.remove('valid-field');
+                if (clean.length > 0) {
+                    err.textContent = t.errFirstName;
+                    err.classList.remove('hidden');
+                }
+                return false;
+            }
+        }
+
+        function validateLastName(val) {
+            const inp = document.getElementById('lastName');
+            if ((val || '').trim().length > 0) {
+                inp.classList.add('valid-field');
+            } else {
+                inp.classList.remove('valid-field');
+            }
+            return true;
+        }
+
+        let emailCheckTimeout = null;
+        let mobileCheckTimeout = null;
+        let isEmailUnique = null;
+        let isMobileUnique = null;
+        let checkingEmail = false;
+        let checkingMobile = false;
+
+        async function checkEmailUniqueness(cleanEmail) {
+            const t = i18n[currentLang] || i18n.hi;
+            const inp = document.getElementById('email');
+            const err = document.getElementById('errEmail');
+            const badge = document.getElementById('badgeEmailStatus');
+
+            checkingEmail = true;
+            if (badge) {
+                badge.className = 'text-[10px] font-semibold text-amber-600 flex items-center gap-1';
+                badge.textContent = t.badgeChecking;
+            }
+
+            try {
+                const res = await fetch(`/api/v1/auth/check-attribute?type=email&value=${encodeURIComponent(cleanEmail)}`);
+                const data = await res.json();
+                
+                if (document.getElementById('email').value.trim().toLowerCase() !== cleanEmail) return;
+
+                if (data.success && data.data) {
+                    if (data.data.available) {
+                        isEmailUnique = true;
+                        inp.classList.remove('invalid-field');
+                        inp.classList.add('valid-field');
+                        err.classList.add('hidden');
+                        err.innerHTML = '';
+                        if (badge) {
+                            badge.className = 'text-[10px] font-bold text-emerald-600';
+                            badge.textContent = t.badgeAvailable;
+                        }
+                    } else {
+                        isEmailUnique = false;
+                        inp.classList.remove('valid-field');
+                        inp.classList.add('invalid-field');
+                        if (badge) {
+                            badge.className = 'text-[10px] font-bold text-red-600';
+                            badge.textContent = t.badgeTaken;
+                        }
+                        err.innerHTML = `⚠️ ${t.errEmailTaken} <a href="/login?login_id=${encodeURIComponent(cleanEmail)}" class="font-extrabold text-[#FF671F] underline ml-1 hover:text-orange-700">${t.signInInstead}</a>`;
+                        err.classList.remove('hidden');
+                    }
+                }
+            } catch (e) {
+            } finally {
+                checkingEmail = false;
+            }
+        }
+
+        async function checkMobileUniqueness(digits10) {
+            const t = i18n[currentLang] || i18n.hi;
+            const inp = document.getElementById('mobile');
+            const err = document.getElementById('errMobile');
+            const badge = document.getElementById('badgeMobileStatus');
+
+            checkingMobile = true;
+            if (badge) {
+                badge.className = 'text-[10px] font-semibold text-amber-600 flex items-center gap-1';
+                badge.textContent = t.badgeChecking;
+            }
+
+            try {
+                const res = await fetch(`/api/v1/auth/check-attribute?type=phone&value=${encodeURIComponent(digits10)}`);
+                const data = await res.json();
+
+                if (document.getElementById('mobile').value.replace(/\D/g, '') !== digits10) return;
+
+                if (data.success && data.data) {
+                    if (data.data.available) {
+                        isMobileUnique = true;
+                        inp.classList.remove('invalid-field');
+                        inp.classList.add('valid-field');
+                        err.classList.add('hidden');
+                        err.innerHTML = '';
+                        if (badge) {
+                            badge.className = 'text-[10px] font-bold text-emerald-600';
+                            badge.textContent = t.badgeAvailable;
+                        }
+                    } else {
+                        isMobileUnique = false;
+                        inp.classList.remove('valid-field');
+                        inp.classList.add('invalid-field');
+                        if (badge) {
+                            badge.className = 'text-[10px] font-bold text-red-600';
+                            badge.textContent = t.badgeTaken;
+                        }
+                        err.innerHTML = `⚠️ ${t.errMobileTaken} <a href="/login?login_id=${encodeURIComponent(digits10)}" class="font-extrabold text-[#FF671F] underline ml-1 hover:text-orange-700">${t.signInInstead}</a>`;
+                        err.classList.remove('hidden');
+                    }
+                }
+            } catch (e) {
+            } finally {
+                checkingMobile = false;
+            }
+        }
+
+        function validateEmail(val) {
+            const t = i18n[currentLang] || i18n.hi;
+            const clean = (val || '').trim().toLowerCase();
+            const valid = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(clean);
+            const inp = document.getElementById('email');
+            const err = document.getElementById('errEmail');
+            const badge = document.getElementById('badgeEmailStatus');
+
+            if (emailCheckTimeout) clearTimeout(emailCheckTimeout);
+
+            if (valid) {
+                err.classList.add('hidden');
+                inp.classList.remove('invalid-field');
+                if (badge) {
+                    badge.className = 'text-[10px] font-semibold text-slate-500';
+                    badge.textContent = t.badgeVerifying;
+                }
+                emailCheckTimeout = setTimeout(() => {
+                    checkEmailUniqueness(clean);
+                }, 250);
+                return true;
+            } else {
+                isEmailUnique = false;
+                inp.classList.remove('valid-field');
+                if (badge) badge.textContent = '';
+                if (clean.length > 3) {
+                    err.textContent = t.errValidEmail;
+                    err.classList.remove('hidden');
+                    inp.classList.add('invalid-field');
+                } else {
+                    err.classList.add('hidden');
+                    inp.classList.remove('invalid-field');
+                }
+                return false;
+            }
+        }
+
+        function validateMobile(input) {
+            const t = i18n[currentLang] || i18n.hi;
+            input.value = input.value.replace(/\D/g, '').slice(0, 10);
+            const val = input.value;
+            const err = document.getElementById('errMobile');
+            const badge = document.getElementById('badgeMobileStatus');
+
+            if (mobileCheckTimeout) clearTimeout(mobileCheckTimeout);
+
+            if (val.length >= 1 && !['6', '7', '8', '9'].includes(val.charAt(0))) {
+                isMobileUnique = false;
+                err.textContent = t.errMobileStart;
+                err.classList.remove('hidden');
+                input.classList.add('invalid-field');
+                input.classList.remove('valid-field');
+                if (badge) badge.textContent = '';
+                return false;
+            }
+
+            if (val.length === 10) {
+                err.classList.add('hidden');
+                if (badge) {
+                    badge.className = 'text-[10px] font-semibold text-slate-500';
+                    badge.textContent = t.badgeVerifying;
+                }
+                mobileCheckTimeout = setTimeout(() => {
+                    checkMobileUniqueness(val);
+                }, 200);
+                return true;
+            } else {
+                isMobileUnique = null;
+                err.classList.add('hidden');
+                input.classList.remove('valid-field', 'invalid-field');
+                if (badge) badge.textContent = '';
+                return false;
+            }
+        }
+
+        function validateMobileBlur(val) {
+            const t = i18n[currentLang] || i18n.hi;
+            const err = document.getElementById('errMobile');
+            const clean = (val || '').replace(/\D/g, '');
+            if (clean.length > 0 && clean.length !== 10) {
+                isMobileUnique = false;
+                err.textContent = t.errMobileLen;
+                err.classList.remove('hidden');
+            } else if (clean.length === 10 && isMobileUnique === null) {
+                checkMobileUniqueness(clean);
+            }
+        }
+
+        function validatePassword(val) {
+            const t = i18n[currentLang] || i18n.hi;
+            const inp = document.getElementById('password');
+            const err = document.getElementById('errPassword');
+            if ((val || '').length >= 8) {
+                err.classList.add('hidden');
+                inp.classList.remove('invalid-field');
+                inp.classList.add('valid-field');
+                const confirmVal = document.getElementById('confirmPassword').value;
+                if (confirmVal) validateConfirmPassword(confirmVal);
+                return true;
+            } else {
+                inp.classList.remove('valid-field');
+                if ((val || '').length > 0) {
+                    err.textContent = t.errPwdLen;
+                    err.classList.remove('hidden');
+                }
+                return false;
+            }
+        }
+
+        function validateConfirmPassword(val) {
+            const t = i18n[currentLang] || i18n.hi;
+            const inp = document.getElementById('confirmPassword');
+            const err = document.getElementById('errConfirmPassword');
+            const pass = document.getElementById('password').value;
+            if ((val || '').length >= 8 && val === pass) {
+                err.classList.add('hidden');
+                inp.classList.remove('invalid-field');
+                inp.classList.add('valid-field');
+                return true;
+            } else {
+                inp.classList.remove('valid-field');
+                if ((val || '').length > 0) {
+                    err.textContent = t.errPwdMatch;
+                    err.classList.remove('hidden');
+                    inp.classList.add('invalid-field');
+                }
+                return false;
+            }
+        }
+
+        function validateTerms(checked) {
+            const t = i18n[currentLang] || i18n.hi;
+            const err = document.getElementById('errTerms');
+            if (checked) {
+                err.classList.add('hidden');
+                return true;
+            } else {
+                err.textContent = t.errTerms;
+                err.classList.remove('hidden');
+                return false;
+            }
+        }
+
+        function showAlert(msg, type) {
+            const ab = document.getElementById('alertBox');
+            ab.textContent = msg;
+            ab.className = type === 'blue'
+                ? 'p-3.5 rounded-xl text-xs font-semibold bg-blue-50 border border-blue-200 text-blue-900'
+                : 'p-3.5 rounded-xl text-xs font-semibold bg-red-50 border border-red-200 text-red-900';
+            ab.classList.remove('hidden');
+        }
+
+        async function submitForm(e) {
+            e.preventDefault();
+            const t = i18n[currentLang] || i18n.hi;
+            const firstName = document.getElementById('firstName').value.trim();
+            const lastName = document.getElementById('lastName').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const mobile = document.getElementById('mobile').value.trim();
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const role = document.getElementById('role').value || 'buyer';
+            const terms = document.getElementById('termsAccepted').checked;
+
+            if (!validateFirstName(firstName)) {
+                showAlert(t.errFirstName, 'red');
+                document.getElementById('firstName').focus();
+                return;
+            }
+            if (!validateEmail(email)) {
+                showAlert(t.errValidEmail, 'red');
+                document.getElementById('email').focus();
+                return;
+            }
+            if (isEmailUnique === false) {
+                showAlert(t.errEmailTaken, 'red');
+                document.getElementById('email').focus();
+                return;
+            }
+            if (mobile.length !== 10 || !['6', '7', '8', '9'].includes(mobile.charAt(0))) {
+                showAlert(t.errMobileStart, 'red');
+                document.getElementById('mobile').focus();
+                return;
+            }
+            if (isMobileUnique === false) {
+                showAlert(t.errMobileTaken, 'red');
+                document.getElementById('mobile').focus();
+                return;
+            }
+            if (!validatePassword(password)) {
+                showAlert(t.errPwdLen, 'red');
+                document.getElementById('password').focus();
+                return;
+            }
+            if (!validateConfirmPassword(confirmPassword)) {
+                showAlert(t.errPwdMatch, 'red');
+                document.getElementById('confirmPassword').focus();
+                return;
+            }
+            if (!validateTerms(terms)) {
+                showAlert(t.errTerms, 'red');
+                return;
+            }
+
+            const btn = document.getElementById('btnSubmit');
+            btn.disabled = true;
+            btn.innerHTML = `<span id="btnSubmitText">${t.creatingAccountBtn}</span>`;
+
+            const payload = {
+                first_name: firstName,
+                last_name: lastName || undefined,
+                email: email,
+                phone: '+91' + mobile,
+                password: password,
+                role: role
+            };
+
+            try {
+                const res = await fetch('/api/v1/auth/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+                if (!res.ok || !data.success) {
+                    btn.disabled = false;
+                    btn.innerHTML = `<span id="btnSubmitText" data-i18n="createAccountBtn">${t.createAccountBtn}</span><span>→</span>`;
+
+                    let hasFieldSpecificError = false;
+                    if (data.error?.details && Array.isArray(data.error.details)) {
+                        data.error.details.forEach(item => {
+                            if (item.field === 'email') {
+                                isEmailUnique = false;
+                                const emInp = document.getElementById('email');
+                                const emErr = document.getElementById('errEmail');
+                                const emBadge = document.getElementById('badgeEmailStatus');
+                                emInp.classList.remove('valid-field');
+                                emInp.classList.add('invalid-field');
+                                if (emBadge) {
+                                    emBadge.className = 'text-[10px] font-bold text-red-600';
+                                    emBadge.textContent = t.badgeTaken;
+                                }
+                                emErr.innerHTML = `⚠️ ${t.errEmailTaken} <a href="/login?login_id=${encodeURIComponent(email)}" class="font-extrabold text-[#FF671F] underline ml-1 hover:text-orange-700">${t.signInInstead}</a>`;
+                                emErr.classList.remove('hidden');
+                                hasFieldSpecificError = true;
+                            }
+                            if (item.field === 'phone') {
+                                isMobileUnique = false;
+                                const mobInp = document.getElementById('mobile');
+                                const mobErr = document.getElementById('errMobile');
+                                const mobBadge = document.getElementById('badgeMobileStatus');
+                                mobInp.classList.remove('valid-field');
+                                mobInp.classList.add('invalid-field');
+                                if (mobBadge) {
+                                    mobBadge.className = 'text-[10px] font-bold text-red-600';
+                                    mobBadge.textContent = t.badgeTaken;
+                                }
+                                mobErr.innerHTML = `⚠️ ${t.errMobileTaken} <a href="/login?login_id=${encodeURIComponent(mobile)}" class="font-extrabold text-[#FF671F] underline ml-1 hover:text-orange-700">${t.signInInstead}</a>`;
+                                mobErr.classList.remove('hidden');
+                                hasFieldSpecificError = true;
+                            }
+                        });
+                    }
+
+                    if (hasFieldSpecificError) {
+                        showAlert(t.errConflictFields, 'red');
+                    } else {
+                        showAlert(currentLang === 'hi' ? t.errRegFailed : (data.error?.message || t.errRegFailed), 'red');
+                    }
+                    return;
+                }
+
+                const user = data.data.user;
+                const tokens = data.data.tokens;
+                const activeRole = data.data.active_role || role;
+                const fullName = [user.first_name || firstName, user.last_name || lastName].filter(Boolean).join(' ');
+
+                if (tokens?.accessToken) {
+                    localStorage.setItem('sadahaq_token', tokens.accessToken);
+                    localStorage.setItem('accessToken', tokens.accessToken);
+                    localStorage.setItem('auth_token', tokens.accessToken);
+                    localStorage.setItem('sadahaq_sso_token', tokens.accessToken);
+                    if (tokens.refreshToken) {
+                        localStorage.setItem('sadahaq_refresh', tokens.refreshToken);
+                    }
+                    document.cookie = `sadahaq_sso_token=${encodeURIComponent(tokens.accessToken)}; domain=.sadahaq.org; path=/; max-age=604800; SameSite=Lax`;
+                    document.cookie = `sadahaq_user_role=${encodeURIComponent(activeRole)}; domain=.sadahaq.org; path=/; max-age=604800; SameSite=Lax`;
+                }
+
+                localStorage.setItem('sadahaq_role', activeRole);
+                localStorage.setItem('sadahaq_user', JSON.stringify({
+                    ...user,
+                    isLoggedIn: true,
+                    name: fullName,
+                    role: activeRole,
+                    roles: [activeRole],
+                    preferred_language: currentLang,
+                    language: currentLang,
+                    token: tokens?.accessToken
+                }));
+
+                document.getElementById('regForm').classList.add('hidden');
+                document.getElementById('alertBox').classList.add('hidden');
+
+                const sc = document.getElementById('successCard');
+                const roleLabelMap = {
+                    hi: { buyer: 'खरीदार / नागरिक', seller: 'उत्पाद विक्रेता', service_provider: 'सेवा प्रदाता' },
+                    en: { buyer: 'BUYER', seller: 'SELLER', service_provider: 'SERVICE PROVIDER' }
+                };
+                document.getElementById('successDetails').textContent = currentLang === 'hi'
+                    ? `भूमिका: ${roleLabelMap.hi[activeRole] || activeRole}`
+                    : `${fullName} · ${user.email} · Role: ${roleLabelMap.en[activeRole] || activeRole}`;
+
+                const rolePortalBtn = document.getElementById('btnRolePortal');
+                if (activeRole === 'seller') {
+                    rolePortalBtn.href = 'https://seller.sadahaq.org/onboarding';
+                    rolePortalBtn.textContent = t.sellerPortalBtn;
+                    rolePortalBtn.classList.remove('hidden');
+                } else if (activeRole === 'service_provider') {
+                    rolePortalBtn.href = 'https://serviceprovider.sadahaq.org/onboarding';
+                    rolePortalBtn.textContent = t.providerPortalBtn;
+                    rolePortalBtn.classList.remove('hidden');
+                }
+
+                sc.classList.remove('hidden');
+            } catch (err) {
+                btn.disabled = false;
+                btn.innerHTML = `<span id="btnSubmitText" data-i18n="createAccountBtn">${t.createAccountBtn}</span><span>→</span>`;
+                showAlert(err.message, 'red');
+            }
+        }
+    </script>
+    <script src="/assets/pwa-install.js"></script>
+</body>
+</html>

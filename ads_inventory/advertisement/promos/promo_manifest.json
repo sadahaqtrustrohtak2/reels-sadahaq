@@ -1,0 +1,11 @@
+{
+  "app_id": "advertisement",
+  "title_en": "Master Ad Media Distribution",
+  "tag_en": "Central Media",
+  "desc_en": "Official Master Ad Media Distribution broadcast for advertisement on Sada Haq.",
+  "cta_url": "https://reels.sadahaq.org",
+  "audio_url": "/ads_inventory/advertisement/audio/advertisement_60s_audio.mp3",
+  "cover_url": "/ads_inventory/advertisement/cover_images/advertisement_cover_art.jpg",
+  "video_url": "/ads_inventory/advertisement/reels_video/advertisement_reel_60s.mp4",
+  "duration_seconds": 60.0
+}

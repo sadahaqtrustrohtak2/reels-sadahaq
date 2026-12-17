@@ -1,0 +1,11 @@
+{
+  "app_id": "social",
+  "title_en": "Citizen Social Wall Updates",
+  "tag_en": "Civic Feed",
+  "desc_en": "Official Citizen Social Wall Updates broadcast for social on Sada Haq.",
+  "cta_url": "https://social.sadahaq.org",
+  "audio_url": "/ads_inventory/social/audio/social_60s_audio.mp3",
+  "cover_url": "/ads_inventory/social/cover_images/social_cover_art.jpg",
+  "video_url": "/ads_inventory/social/reels_video/social_reel_60s.mp4",
+  "duration_seconds": 60.0
+}
